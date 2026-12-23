@@ -136,6 +136,8 @@ jobs:
           docker build \
             -f apps/api/Dockerfile \
             --build-arg GIT_SHA="${{ github.sha }}" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
             -t "${IMAGE_TAG}" \
             apps/api
 
@@ -144,5 +146,5 @@ jobs:
         run: |
           OWNER_LC="$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')"
           IMAGE_TAG="ghcr.io/${OWNER_LC}/ideagpt-api:sha-${{ github.sha }}"
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${OWNER_LC}" --password-stdin
           docker push "${IMAGE_TAG}"
