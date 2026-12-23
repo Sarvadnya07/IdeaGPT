@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useApiClient } from "@/lib/api/client";
+import { getApiBaseUrl, getApiConfigErrorMessage } from "@/lib/api/base-url";
 
 export interface AITaskData {
   id: string;
@@ -69,9 +70,10 @@ export function useAITaskStream(taskId: string | null) {
 
     try {
       const token = await getToken();
-      const rawBaseUrl =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
-      const baseUrl = rawBaseUrl.replace(/\/+$/, "");
+      const baseUrl = getApiBaseUrl();
+      if (!baseUrl) {
+        throw new Error(getApiConfigErrorMessage());
+      }
       const response = await fetch(`${baseUrl}/ai/tasks/${taskId}/stream`, {
         headers: {
           Authorization: token ? `Bearer ${token}` : "",

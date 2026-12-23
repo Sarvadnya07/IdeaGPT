@@ -44,8 +44,8 @@ async def lifespan(app: FastAPI):
     try:
         settings.validate_production_config()
     except RuntimeError as err:
-        if settings.APP_ENV == "production":
-            # F-04: fail closed — a known-insecure production configuration must not boot.
+        if settings.APP_ENV in ("production", "staging"):
+            # F-04: fail closed — a known-insecure deployed configuration must not boot.
             logger.critical("PRODUCTION CONFIGURATION FAILURE: %s", err)
             raise
         logger.error("PRODUCTION CONFIGURATION WARNING: %s", err)
@@ -114,6 +114,7 @@ app.add_exception_handler(RateLimitExceeded, custom_rate_limit_exceeded_handler)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -153,19 +154,60 @@ async def health_live():
 @app.get("/health/ready", summary="Readiness endpoint")
 @app.get("/api/health/ready", summary="Readiness endpoint (prefixed)")
 async def health_ready(response: Response):
-    """Database connectivity readiness check."""
+    """Database and Redis connectivity readiness check (never exposes credentials)."""
+    db_url = settings.async_database_url or ""
+    if "postgresql" in db_url or "asyncpg" in db_url:
+        db_backend = "postgresql"
+    elif "sqlite" in db_url:
+        db_backend = "sqlite"
+    else:
+        db_backend = "other"
+
+    # Fail closed if a deployed environment attempts to use SQLite
+    if settings.APP_ENV in ("production", "staging") and db_backend == "sqlite":
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+        return {
+            "status": "unready",
+            "database": "misconfigured",
+            "database_backend": db_backend,
+            "error": "SQLite is not permitted in deployed environments. Configure PostgreSQL DATABASE_URL.",
+        }
+
+    # Check Redis status safely
+    if not settings.REDIS_URL:
+        redis_status = "unconfigured"
+    else:
+        try:
+            from app.core.redis import get_async_redis
+            redis_client = await get_async_redis()
+            redis_status = "connected" if redis_client is not None else "unavailable"
+        except Exception:
+            redis_status = "unavailable"
+
     try:
         from app.core.database import AsyncSessionLocal
         async with AsyncSessionLocal() as db:
             res = await db.execute(text("SELECT 1"))
             _ = res.scalar()
-            return {"status": "ready", "database": "connected"}
+            return {
+                "status": "ready",
+                "database": "connected",
+                "database_backend": db_backend,
+                "redis": redis_status,
+            }
     except Exception as exc:
         import logging
         exc_type = type(exc).__name__
         logging.getLogger("ideagpt.health").error(f"Readiness check failed: {exc_type}: {exc}", exc_info=True)
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
-        return {"status": "unready", "error": "Database connectivity check failed", "failure_type": exc_type}
+        return {
+            "status": "unready",
+            "database": "disconnected",
+            "database_backend": db_backend,
+            "redis": redis_status,
+            "error": "Database connectivity check failed",
+            "failure_type": exc_type,
+        }
 
 # ---------------------------------------------------------------------------
 # Authenticated operational endpoints

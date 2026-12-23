@@ -6,6 +6,8 @@
  * client, and the interceptor stays a thin "show a toast" shim.
  */
 
+import { getApiBaseUrl, getApiConfigErrorMessage } from "./base-url";
+
 /** A single field-level validation failure from the backend 422 contract. */
 export interface ApiValidationIssue {
   name: string;
@@ -130,9 +132,15 @@ export function normalizeApiError(error: unknown): NormalizedApiError {
       message: serverMessage ?? "An unexpected network error occurred.",
     };
   }
+  const configuredBaseUrl = getApiBaseUrl();
+  if (!configuredBaseUrl) {
+    return {
+      isNetworkError: true,
+      message: getApiConfigErrorMessage(),
+    };
+  }
   return {
     isNetworkError: true,
-    message:
-      "Cannot connect to API server at http://localhost:8000. Please ensure the backend is running.",
+    message: `Cannot connect to API server at ${configuredBaseUrl}. Please check backend availability and try again.`,
   };
 }

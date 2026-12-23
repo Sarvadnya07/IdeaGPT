@@ -126,6 +126,7 @@ class Settings(BaseSettings):
     # Example: CORS_ORIGINS=http://localhost:3000,https://ideagpt.dev
     # ---------------------------------------------------------------------------
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001"
+    CORS_ORIGIN_REGEX: Optional[str] = None
 
     @property
     def clerk_issuer(self) -> Optional[str]:
@@ -245,9 +246,9 @@ try:
     settings.validate_production_config()
 except RuntimeError as err:
     import logging
-    if settings.APP_ENV == "production":
-        # F-04: fail closed at import time so a mis-configured production process
-        # cannot serve requests with an insecure configuration.
+    if settings.APP_ENV in ("production", "staging"):
+        # F-04: fail closed at import time so a mis-configured deployed process
+        # cannot serve requests with SQLite or insecure configuration.
         logging.getLogger("uvicorn.error").critical(str(err))
         raise
     logging.getLogger("uvicorn.error").error(str(err))
