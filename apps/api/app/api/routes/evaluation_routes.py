@@ -288,9 +288,9 @@ async def _handle_compare_evaluation_versions(
 )
 async def compare_evaluation_versions(
     idea_id: str,
+    current_user: Annotated[User, Depends(get_current_user)],
     a: str = Query(..., description="Evaluation ID for Version A"),
     b: str = Query(..., description="Evaluation ID for Version B"),
-    current_user: Annotated[User, Depends(get_current_user)] = None,
     db: AsyncSession = Depends(get_db),
 ):
     """
@@ -307,9 +307,9 @@ async def compare_evaluation_versions(
 )
 async def compare_idea_evaluation_versions_alias(
     idea_id: str,
+    current_user: Annotated[User, Depends(get_current_user)],
     a: str = Query(..., description="Evaluation ID for Version A"),
     b: str = Query(..., description="Evaluation ID for Version B"),
-    current_user: Annotated[User, Depends(get_current_user)] = None,
     db: AsyncSession = Depends(get_db),
 ):
     """

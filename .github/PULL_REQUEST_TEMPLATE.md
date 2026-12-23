@@ -1,18 +1,21 @@
-## Description
+## Why & What Changed
 
-Please include a summary of the change and which issue is fixed.
+Summarize the motivation, the change, and any linked issue (`Closes #...`).
 
-## Type of change
+## Type of Change
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Infrastructure / CI / Docs
+- [ ] Breaking change
 
-## Checklist
+## How It Was Tested
 
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
+- [ ] `pnpm --filter web test` / `pnpm --filter web exec tsc --noEmit`
+- [ ] `pytest` / `alembic check`
+- [ ] Manual / UI verification (attach screenshot if UI changed)
+
+## Risks, Migration & Rollback
+
+- **DB Migration:** None / Backward-compatible (expand-contract)
+- **Rollback Plan:** Revert PR / redeploy previous `sha-` image

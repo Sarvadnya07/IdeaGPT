@@ -6,14 +6,12 @@ import {
   TrendingDown,
   Minus,
   HelpCircle,
-  Clock,
   Cpu,
   Zap,
   CheckCircle2,
   AlertTriangle,
   Layers,
   ArrowRight,
-  ShieldAlert,
   Sparkles,
   Info,
   Calendar,
@@ -21,7 +19,6 @@ import {
 import {
   EvaluationVersionComparisonResponse,
   DimensionDelta,
-  ListDelta,
   SectionDelta,
 } from "@/hooks/useEvaluationComparison";
 
@@ -137,7 +134,7 @@ export function EvaluationComparisonView({
               <option value="" disabled>
                 Select baseline version...
               </option>
-              {completedRuns.map((r, idx) => {
+              {completedRuns.map((r) => {
                 const dateStr = new Date(r.created_at).toLocaleString([], {
                   month: "short",
                   day: "numeric",

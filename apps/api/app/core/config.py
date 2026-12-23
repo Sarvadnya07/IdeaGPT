@@ -1,5 +1,6 @@
 from pathlib import Path
 import base64
+import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional, List
 
@@ -49,6 +50,7 @@ class Settings(BaseSettings):
 
     PROJECT_NAME: str = "IdeaGPT API"
     VERSION: str = "1.0.0"
+    GIT_SHA: Optional[str] = None
     APP_ENV: str = "development"  # development | test | production
 
     DATABASE_URL: Optional[str] = "sqlite+aiosqlite:///./ideagpt.db"
@@ -209,12 +211,24 @@ class Settings(BaseSettings):
             if self.FORWARDED_ALLOW_IPS.strip() == "*":
                 raise RuntimeError("PRODUCTION CONFIG SECURITY ERROR: FORWARDED_ALLOW_IPS cannot be '*' in production. Specify explicit trusted proxy IPs or CIDR subnets.")
 
+    @property
+    def resolved_git_sha(self) -> str:
+        """Resolve deployment commit SHA from explicit config or platform env vars."""
+        return (
+            self.GIT_SHA
+            or os.getenv("VERCEL_GIT_COMMIT_SHA")
+            or os.getenv("RAILWAY_GIT_COMMIT_SHA")
+            or "unknown"
+        )
+
     def get_config_status(self) -> dict[str, str]:
         """
         Return the status of key security configuration variables without exposing sensitive secret values.
         """
         return {
             "APP_ENV": self.APP_ENV,
+            "VERSION": self.VERSION,
+            "GIT_SHA": self.resolved_git_sha,
             "DATABASE_DRIVER": "asyncpg" if "asyncpg" in self.async_database_url else ("aiosqlite" if "sqlite" in self.async_database_url else "other"),
             "CLERK_PUBLISHABLE_KEY": "configured" if self.CLERK_PUBLISHABLE_KEY else "missing",
             "CLERK_JWT_ISSUER": "explicitly_configured" if self.CLERK_JWT_ISSUER else ("derived" if self.clerk_issuer else "missing"),

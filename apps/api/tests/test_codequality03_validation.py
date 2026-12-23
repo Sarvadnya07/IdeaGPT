@@ -202,7 +202,7 @@ class TestConcurrentEvaluationGuard:
             db.add = MagicMock()
             db.refresh = AsyncMock()
             db.rollback = AsyncMock()
-            db.commit = AsyncMock(side_effect=IntegrityError("uq_evaluations_one_active_per_idea", None, Exception()))
+            db.commit = AsyncMock(side_effect=IntegrityError("uq_evaluations_active_per_idea", None, Exception()))
             db.execute = AsyncMock(return_value=res_active)
 
             with patch("app.evaluation.coordinator.EvaluationExecutor") as ex:

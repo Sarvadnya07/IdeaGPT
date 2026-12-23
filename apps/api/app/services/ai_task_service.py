@@ -246,6 +246,8 @@ class AiTaskService:
             async with AsyncSessionLocal() as session:
                 res = await session.execute(select(AiTask).where(AiTask.id == task_id))
                 task = res.scalars().first()
+                if not task:
+                    raise KeyError(f"Task {task_id} not found during failure handling.") from exc
                 return await cls._fail_task(
                     session, task, start_time, exc,
                     "AI service is currently unavailable. Please check provider configuration or retry later.",
@@ -254,6 +256,8 @@ class AiTaskService:
             async with AsyncSessionLocal() as session:
                 res = await session.execute(select(AiTask).where(AiTask.id == task_id))
                 task = res.scalars().first()
+                if not task:
+                    raise KeyError(f"Task {task_id} not found during failure handling.") from exc
                 return await cls._fail_task(
                     session, task, start_time, exc,
                     "Daily AI task quota reached for your account.",
@@ -262,6 +266,8 @@ class AiTaskService:
             async with AsyncSessionLocal() as session:
                 res = await session.execute(select(AiTask).where(AiTask.id == task_id))
                 task = res.scalars().first()
+                if not task:
+                    raise KeyError(f"Task {task_id} not found during failure handling.") from exc
                 return await cls._fail_task(
                     session, task, start_time, exc,
                     "An error occurred during AI model processing. Please try again.",
@@ -270,6 +276,8 @@ class AiTaskService:
             async with AsyncSessionLocal() as session:
                 res = await session.execute(select(AiTask).where(AiTask.id == task_id))
                 task = res.scalars().first()
+                if not task:
+                    raise KeyError(f"Task {task_id} not found during failure handling.") from exc
                 return await cls._fail_task(
                     session, task, start_time, exc,
                     "An unexpected error occurred during task execution. Please try again later.",

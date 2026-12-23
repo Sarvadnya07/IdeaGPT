@@ -154,7 +154,7 @@ class CredentialVaultService:
         try:
             return cls.decrypt_secret(cred.encrypted_secret)
         except Exception as exc:
-            logger.error(f"Failed to decrypt credential for user {user_id}: {exc}")
+            logger.error("Failed to decrypt credential for user %s: %s", user_id, type(exc).__name__)
             return None
 
     @classmethod

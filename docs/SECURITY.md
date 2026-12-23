@@ -45,14 +45,15 @@ Security is paramount for IdeaGPT. The platform processes proprietary startup id
 
 ## 3. Supply-Chain & CI/CD Security
 
-1. **Least-Privilege GitHub Actions:**
-   - Workflow runs with `permissions: contents: read` by default.
-   - All third-party Actions are pinned to full 40-character commit SHAs.
+1. **Least-Privilege GitHub Actions & Rulesets:**
+   - Workflow runs with `permissions: contents: read` by default (`packages: write` scoped strictly to `backend-artifact` on `main`/`master` pushes).
+   - All third-party Actions across `ci.yml`, `codeql.yml`, `dependency-review.yml`, and `e2e.yml` are pinned to full 40-character commit SHAs.
+   - GitHub Rulesets protect `main` (PR + required CI checks, no force-push/deletion) and `v*` release tags, with Secret Scanning and Push Protection enabled.
 
 2. **Automated Security Scanning:**
-   - Dependabot configured for `pip`, `npm`, `github-actions`, and `docker` ecosystems with weekly scans.
-   - CI pipeline executes `pip-audit` and `pnpm audit`.
-   - `CODEOWNERS` enforces review for sensitive auth, security, CI, and dependency files.
+   - Dependabot configured for `pip`, `npm` (monorepo root `/`), `github-actions`, and `docker` ecosystems with weekly scans and automated security updates.
+   - CI pipeline executes `pip-audit`, `pnpm audit`, CodeQL, and PR `dependency-review-action`.
+   - `CODEOWNERS` enforces ownership for sensitive auth, security, CI, and dependency files.
 
 3. **Dependency Pinning:**
    - Frontend and backend dependencies use strict version constraints rather than `latest`.

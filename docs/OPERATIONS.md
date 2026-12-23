@@ -11,9 +11,11 @@ IdeaGPT exposes four dedicated health diagnostic routes:
 | Endpoint | Purpose | Healthy Response | Failure Indication |
 | :--- | :--- | :--- | :--- |
 | `GET /health` | Basic API liveness | `{"status": "healthy", "service": "IdeaGPT API"}` | 500 / Network Timeout |
+| `GET /health/live` | Process liveness & build identity | `{"status": "live", "service": "IdeaGPT API", "version": "...", "git_sha": "..."}` | 500 / Process down |
+| `GET /health/ready` | Database readiness (`SELECT 1`) | `{"status": "ready", "database": "connected"}` | 503 Service Unavailable |
 | `GET /health/ai` | AI Gateway status | `{"status": "healthy", "default_provider": "groq", ...}` | AI provider degraded |
 | `GET /health/providers` | Provider connectivity | `{"groq": "healthy", "openai": "missing_key", ...}` | Provider API failure |
-| `GET /health/config` | Non-secret config state | `{"APP_ENV": "production", "CLERK_JWT_ISSUER": "configured", ...}` | Missing required config |
+| `GET /health/config` | Non-secret config state | `{"APP_ENV": "production", "VERSION": "...", "GIT_SHA": "...", ...}` | Missing required config |
 
 ---
 
@@ -52,9 +54,9 @@ pnpm db:migrate
 
 ## 📊 Observability & Logging
 
-* **Structured Logging:** FastAPI outputs structured JSON logs with UTC timestamps, HTTP method, path, response status, and request duration in milliseconds.
+* **Structured Logging:** FastAPI outputs structured JSON logs with UTC timestamps, `request_id`, `version`, `git_sha`, HTTP method, path, response status, and request duration in milliseconds.
 * **Sensitive Data Redaction:** Headers containing `Authorization`, API keys, and secret credentials are automatically stripped from log traces.
-* **Prometheus Metrics:** `GET /metrics` (authenticated via `METRICS_SCRAPE_TOKEN` or Clerk JWT) returns standard Prometheus text exposition (`text/plain; version=0.0.4`).
+* **Prometheus Metrics:** `GET /metrics` (authenticated via `METRICS_SCRAPE_TOKEN` or Clerk JWT) returns standard Prometheus text exposition (`text/plain; version=0.0.4`), including `ideagpt_build_info{version,git_sha,app_env}`.
 
 ---
 
@@ -70,4 +72,4 @@ pnpm db:migrate
 
 1. **Database Unavailable (`/health/ready` returns 503):** Check `GET /health/db-diagnostics` (authenticated) for `failure_class`, verify PostgreSQL pool saturation (`DB_POOL_SIZE` / `DB_STATEMENT_TIMEOUT_MS`), and check managed DB health.
 2. **AI Provider Outage / Circuit Open:** `CircuitBreakerRegistry` opens automatically after repeated failures and routes evaluations to `DeterministicFallback`. Inspect `GET /ops/health-monitor` and `GET /health/providers`.
-3. **Bad Deployment / Rollback:** Roll back Vercel deployment to previous immutable build and redeploy previous Railway Docker image; if a schema migration is non-reversible, execute roll-forward hotfix migration.
+3. **Bad Deployment / Rollback:** Roll back Vercel deployment to previous immutable build and redeploy the previous immutable `ghcr.io/<owner>/ideagpt-api:sha-<commit>` Docker image; if a schema migration is non-reversible, execute roll-forward hotfix migration.

@@ -39,8 +39,8 @@ STATIC_BASELINE_MODELS: List[ModelDescriptor] = [
         context_window=131072,
         supports_structured_output=True,
         status=ModelStatus.ACTIVE,
-        configured=True,
-        available=True,
+        configured=False,
+        available=False,
     ),
     ModelDescriptor(
         provider="groq",
@@ -52,8 +52,8 @@ STATIC_BASELINE_MODELS: List[ModelDescriptor] = [
         context_window=131072,
         supports_structured_output=True,
         status=ModelStatus.ACTIVE,
-        configured=True,
-        available=True,
+        configured=False,
+        available=False,
     ),
     ModelDescriptor(
         provider="groq",
@@ -65,8 +65,8 @@ STATIC_BASELINE_MODELS: List[ModelDescriptor] = [
         context_window=131072,
         supports_structured_output=True,
         status=ModelStatus.ACTIVE,
-        configured=True,
-        available=True,
+        configured=False,
+        available=False,
     ),
     ModelDescriptor(
         provider="gemini",
@@ -91,17 +91,17 @@ STATIC_BASELINE_MODELS: List[ModelDescriptor] = [
         context_window=16384,
         supports_structured_output=True,
         status=ModelStatus.ACTIVE,
-        configured=True,
-        available=True,
+        configured=False,
+        available=False,
     ),
 ]
 
 
 class GatewayProviderRegistry:
-    def __init__(self):
+    def __init__(self) -> None:
         self._providers: Dict[str, BaseProviderAdapter] = {}
-        self._cached_models: List[ModelDescriptor] = list(STATIC_BASELINE_MODELS)
-        self._last_models_fetch: float = time.time()
+        self._cached_models: List[ModelDescriptor] = []
+        self._last_models_fetch: float = 0.0
         self._cached_health: Dict[str, ProviderDescriptor] = {}
         self._last_health_fetch: float = 0.0
         self._CACHE_TTL_SEC: float = 60.0

@@ -4,7 +4,7 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text, select, func
-from typing import Annotated
+from typing import Annotated, Any
 import asyncio
 import logging
 
@@ -143,7 +143,12 @@ async def health_check():
 @app.get("/api/health/live", summary="Liveness endpoint (prefixed)")
 async def health_live():
     """Fast process liveness check (no DB or vendor dependencies)."""
-    return {"status": "live", "service": "IdeaGPT API"}
+    return {
+        "status": "live",
+        "service": "IdeaGPT API",
+        "version": settings.VERSION,
+        "git_sha": settings.resolved_git_sha,
+    }
 
 @app.get("/health/ready", summary="Readiness endpoint")
 @app.get("/api/health/ready", summary="Readiness endpoint (prefixed)")
@@ -280,7 +285,7 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
         "APP_ENV": settings.APP_ENV,
     }
 
-    diag = {
+    diag: dict[str, Any] = {
         "env": env_status,
         "connection_target": safe_db_url,
         "host": host,
@@ -360,7 +365,7 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
         from app.core.database import AsyncSessionLocal
         async with AsyncSessionLocal() as session:
             res1 = await session.execute(text("SELECT 1;"))
-            _ = res1.scalar()
+            res1.scalar()
             diag["select_1"] = "OK"
             diag["auth_query"] = "OK"
             diag["tls_ssl"] = "OK"
