@@ -114,6 +114,23 @@ ideagpt_ai_tasks = Gauge(
     registry=metrics_registry,
 )
 
+ideagpt_build_info = Gauge(
+    "ideagpt_build_info",
+    "Build and deployment metadata for the running API instance",
+    labelnames=["version", "git_sha", "app_env"],
+    registry=metrics_registry,
+)
+
+try:
+    from app.core.config import settings as _settings
+    ideagpt_build_info.labels(
+        version=_settings.VERSION,
+        git_sha=_settings.resolved_git_sha,
+        app_env=_settings.APP_ENV,
+    ).set(1)
+except Exception:
+    pass
+
 
 # ---------------------------------------------------------------------------
 # Cardinality Protection & Route Normalization

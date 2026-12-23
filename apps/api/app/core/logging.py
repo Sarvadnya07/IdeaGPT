@@ -69,6 +69,7 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
         response.headers["x-request-id"] = request_id
 
         # Resolve client IP via trusted proxy topology (rejecting untrusted spoofing)
+        client_ip: str | None
         try:
             from app.core.proxy import get_client_ip
             client_ip = get_client_ip(request)
@@ -84,8 +85,14 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             "path": request.url.path,
             "status_code": response.status_code,
             "process_time_ms": round(process_time * 1000, 2),
-            "client_ip": client_ip
+            "client_ip": client_ip,
         }
+        try:
+            from app.core.config import settings
+            log_dict["version"] = settings.VERSION
+            log_dict["git_sha"] = settings.resolved_git_sha
+        except Exception:
+            pass
         
         print(json.dumps(log_dict))
         return response

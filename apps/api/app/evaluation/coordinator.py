@@ -152,7 +152,7 @@ class EvaluationCoordinator:
         try:
             await db.commit()
         except IntegrityError as exc:
-            # The partial unique index uq_evaluations_one_active_per_idea is
+            # The partial unique index uq_evaluations_active_per_idea is
             # the real concurrency guard; the SELECT above only pre-screens.
             # A concurrent request won the race — surface 409 like the
             # pre-screen path does.

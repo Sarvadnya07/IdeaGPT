@@ -56,3 +56,13 @@ pnpm build
 * **Authentication:** Never bypass Clerk or hardcode credentials.
 * **Tenancy:** All database queries must be scoped strictly to `current_user.id`.
 
+---
+
+## 🐙 Git & Review Workflow
+
+* **Branching:** GitHub Flow — branch from `main`, keep branches short-lived, and delete after merge.
+* **Commits:** Keep commits focused and atomic (avoid mixing unrelated refactors, formatting, and migrations) so `git bisect` and `git revert` remain reliable.
+* **Review Focus:** Automated CI handles lint, types, tests, and dependency audits; human review focuses on correctness, security, DB migration safety, and architecture.
+* **Recovery:** Never force-push or `git reset` shared `main` history. Undo merged changes with `git revert` in a new PR.
+
+

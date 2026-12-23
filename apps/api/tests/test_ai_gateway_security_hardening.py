@@ -273,14 +273,21 @@ def test_ssrf_blocks_unsafe_url_schemes():
 
 def test_ssrf_allows_legitimate_public_urls():
     """SSRFGuard must allow valid public internet hostnames."""
-    for public_url in [
-        "https://api.github.com",
-        "https://www.google.com",
-        "https://en.wikipedia.org",
-    ]:
-        hostname, ips = SSRFGuard.validate_url(public_url)
-        assert len(ips) > 0
-        assert hostname in public_url
+    import socket
+    from unittest.mock import patch
+
+    fake_public_dns = [
+        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 0))
+    ]
+    with patch("app.ai.gateway.security.ssrf.socket.getaddrinfo", return_value=fake_public_dns):
+        for public_url in [
+            "https://api.github.com",
+            "https://www.google.com",
+            "https://en.wikipedia.org",
+        ]:
+            hostname, ips = SSRFGuard.validate_url(public_url)
+            assert len(ips) > 0
+            assert hostname in public_url
 
 
 # ===========================================================================

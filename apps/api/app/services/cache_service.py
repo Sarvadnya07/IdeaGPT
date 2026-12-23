@@ -42,7 +42,8 @@ class EvaluationCacheManager:
                 cached_val = self.redis_client.get(key)
                 if cached_val:
                     logger.info("Evaluation cache hit (Redis).")
-                    return json.loads(cached_val.decode("utf-8"))
+                    raw = cached_val.decode("utf-8") if isinstance(cached_val, (bytes, bytearray)) else cached_val
+                    return json.loads(raw)
             except Exception as e:
                 logger.warning(f"Redis get failed: {e}")
                 

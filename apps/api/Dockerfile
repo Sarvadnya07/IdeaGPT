@@ -1,11 +1,14 @@
 FROM python:3.12-slim
 
+ARG GIT_SHA=unknown
+
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app \
-    PORT=8000
+    PORT=8000 \
+    GIT_SHA=${GIT_SHA}
 
 # Install essential runtime tools (curl for healthchecks, libpq5 for PostgreSQL)
 RUN apt-get update && apt-get install -y --no-install-recommends \

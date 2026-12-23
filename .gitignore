@@ -3,10 +3,17 @@
 # ==============================================================================
 node_modules/
 .pnpm-store/
+.npm/
 pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 npm-debug.log*
+*.log
+*.tmp
+*.pid
+*.pid.lock
+*.seed
+*.tsbuildinfo
 
 # ==============================================================================
 # 2. NEXT.JS BUILD & CACHE ARTIFACTS
@@ -18,7 +25,6 @@ dist/
 build/
 .swc/
 .vercel/
-*.tsbuildinfo
 next-env.d.ts
 
 # ==============================================================================
@@ -29,23 +35,29 @@ next-env.d.ts
 **/error.txt
 coverage/
 .nyc_output/
+.cache/
+tmp/
+temp/
 
 # ==============================================================================
 # 4. ENVIRONMENT VARIABLES & SECRETS
 # ==============================================================================
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env*.local
+.env.*
 *.env
-*.env.local
+*.env.*
 
 # Whitelist safe configuration templates
 !.env.example
+!.env.*.example
 !.env.template
+!.env.*.template
 !.env.sample
+!.env.*.sample
+
+# Local provider configuration
+.clerk/
+.vercel/
 
 # ==============================================================================
 # 5. PYTHON BACKEND & VIRTUAL ENVIRONMENTS
@@ -61,13 +73,21 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+test_vercel/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.pyright/
+.tox/
+.nox/
 .coverage
+.coverage.*
 htmlcov/
 *.db
+*.sqlite
 *.sqlite3
+*.pyc
+*.pyo
 
 # ==============================================================================
 # 6. IDEs, EDITORS & SYSTEM METADATA
@@ -97,4 +117,10 @@ playwright-report/
 test-results/
 blob-report/
 .vercel/
+.freebuff/
+
+# Tool-generated local state
+.codebase-memory/
+.reticle/
+.husky/_/
 .freebuff/

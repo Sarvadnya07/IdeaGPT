@@ -26,6 +26,7 @@ Logging rules:
   - Log errors without leaking credentials or stack traces to the client
 """
 
+import hmac
 import logging
 
 from fastapi import Depends, HTTPException, status, Request
@@ -66,7 +67,7 @@ async def verify_metrics_auth(
         )
 
     token = credentials.credentials
-    if settings.METRICS_SCRAPE_TOKEN and token == settings.METRICS_SCRAPE_TOKEN:
+    if settings.METRICS_SCRAPE_TOKEN and hmac.compare_digest(token, settings.METRICS_SCRAPE_TOKEN):
         return True
 
     await clerk_auth.verify_token(token)
