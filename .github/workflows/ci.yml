@@ -131,7 +131,8 @@ jobs:
 
       - name: Build Immutable API Container Image
         run: |
-          IMAGE_TAG="ghcr.io/${{ github.repository_owner }}/ideagpt-api:sha-${{ github.sha }}"
+          OWNER_LC="$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')"
+          IMAGE_TAG="ghcr.io/${OWNER_LC}/ideagpt-api:sha-${{ github.sha }}"
           docker build \
             -f apps/api/Dockerfile \
             --build-arg GIT_SHA="${{ github.sha }}" \
@@ -141,6 +142,7 @@ jobs:
       - name: Publish Immutable API Container Image to GHCR
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         run: |
-          IMAGE_TAG="ghcr.io/${{ github.repository_owner }}/ideagpt-api:sha-${{ github.sha }}"
+          OWNER_LC="$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')"
+          IMAGE_TAG="ghcr.io/${OWNER_LC}/ideagpt-api:sha-${{ github.sha }}"
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push "${IMAGE_TAG}"
