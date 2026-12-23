@@ -4,7 +4,7 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm build",
   "outputDirectory": ".next",
-  "ignoreCommand": "turbo query affected --base=$VERCEL_GIT_PREVIOUS_SHA --packages web --exit-code",
+  "ignoreCommand": "if [ -z \"$VERCEL_GIT_PREVIOUS_SHA\" ]; then exit 1; else turbo query affected --base=$VERCEL_GIT_PREVIOUS_SHA --packages web --exit-code; fi",
   "git": {
     "deploymentEnabled": true
   }
