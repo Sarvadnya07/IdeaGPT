@@ -18,6 +18,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.core.config import settings
 from app.core.proxy import get_client_ip
+from app.core.redis import normalize_redis_url
 
 logger = logging.getLogger(__name__)
 
@@ -41,8 +42,8 @@ def rate_limit_key_func(request: Request) -> str:
     return f"ip:{get_client_ip(request)}"
 
 
-# Determine storage backend (Redis URL if configured, otherwise process-local in-memory)
-storage_uri = settings.RATE_LIMIT_STORAGE_URL or settings.REDIS_URL
+# Determine storage backend (normalized Redis URL if configured, otherwise process-local in-memory)
+storage_uri = normalize_redis_url(settings.RATE_LIMIT_STORAGE_URL or settings.REDIS_URL)
 
 limiter = Limiter(
     key_func=rate_limit_key_func,

@@ -5,6 +5,7 @@ Provides centralized, bounded, timeout-safe Redis connections with automatic fal
 
 import logging
 from typing import Optional
+from urllib.parse import urlparse, urlunparse
 import redis.asyncio as aioredis
 from app.core.config import settings
 
@@ -13,19 +14,44 @@ logger = logging.getLogger(__name__)
 _redis_pool: Optional[aioredis.ConnectionPool] = None
 
 
+def normalize_redis_url(raw_url: Optional[str]) -> Optional[str]:
+    """
+    Safely normalize Redis URLs for managed TLS providers (e.g., Upstash).
+    Upstash closes non-TLS `redis://` connections immediately on port 6379.
+    Never logs or exposes credentials.
+    """
+    if not raw_url:
+        return None
+    cleaned = raw_url.strip()
+    if not cleaned:
+        return None
+    try:
+        parsed = urlparse(cleaned)
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme == "redis" and host.endswith(".upstash.io"):
+            parsed = parsed._replace(scheme="rediss")
+            return urlunparse(parsed)
+    except Exception:
+        return cleaned
+    return cleaned
+
+
 def get_redis_pool() -> Optional[aioredis.ConnectionPool]:
     """Returns the singleton Redis connection pool if REDIS_URL is configured."""
     global _redis_pool
-    if not settings.REDIS_URL:
+    redis_url = normalize_redis_url(settings.REDIS_URL)
+    if not redis_url:
         return None
 
     if _redis_pool is None:
         try:
             _redis_pool = aioredis.ConnectionPool.from_url(
-                settings.REDIS_URL,
+                redis_url,
                 max_connections=20,
-                socket_timeout=2.0,
-                socket_connect_timeout=2.0,
+                socket_timeout=5.0,
+                socket_connect_timeout=5.0,
+                retry_on_timeout=True,
+                health_check_interval=30,
                 decode_responses=True,
             )
             logger.info("Initialized shared async Redis connection pool.")

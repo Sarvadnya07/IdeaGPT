@@ -217,6 +217,7 @@ class Settings(BaseSettings):
         """Resolve deployment commit SHA from explicit config or platform env vars."""
         return (
             self.GIT_SHA
+            or os.getenv("RENDER_GIT_COMMIT")
             or os.getenv("VERCEL_GIT_COMMIT_SHA")
             or os.getenv("RAILWAY_GIT_COMMIT_SHA")
             or "unknown"
