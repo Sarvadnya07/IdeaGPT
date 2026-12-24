@@ -17,6 +17,14 @@ const scriptSrc = [
 ].join(" ");
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+const apiOrigin = (() => {
+  if (!apiUrl) return null;
+  try {
+    return new URL(apiUrl).origin;
+  } catch {
+    return null;
+  }
+})();
 
 const devOrigins = isDev
   ? [
@@ -40,7 +48,7 @@ const connectSrc = [
   "https://*.ideagpt.com",
   "https://*.ideagpt.dev",
   "https://*.vercel.app",
-  ...(apiUrl ? [apiUrl] : []),
+  ...(apiOrigin ? [apiOrigin] : []),
 ].join(" ");
 
 const nextConfig = {
