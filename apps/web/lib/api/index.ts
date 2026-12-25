@@ -17,9 +17,10 @@
  * endpoints (e.g., health checks) that do not require authentication.
  */
 import axios from "axios";
+import { getApiBaseUrl } from "./base-url";
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1",
+  baseURL: getApiBaseUrl(),
   headers: {
     "Content-Type": "application/json",
   },

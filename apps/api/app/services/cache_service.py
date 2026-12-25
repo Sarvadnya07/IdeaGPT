@@ -3,33 +3,48 @@ import json
 import logging
 from typing import Optional, Dict, Any
 import redis
-import os
+
+from app.core.config import settings
+from app.core.redis import normalize_redis_url, namespaced_redis_key
 
 logger = logging.getLogger(__name__)
 
+
 class EvaluationCacheManager:
     def __init__(self):
-        self.redis_url = os.getenv("REDIS_URL")
+        self.redis_url = normalize_redis_url(settings.REDIS_URL)
         self.redis_client = None
         self.local_cache: Dict[str, str] = {}  # In-memory fallback
-        
+
         if self.redis_url:
-            try:
-                self.redis_client = redis.from_url(self.redis_url, socket_timeout=2)
-                # Test connection
-                self.redis_client.ping()
-                logger.info("Evaluation cache connected to Redis.")
-            except Exception as e:
-                logger.warning(f"Redis cache connection failed: {e}. Falling back to in-memory cache.")
-                self.redis_client = None
+            self._connect()
+
+    def _connect(self) -> None:
+        if not self.redis_url:
+            return
+        try:
+            client = redis.from_url(
+                self.redis_url,
+                socket_timeout=5.0,
+                socket_connect_timeout=5.0,
+                retry_on_timeout=True,
+                health_check_interval=30,
+            )
+            client.ping()
+            self.redis_client = client
+            logger.info("Evaluation cache connected to Redis.")
+        except Exception as e:
+            logger.warning(f"Redis cache connection failed: {e}. Falling back to in-memory cache.")
+            self.redis_client = None
 
     def _generate_key(self, idea_text: str, prompt_version: str, model: str, provider: str) -> str:
         """
-        Creates a deterministic hash key.
+        Creates a deterministic, environment-namespaced hash key.
         """
         idea_hash = hashlib.sha256(idea_text.encode("utf-8")).hexdigest()
         raw_key = f"eval:{prompt_version}:{provider}:{model}:{idea_hash}"
-        return hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
+        return namespaced_redis_key("cache", digest)
 
     def get(self, idea_text: str, prompt_version: str, model: str, provider: str) -> Optional[dict]:
         """

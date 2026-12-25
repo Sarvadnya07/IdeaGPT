@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import { ApiErrorPayload, normalizeApiError } from "./errors";
 import { readDevTestToken } from "./dev-token";
+import { getApiBaseUrl, getApiConfigErrorMessage } from "./base-url";
 
 export type { ApiErrorPayload };
 
@@ -14,9 +15,9 @@ export function useApiClient() {
   const { getToken } = useAuth();
 
   const client = useMemo(() => {
+    const baseURL = getApiBaseUrl();
     const instance = axios.create({
-      baseURL:
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1",
+      baseURL,
       timeout: 45000,
       headers: {
         "Content-Type": "application/json",
@@ -25,6 +26,9 @@ export function useApiClient() {
 
     instance.interceptors.request.use(
       async (config: InternalAxiosRequestConfig) => {
+        if (!config.baseURL && !/^https?:\/\//i.test(config.url || "")) {
+          return Promise.reject(new Error(getApiConfigErrorMessage()));
+        }
         try {
           let token = await getToken();
           if (!token) {

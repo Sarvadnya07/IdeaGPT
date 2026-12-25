@@ -5,14 +5,15 @@ and reconciles actual consumption after execution.
 Supports shared Redis distributed state with bounded local in-memory fallback.
 """
 
-import os
-import uuid
 import json
 import logging
+import uuid
 from typing import Dict, Any, Optional
 from datetime import datetime, timezone
 from pydantic import BaseModel, Field
 
+from app.core.config import settings
+from app.core.redis import normalize_redis_url, namespaced_redis_key
 from app.ai.gateway.security.cost_guardrails import CostGuardrails, CostLimitException
 
 logger = logging.getLogger(__name__)
@@ -96,13 +97,13 @@ class AdmissionController:
         )
 
         # Try saving to Redis if configured
-        redis_url = os.getenv("REDIS_URL")
+        redis_url = normalize_redis_url(settings.REDIS_URL)
         if redis_url:
             try:
                 import redis
-                r = redis.from_url(redis_url, socket_timeout=1)
+                r = redis.from_url(redis_url, socket_timeout=5.0, socket_connect_timeout=5.0)
                 r.set(
-                    f"admit:{ticket.ticket_id}",
+                    namespaced_redis_key("admit", ticket.ticket_id),
                     ticket.model_dump_json(),
                     ex=int(cls.TICKET_TTL_SECONDS)
                 )
@@ -125,16 +126,17 @@ class AdmissionController:
         ticket: Optional[AdmissionTicket] = cls._reservations.pop(ticket_id, None)
 
         # Check Redis if not found in local reservations
-        redis_url = os.getenv("REDIS_URL")
+        redis_url = normalize_redis_url(settings.REDIS_URL)
         if not ticket and redis_url:
             try:
                 import redis
-                r = redis.from_url(redis_url, socket_timeout=1)
-                val = r.get(f"admit:{ticket_id}")
+                r = redis.from_url(redis_url, socket_timeout=5.0, socket_connect_timeout=5.0)
+                admit_key = namespaced_redis_key("admit", ticket_id)
+                val = r.get(admit_key)
                 if val:
                     ticket_data = json.loads(val.decode("utf-8") if isinstance(val, bytes) else val)
                     ticket = AdmissionTicket(**ticket_data)
-                    r.delete(f"admit:{ticket_id}")
+                    r.delete(admit_key)
             except Exception as e:
                 logger.debug(f"Redis admission lookup failed: {e}")
 

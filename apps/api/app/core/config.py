@@ -1,8 +1,11 @@
+import re
 from pathlib import Path
 import base64
 import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional, List
+
+_SCHEMA_NAME_RE = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]{0,62}$")
 
 # Locate apps/api/.env dynamically if present on local disk for development
 _API_DIR = Path(__file__).resolve().parent.parent.parent
@@ -54,6 +57,7 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"  # development | test | production
 
     DATABASE_URL: Optional[str] = "sqlite+aiosqlite:///./ideagpt.db"
+    DB_SCHEMA: Optional[str] = None
     REDIS_URL: Optional[str] = None
 
     # Rate Limiting & Abuse Protection
@@ -126,6 +130,7 @@ class Settings(BaseSettings):
     # Example: CORS_ORIGINS=http://localhost:3000,https://ideagpt.dev
     # ---------------------------------------------------------------------------
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001"
+    CORS_ORIGIN_REGEX: Optional[str] = None
 
     @property
     def clerk_issuer(self) -> Optional[str]:
@@ -151,6 +156,22 @@ class Settings(BaseSettings):
     def cors_origins_list(self) -> List[str]:
         """Parse the comma-separated CORS_ORIGINS into a list."""
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+
+    @property
+    def resolved_db_schema(self) -> Optional[str]:
+        """
+        Return the validated PostgreSQL schema name for environment isolation, or None
+        when unset (preserving default `public` / SQLite behavior).
+        Strictly validates against SQL identifier rules to prevent injection.
+        """
+        raw = (self.DB_SCHEMA or "").strip()
+        if not raw:
+            return None
+        if not _SCHEMA_NAME_RE.match(raw):
+            raise ValueError(
+                f"Invalid DB_SCHEMA='{raw}'. Must match ^[a-zA-Z_][a-zA-Z0-9_]{{0,62}}$."
+            )
+        return raw
 
     @property
     def async_database_url(self) -> str:
@@ -214,8 +235,11 @@ class Settings(BaseSettings):
     @property
     def resolved_git_sha(self) -> str:
         """Resolve deployment commit SHA from explicit config or platform env vars."""
+        explicit = (self.GIT_SHA or "").strip()
+        if explicit and explicit.lower() != "unknown":
+            return explicit
         return (
-            self.GIT_SHA
+            os.getenv("RENDER_GIT_COMMIT")
             or os.getenv("VERCEL_GIT_COMMIT_SHA")
             or os.getenv("RAILWAY_GIT_COMMIT_SHA")
             or "unknown"
@@ -245,9 +269,9 @@ try:
     settings.validate_production_config()
 except RuntimeError as err:
     import logging
-    if settings.APP_ENV == "production":
-        # F-04: fail closed at import time so a mis-configured production process
-        # cannot serve requests with an insecure configuration.
+    if settings.APP_ENV in ("production", "staging"):
+        # F-04: fail closed at import time so a mis-configured deployed process
+        # cannot serve requests with SQLite or insecure configuration.
         logging.getLogger("uvicorn.error").critical(str(err))
         raise
     logging.getLogger("uvicorn.error").error(str(err))

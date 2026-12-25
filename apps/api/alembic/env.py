@@ -83,6 +83,22 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
+def build_schema_include_name(target_schema: str | None):
+    """
+    Returns an Alembic include_name callback that restricts migration inspection
+    strictly to target_schema when schema isolation is configured.
+    """
+    if not target_schema:
+        return None
+
+    def _include_name(name, type_, parent_names):
+        if type_ == "schema":
+            return name == target_schema
+        return True
+
+    return _include_name
+
+
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode.
 
@@ -90,6 +106,9 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
+    from sqlalchemy import text
+
+    target_schema = settings.resolved_db_schema
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
@@ -97,9 +116,22 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+        is_postgres = connection.dialect.name == "postgresql"
+        configure_kwargs: dict = {
+            "connection": connection,
+            "target_metadata": target_metadata,
+        }
+        if is_postgres and target_schema:
+            # Restrict search_path and alembic_version table strictly to target_schema
+            connection.execute(text(f'SET search_path TO "{target_schema}"'))
+            # End SQLAlchemy 2.0's implicit autobegin transaction so Alembic owns the
+            # migration transaction (required by op.get_context().autocommit_block()).
+            connection.commit()
+            configure_kwargs["version_table_schema"] = target_schema
+            configure_kwargs["include_schemas"] = True
+            configure_kwargs["include_name"] = build_schema_include_name(target_schema)
+
+        context.configure(**configure_kwargs)
 
         with context.begin_transaction():
             context.run_migrations()
