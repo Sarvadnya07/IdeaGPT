@@ -124,6 +124,9 @@ def run_migrations_online() -> None:
         if is_postgres and target_schema:
             # Restrict search_path and alembic_version table strictly to target_schema
             connection.execute(text(f'SET search_path TO "{target_schema}"'))
+            # End SQLAlchemy 2.0's implicit autobegin transaction so Alembic owns the
+            # migration transaction (required by op.get_context().autocommit_block()).
+            connection.commit()
             configure_kwargs["version_table_schema"] = target_schema
             configure_kwargs["include_schemas"] = True
             configure_kwargs["include_name"] = build_schema_include_name(target_schema)
