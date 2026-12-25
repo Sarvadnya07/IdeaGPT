@@ -345,6 +345,8 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
         "error_details": None,
     }
 
+    diag_logger = logging.getLogger("ideagpt.diagnostics")
+
     if not host or "sqlite" in driver:
         diag["dns"] = "SKIPPED_SQLITE"
         diag["tcp"] = "SKIPPED_SQLITE"
@@ -356,8 +358,9 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
                 diag["select_1"] = "OK" if res.scalar() == 1 else "FAILED"
                 diag["auth_query"] = "OK"
         except Exception as exc:
+            diag_logger.warning("SQLite diagnostic query failed (%s)", type(exc).__name__, exc_info=True)
             diag["failure_class"] = "SQLITE_ERROR"
-            diag["error_details"] = f"{type(exc).__name__}: {exc}"
+            diag["error_details"] = "SQLite diagnostic check failed. See server logs."
         return diag
 
     # 1. DNS Resolution
@@ -370,14 +373,16 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
                 resolved_ips.append(ip_str)
         diag["dns"] = f"OK ({', '.join(resolved_ips)})"
     except socket.gaierror as gai:
-        diag["dns"] = f"FAILED: {gai}"
+        diag_logger.warning("DB diagnostic DNS lookup failed (%s)", type(gai).__name__, exc_info=True)
+        diag["dns"] = "FAILED (DNS resolution error)"
         diag["failure_class"] = "A_DNS"
-        diag["error_details"] = f"socket.gaierror: {gai}"
+        diag["error_details"] = "DNS resolution failed. See server logs."
         return diag
     except Exception as exc:
-        diag["dns"] = f"FAILED: {type(exc).__name__}: {exc}"
+        diag_logger.warning("DB diagnostic DNS lookup error (%s)", type(exc).__name__, exc_info=True)
+        diag["dns"] = "FAILED (DNS lookup error)"
         diag["failure_class"] = "A_DNS"
-        diag["error_details"] = str(exc)
+        diag["error_details"] = "DNS lookup failed. See server logs."
         return diag
 
     # 2. TCP Reachability
@@ -391,15 +396,16 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
         diag["failure_class"] = "D_TIMEOUT"
         diag["error_details"] = f"TCP connection timed out to {host}:{port}"
         return diag
-    except ConnectionRefusedError as cre:
+    except ConnectionRefusedError:
         diag["tcp"] = "FAILED (Connection Refused)"
         diag["failure_class"] = "C_CONNECTION_REFUSED"
         diag["error_details"] = f"Connection refused on {host}:{port}"
         return diag
     except Exception as exc:
-        diag["tcp"] = f"FAILED: {type(exc).__name__}: {exc}"
+        diag_logger.warning("DB diagnostic TCP reachability failed (%s)", type(exc).__name__, exc_info=True)
+        diag["tcp"] = "FAILED (Network routing error)"
         diag["failure_class"] = "B_NETWORK_ROUTING"
-        diag["error_details"] = str(exc)
+        diag["error_details"] = "TCP reachability check failed. See server logs."
         return diag
 
     # 3. PostgreSQL Handshake / Auth / Query
@@ -418,13 +424,18 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
             db_res = await session.execute(text("SELECT current_database();"))
             diag["current_database"] = db_res.scalar()
 
-            t_res = await session.execute(text("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public';"))
+            target_schema = settings.resolved_db_schema or "public"
+            t_res = await session.execute(
+                text("SELECT table_name FROM information_schema.tables WHERE table_schema = :schema;"),
+                {"schema": target_schema},
+            )
             diag["tables"] = [row[0] for row in t_res.all()]
     except Exception as exc:
         exc_name = type(exc).__name__
         exc_str = str(exc)
-        diag["auth_query"] = f"FAILED: {exc_name}"
-        diag["error_details"] = f"{exc_name}: {exc_str}"
+        diag_logger.warning("DB diagnostic PostgreSQL check failed (%s)", exc_name, exc_info=True)
+        diag["auth_query"] = "FAILED"
+        diag["error_details"] = "Database diagnostic query failed. See server logs."
 
         # Classify
         if "InvalidPassword" in exc_name or "password authentication failed" in exc_str.lower():
@@ -433,7 +444,7 @@ async def health_db_diagnostics(_: Annotated[bool, Depends(verify_metrics_auth)]
             diag["failure_class"] = "F_DATABASE_DOES_NOT_EXIST"
         elif "SSLError" in exc_name or "ssl" in exc_str.lower():
             diag["failure_class"] = "G_SSL"
-            diag["tls_ssl"] = f"FAILED: {exc_name}"
+            diag["tls_ssl"] = "FAILED"
         elif "Timeout" in exc_name:
             diag["failure_class"] = "D_TIMEOUT"
         elif "ConnectionRefused" in exc_name:
