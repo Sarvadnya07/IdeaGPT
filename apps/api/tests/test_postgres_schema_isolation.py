@@ -3,13 +3,12 @@ Unit tests for PostgreSQL schema isolation configuration and Alembic targeting.
 No live Supabase connection or cloud mutation is performed.
 """
 
-import importlib.util
 from pathlib import Path
 
 import pytest
 
 from app.core.config import Settings
-from app.core.database import build_pg_server_settings
+from app.core.database import build_pg_server_settings, is_supabase_pooler_host
 
 
 def _load_alembic_env_helper():
@@ -87,3 +86,32 @@ def test_alembic_include_name_isolates_target_schema():
     assert prod_filter("production", "schema", {}) is True
     assert prod_filter("preview", "schema", {}) is False
     assert prod_filter("public", "schema", {}) is False
+
+
+@pytest.mark.parametrize(
+    "host",
+    [
+        "pooler.supabase.com",
+        "aws-0-ap-south-1.pooler.supabase.com",
+        "AWS-0-US-EAST-1.POOLER.SUPABASE.COM.",
+    ],
+)
+def test_is_supabase_pooler_host_accepts_valid_hosts(host: str):
+    assert is_supabase_pooler_host(host) is True
+
+
+@pytest.mark.parametrize(
+    "host",
+    [
+        None,
+        "",
+        "   ",
+        "supabase.com",
+        "evil-pooler.supabase.com",
+        "notpooler.supabase.com",
+        "pooler.supabase.com.evil.example",
+        "evil.example/pooler.supabase.com",
+    ],
+)
+def test_is_supabase_pooler_host_rejects_malicious_or_lookalike_hosts(host: str | None):
+    assert is_supabase_pooler_host(host) is False

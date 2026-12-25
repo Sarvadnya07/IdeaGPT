@@ -17,6 +17,14 @@ is_serverless = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"
 default_pool_size = 5 if is_serverless else 20
 default_max_overflow = 5 if is_serverless else 10
 
+def is_supabase_pooler_host(host: str | None) -> bool:
+    """Return True only for pooler.supabase.com or a valid subdomain of it."""
+    if not host:
+        return False
+    normalized = host.strip().lower().rstrip(".")
+    return normalized == "pooler.supabase.com" or normalized.endswith(".pooler.supabase.com")
+
+
 def build_pg_server_settings(
     statement_timeout_ms: int,
     db_schema: str | None = None,
@@ -53,12 +61,13 @@ if "postgresql" in db_url or "asyncpg" in db_url:
         sslmode = query.pop("sslmode", None)
         if sslmode in ("require", "verify-ca", "verify-full"):
             connect_args["ssl"] = "require"
-        if parsed.port == 6543 or (parsed.host and "pooler.supabase.com" in parsed.host and parsed.port == 6543):
+        if parsed.port == 6543 or (is_supabase_pooler_host(parsed.host) and parsed.port == 6543):
             connect_args["statement_cache_size"] = 0
         if sslmode is not None:
             parsed = parsed.set(query=query)
             db_url = parsed.render_as_string(hide_password=False)
     except Exception:
+        # Leave db_url unchanged when URL parsing fails so SQLAlchemy surfaces the original error.
         pass
 
     _engine_kwargs.update({
