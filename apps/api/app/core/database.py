@@ -17,14 +17,30 @@ is_serverless = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"
 default_pool_size = 5 if is_serverless else 20
 default_max_overflow = 5 if is_serverless else 10
 
+def build_pg_server_settings(
+    statement_timeout_ms: int,
+    db_schema: str | None = None,
+) -> dict[str, str]:
+    """
+    Build PostgreSQL session server_settings including optional schema isolation.
+    When db_schema is set, search_path is restricted strictly to that schema so
+    queries cannot silently fall back to `public` or another environment's schema.
+    """
+    server_settings = {"statement_timeout": str(statement_timeout_ms)}
+    if db_schema:
+        server_settings["search_path"] = db_schema
+    return server_settings
+
+
 if "postgresql" in db_url or "asyncpg" in db_url:
     statement_timeout_ms = int(os.getenv("DB_STATEMENT_TIMEOUT_MS", "30000"))
     command_timeout_sec = float(os.getenv("DB_COMMAND_TIMEOUT_SEC", "35"))
     connect_args: dict[str, Any] = {
         "command_timeout": command_timeout_sec,
-        "server_settings": {
-            "statement_timeout": str(statement_timeout_ms),
-        },
+        "server_settings": build_pg_server_settings(
+            statement_timeout_ms,
+            db_schema=settings.resolved_db_schema,
+        ),
     }
 
     # asyncpg does not accept libpq's ?sslmode=... query parameter directly.

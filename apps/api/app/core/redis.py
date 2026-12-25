@@ -14,6 +14,30 @@ logger = logging.getLogger(__name__)
 _redis_pool: Optional[aioredis.ConnectionPool] = None
 
 
+def get_redis_namespace() -> str:
+    """
+    Returns a safe, normalized Redis key namespace derived from settings.APP_ENV
+    so Preview/staging, Production, development, and test never collide when
+    sharing a Redis instance.
+    """
+    raw = (getattr(settings, "APP_ENV", None) or "development").strip().lower()
+    if raw in ("prod", "production"):
+        return "production"
+    if raw in ("staging", "preview"):
+        return "preview"
+    if raw in ("test", "testing"):
+        return "test"
+    if raw in ("dev", "development"):
+        return "development"
+    return "development"
+
+
+def namespaced_redis_key(category: str, key: str) -> str:
+    """Formats an environment-isolated Redis key: `<env>:<category>:<key>`."""
+    clean_category = category.strip().strip(":")
+    return f"{get_redis_namespace()}:{clean_category}:{key}"
+
+
 def normalize_redis_url(raw_url: Optional[str]) -> Optional[str]:
     """
     Safely normalize Redis URLs for managed TLS providers (e.g., Upstash).

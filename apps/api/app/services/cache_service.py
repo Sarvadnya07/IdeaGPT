@@ -5,7 +5,7 @@ from typing import Optional, Dict, Any
 import redis
 
 from app.core.config import settings
-from app.core.redis import normalize_redis_url
+from app.core.redis import normalize_redis_url, namespaced_redis_key
 
 logger = logging.getLogger(__name__)
 
@@ -39,11 +39,12 @@ class EvaluationCacheManager:
 
     def _generate_key(self, idea_text: str, prompt_version: str, model: str, provider: str) -> str:
         """
-        Creates a deterministic hash key.
+        Creates a deterministic, environment-namespaced hash key.
         """
         idea_hash = hashlib.sha256(idea_text.encode("utf-8")).hexdigest()
         raw_key = f"eval:{prompt_version}:{provider}:{model}:{idea_hash}"
-        return hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
+        return namespaced_redis_key("cache", digest)
 
     def get(self, idea_text: str, prompt_version: str, model: str, provider: str) -> Optional[dict]:
         """

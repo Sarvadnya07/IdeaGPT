@@ -1,8 +1,11 @@
+import re
 from pathlib import Path
 import base64
 import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional, List
+
+_SCHEMA_NAME_RE = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]{0,62}$")
 
 # Locate apps/api/.env dynamically if present on local disk for development
 _API_DIR = Path(__file__).resolve().parent.parent.parent
@@ -54,6 +57,7 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"  # development | test | production
 
     DATABASE_URL: Optional[str] = "sqlite+aiosqlite:///./ideagpt.db"
+    DB_SCHEMA: Optional[str] = None
     REDIS_URL: Optional[str] = None
 
     # Rate Limiting & Abuse Protection
@@ -154,6 +158,22 @@ class Settings(BaseSettings):
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
 
     @property
+    def resolved_db_schema(self) -> Optional[str]:
+        """
+        Return the validated PostgreSQL schema name for environment isolation, or None
+        when unset (preserving default `public` / SQLite behavior).
+        Strictly validates against SQL identifier rules to prevent injection.
+        """
+        raw = (self.DB_SCHEMA or "").strip()
+        if not raw:
+            return None
+        if not _SCHEMA_NAME_RE.match(raw):
+            raise ValueError(
+                f"Invalid DB_SCHEMA='{raw}'. Must match ^[a-zA-Z_][a-zA-Z0-9_]{{0,62}}$."
+            )
+        return raw
+
+    @property
     def async_database_url(self) -> str:
         """
         Normalize DATABASE_URL for SQLAlchemy async engine (asyncpg or aiosqlite).
@@ -215,9 +235,11 @@ class Settings(BaseSettings):
     @property
     def resolved_git_sha(self) -> str:
         """Resolve deployment commit SHA from explicit config or platform env vars."""
+        explicit = (self.GIT_SHA or "").strip()
+        if explicit and explicit.lower() != "unknown":
+            return explicit
         return (
-            self.GIT_SHA
-            or os.getenv("RENDER_GIT_COMMIT")
+            os.getenv("RENDER_GIT_COMMIT")
             or os.getenv("VERCEL_GIT_COMMIT_SHA")
             or os.getenv("RAILWAY_GIT_COMMIT_SHA")
             or "unknown"

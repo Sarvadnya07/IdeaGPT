@@ -9,7 +9,9 @@ import hashlib
 import json
 import logging
 from typing import Dict, Any, Optional
-import os
+
+from app.core.config import settings
+from app.core.redis import normalize_redis_url, namespaced_redis_key
 
 logger = logging.getLogger(__name__)
 
@@ -42,12 +44,13 @@ class ResearchCacheService:
         key = cls.generate_cache_key(task_type, query, provider)
 
         # 1. Try Redis synchronous client if REDIS_URL exists
-        redis_url = os.getenv("REDIS_URL")
+        redis_url = normalize_redis_url(settings.REDIS_URL)
+        redis_key = namespaced_redis_key("rescache", key)
         if redis_url:
             try:
                 import redis
-                r = redis.from_url(redis_url, socket_timeout=1)
-                cached = r.get(f"rescache:{key}")
+                r = redis.from_url(redis_url, socket_timeout=5.0, socket_connect_timeout=5.0)
+                cached = r.get(redis_key)
                 if cached:
                     cls._telemetry_hits += 1
                     logger.debug(f"Research cache HIT (Redis) for query: {query[:50]}")
@@ -85,12 +88,13 @@ class ResearchCacheService:
         now = time.time()
 
         # 1. Try Redis if configured
-        redis_url = os.getenv("REDIS_URL")
+        redis_url = normalize_redis_url(settings.REDIS_URL)
+        redis_key = namespaced_redis_key("rescache", key)
         if redis_url:
             try:
                 import redis
-                r = redis.from_url(redis_url, socket_timeout=1)
-                r.set(f"rescache:{key}", json.dumps(data), ex=ttl)
+                r = redis.from_url(redis_url, socket_timeout=5.0, socket_connect_timeout=5.0)
+                r.set(redis_key, json.dumps(data), ex=ttl)
             except Exception as e:
                 logger.debug(f"Redis research cache set failed: {e}")
 
