@@ -1,8 +1,11 @@
 "use client";
 
 import React, { use } from "react";
+import Link from "next/link";
 import { useProjects } from "../../../../hooks/useProjects";
-import { AlertTriangle, Clock, Trash2 } from "lucide-react";
+import { useIdea } from "../../../../hooks/useIdea";
+import { useIdeaEvaluations } from "../../../../hooks/useEvaluation";
+import { AlertTriangle, CheckCircle2, Clock, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function ProjectOverviewPage({
@@ -15,6 +18,10 @@ export default function ProjectOverviewPage({
 
   const { slug } = use(params);
   const project = projectsQuery.data?.items.find((p) => p.slug === slug);
+  const { ideasQuery } = useIdea(project?.id || null);
+  const latestIdea = ideasQuery.data?.[0] || null;
+  const { data: evaluations } = useIdeaEvaluations(latestIdea?.id || null);
+  const latestEvaluation = evaluations?.[0] || null;
 
   if (projectsQuery.isLoading)
     return (
@@ -64,16 +71,68 @@ export default function ProjectOverviewPage({
             <h3 className="text-lg font-bold text-white mb-4">
               Pending Actions
             </h3>
-            <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-4 text-sm text-indigo-200">
-              Complete your startup profile to generate an AI evaluation.
-            </div>
+            {latestEvaluation ? (
+              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-4 text-sm text-emerald-200 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>
+                    Latest evaluation completed ({latestEvaluation.status}
+                    {typeof latestEvaluation.result_payload?.score === "number"
+                      ? ` — Score: ${latestEvaluation.result_payload.score}/100`
+                      : ""}
+                    ).
+                  </span>
+                </div>
+                <Link
+                  href={`/projects/${slug}/analysis`}
+                  className="text-indigo-300 hover:underline text-xs font-semibold shrink-0"
+                >
+                  View Analysis
+                </Link>
+              </div>
+            ) : latestIdea ? (
+              <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-4 text-sm text-indigo-200 flex items-center justify-between gap-3">
+                <span>
+                  Idea saved. Run an AI evaluation to generate scores, SWOT, and recommendations.
+                </span>
+                <Link
+                  href={`/projects/${slug}/analysis`}
+                  className="text-indigo-300 hover:underline text-xs font-semibold shrink-0"
+                >
+                  Run Evaluation
+                </Link>
+              </div>
+            ) : (
+              <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-4 text-sm text-indigo-200 flex items-center justify-between gap-3">
+                <span>
+                  Complete your startup profile to generate an AI evaluation.
+                </span>
+                <Link
+                  href={`/projects/${slug}/idea`}
+                  className="text-indigo-300 hover:underline text-xs font-semibold shrink-0"
+                >
+                  Define Idea
+                </Link>
+              </div>
+            )}
           </div>
 
           <div className="bg-[#0b0b0d] border border-zinc-800/60 rounded-xl p-6">
             <h3 className="text-lg font-bold text-white mb-4">
               Recent Activity
             </h3>
-            <p className="text-zinc-500 text-sm">Workspace initialized.</p>
+            {latestEvaluation ? (
+              <p className="text-zinc-400 text-sm">
+                Evaluation {latestEvaluation.status.toLowerCase()} on{" "}
+                {new Date(latestEvaluation.created_at).toLocaleDateString()}.
+              </p>
+            ) : latestIdea ? (
+              <p className="text-zinc-400 text-sm">
+                Idea &ldquo;{latestIdea.title}&rdquo; saved.
+              </p>
+            ) : (
+              <p className="text-zinc-500 text-sm">Workspace initialized.</p>
+            )}
           </div>
         </div>
 

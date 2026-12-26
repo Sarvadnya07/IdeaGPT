@@ -288,6 +288,29 @@ export default function AnalysisPage({
               <p className="text-zinc-400 text-sm">
                 Here is the architectural and strategic breakdown of your idea.
               </p>
+              {(
+                String(activeEval.provider || metadata.provider || "").toLowerCase().includes("deterministic") ||
+                String(activeEval.model_used || metadata.model_used || "").toLowerCase().includes("rule-based") ||
+                Boolean(metadata.fallback_used)
+              ) && (
+                <div
+                  role="status"
+                  className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+                >
+                  <span className="font-bold">Heuristic Fallback Active:</span>{" "}
+                  Requested LLM provider was unavailable, so this evaluation ran on{" "}
+                  <span className="font-mono">
+                    {String(activeEval.provider || metadata.provider || "deterministic")}
+                  </span>
+                  {activeEval.model_used || metadata.model_used ? (
+                    <>
+                      {" "}
+                      (<span className="font-mono">{String(activeEval.model_used || metadata.model_used)}</span>)
+                    </>
+                  ) : null}
+                  . Scores are heuristic estimates, not live LLM output.
+                </div>
+              )}
             </div>
             <div className="flex items-center gap-4">
               <div className="w-20 h-20 rounded-full border-4 border-indigo-500 flex items-center justify-center bg-indigo-500/10">
@@ -697,8 +720,15 @@ export default function AnalysisPage({
                   color="bg-orange-500/10 text-orange-400"
                 >
                   <div className="space-y-3">
-                    {Object.entries(insights.risk_analysis).map(
-                      ([key, risk]) => (
+                    {Object.entries(insights.risk_analysis)
+                      .filter(
+                        ([key, risk]) =>
+                          key !== "provenance" &&
+                          risk !== null &&
+                          typeof risk === "object" &&
+                          "level" in risk,
+                      )
+                      .map(([key, risk]) => (
                         <div key={key} className="flex items-start gap-3">
                           <span
                             className={`text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-widest shrink-0 mt-0.5 ${
@@ -1007,7 +1037,7 @@ export default function AnalysisPage({
                       </span>
                     </div>
                     <p className="text-[11px] text-zinc-400 mt-1">
-                      120B parameter flagship reasoning & analysis
+                      70B parameter flagship reasoning & analysis
                     </p>
                   </button>
 

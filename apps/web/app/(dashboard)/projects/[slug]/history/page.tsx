@@ -82,7 +82,13 @@ export default function EvaluationHistoryPage() {
   const { ideasQuery } = useIdea(currentProject?.id || null);
   const ideaId = ideasQuery.data?.[0]?.id || null;
 
-  const { data: history, isLoading, refetch } = useEvaluationHistory(ideaId);
+  const {
+    data: history,
+    isLoading: isHistoryLoading,
+    refetch,
+  } = useEvaluationHistory(ideaId);
+  const isLoading =
+    projectsQuery.isLoading || ideasQuery.isLoading || isHistoryLoading;
 
   // Sync state with URL params on initial load or popstate
   useEffect(() => {
