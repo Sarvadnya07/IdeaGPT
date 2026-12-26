@@ -38,8 +38,14 @@ export default function IdeaSubmissionPage() {
   const currentProject = projects.find((p) => p.slug === slug);
   const projectId = currentProject?.id || null;
 
-  const { ideaQuery, saveIdeaMutation, triggerEvaluationMutation } =
-    useIdeaSubmission(projectId);
+  const { ideasListQuery } = useIdeaSubmission(projectId);
+  const existingIdea = ideasListQuery.data?.[0] || null;
+  const existingIdeaId = existingIdea?.id || null;
+
+  const { saveIdeaMutation, triggerEvaluationMutation } =
+    useIdeaSubmission(projectId, existingIdeaId);
+
+  const hydratedIdeaIdRef = useRef<string | null>(null);
 
   const [formData, setFormData] = useState<IdeaData>({
     problem_statement: "",
@@ -57,12 +63,34 @@ export default function IdeaSubmissionPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
 
-  // Populate initial data
+  // Hydrate persisted idea fields once per idea ID (prevents background refetches
+  // from overwriting active user edits and fixes empty form state on load).
   useEffect(() => {
-    if (ideaQuery.data) {
-      setFormData((prev) => ({ ...prev, ...ideaQuery.data }));
+    if (!existingIdea || hydratedIdeaIdRef.current === existingIdea.id) return;
+    let parsedNotes: Record<string, string> = {};
+    if (existingIdea.notes) {
+      try {
+        const candidate = JSON.parse(existingIdea.notes);
+        if (candidate && typeof candidate === "object") {
+          parsedNotes = candidate;
+        }
+      } catch {
+        parsedNotes = { additional_notes: existingIdea.notes };
+      }
     }
-  }, [ideaQuery.data]);
+    setFormData((prev) => ({
+      ...prev,
+      ...existingIdea,
+      target_audience: existingIdea.target_users || "",
+      business_model: existingIdea.business_model || "",
+      unique_selling_proposition: parsedNotes.usp || existingIdea.unique_selling_proposition || "",
+      technology_stack: parsedNotes.tech_stack || existingIdea.technology_stack || "",
+      budget: parsedNotes.budget || existingIdea.budget || "",
+      timeline: parsedNotes.timeline || existingIdea.timeline || "",
+      additional_notes: parsedNotes.additional_notes || existingIdea.additional_notes || "",
+    }));
+    hydratedIdeaIdRef.current = existingIdea.id || null;
+  }, [existingIdea]);
 
   const doSave = useCallback(
     async (data: IdeaData) => {

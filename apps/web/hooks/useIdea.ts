@@ -28,6 +28,18 @@ export interface IdeaData {
   technical_risks?: string;
 }
 
+export function deriveIdeaTitle(text?: string, maxLength = 80): string {
+  const cleaned = (text || "").trim().replace(/\s+/g, " ");
+  if (!cleaned) return "Untitled Idea";
+  if (cleaned.length <= maxLength) return cleaned;
+  const slice = cleaned.slice(0, maxLength);
+  const lastSpace = slice.lastIndexOf(" ");
+  if (lastSpace > 0) {
+    return slice.slice(0, lastSpace).trimEnd().replace(/[,.;:!?-]+$/, "");
+  }
+  return slice;
+}
+
 export function normalizeIdeaPayload(
   data: Partial<IdeaData>,
 ): Record<string, any> {
@@ -66,7 +78,7 @@ export function normalizeIdeaPayload(
     title:
       data.title ||
       (data.elevator_pitch
-        ? data.elevator_pitch.slice(0, 50)
+        ? deriveIdeaTitle(data.elevator_pitch, 80)
         : "Untitled Idea"),
     problem_statement: problem.length >= 10 ? problem : problem.padEnd(10, " "),
     solution_description:
