@@ -45,8 +45,14 @@ describe("normalizeApiError", () => {
     expect(normalizeApiError(axiosError(429)).message).toContain("Rate limit");
   });
 
-  it("falls back to a generic message for 5xx without server detail", () => {
-    expect(normalizeApiError(axiosError(503)).message).toContain("Internal Server Error");
+  it("falls back to a generic message for 500 without server detail", () => {
+    expect(normalizeApiError(axiosError(500)).message).toContain("Internal Server Error");
+  });
+
+  it("maps 503 gateway/cold-start errors to a retryable waking-up message", () => {
+    const result = normalizeApiError(axiosError(503));
+    expect(result.isNetworkError).toBe(true);
+    expect(result.message).toContain("waking up");
   });
 
   it("reports a network error when no response was received", () => {
