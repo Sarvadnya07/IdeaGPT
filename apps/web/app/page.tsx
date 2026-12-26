@@ -554,9 +554,14 @@ export default function LandingPage() {
               <Link href="/api-docs" className="hover:text-white transition-colors">
                 API Reference
               </Link>
-              <Link href="/guides" className="hover:text-white transition-colors">
-                Guides
-              </Link>
+              <a
+                href="https://github.com/Sarvadnya07/IdeaGPT/blob/main/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                Setup &amp; Self-Hosting
+              </a>
             </div>
           </div>
 
