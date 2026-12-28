@@ -49,11 +49,7 @@
 
 ## 📸 Screenshots & Demo
 
-_(Note: Replace placeholder links with actual demo screenshots when ready)_
-
-|                                                      Dashboard Overview                                                       |                                              Idea Analysis & Insights                                               |
-| :---------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: |
-| <img src="https://via.placeholder.com/600x350/0c0c0e/ffffff?text=Dashboard+Overview" alt="Dashboard Overview" width="100%" /> | <img src="https://via.placeholder.com/600x350/0c0c0e/ffffff?text=Idea+Analysis" alt="Idea Analysis" width="100%" /> |
+Live screenshots and a verified demo walkthrough will be added here when maintained project captures are available. The repository currently does not publish product screenshots in this section.
 
 ---
 
@@ -84,7 +80,7 @@ _(Note: Replace placeholder links with actual demo screenshots when ready)_
 
 ## 🏗️ Architecture
 
-IdeaGPT is structured as an enterprise-ready **Turborepo** monorepo, strictly separating frontend presentation layers from robust backend inference and data APIs. The Next.js client handles session states and optimistic UI updates while the Python-based FastAPI backend orchestrates heavy LLM inference, schema generation, and asynchronous PostgreSQL persistence.
+IdeaGPT is structured as a **Turborepo** monorepo, strictly separating frontend presentation layers from robust backend inference and data APIs. The Next.js client handles session states and optimistic UI updates while the Python-based FastAPI backend orchestrates heavy LLM inference, schema generation, and asynchronous PostgreSQL persistence.
 
 ---
 
