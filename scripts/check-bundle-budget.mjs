@@ -15,24 +15,29 @@ const FAIL_KB = 1400;
 const indexHtmlPath = path.resolve("apps/web/.next/server/app/index.html");
 const chunksDir = path.resolve("apps/web/.next/static/chunks");
 
-if (!fs.existsSync(indexHtmlPath)) {
+let html;
+try {
+  html = fs.readFileSync(indexHtmlPath, "utf8");
+} catch {
   console.error(`Missing ${indexHtmlPath}. Run 'pnpm --filter web build' first.`);
   process.exit(1);
 }
 
-const html = fs.readFileSync(indexHtmlPath, "utf8");
 const matches = [...new Set(html.match(/\/_next\/static\/chunks\/[^"]+\.js/g) || [])];
 
 let totalBytes = 0;
 let hasMermaid = false;
 
 for (const ref of matches) {
-  const filename = ref.split("/").pop();
+  const filename = path.basename(ref);
   const fullPath = path.join(chunksDir, filename);
-  if (!fs.existsSync(fullPath)) continue;
-  const stat = fs.statSync(fullPath);
-  totalBytes += stat.size;
-  const content = fs.readFileSync(fullPath, "utf8");
+  let content;
+  try {
+    content = fs.readFileSync(fullPath, "utf8");
+  } catch {
+    continue;
+  }
+  totalBytes += Buffer.byteLength(content, "utf8");
   if (content.includes("mermaid")) {
     hasMermaid = true;
   }

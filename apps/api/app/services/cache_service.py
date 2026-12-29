@@ -4,7 +4,7 @@ import json
 import logging
 import random
 import time
-from typing import Optional, Tuple
+from typing import Optional
 import redis
 
 from app.core.config import settings
@@ -27,7 +27,7 @@ class EvaluationCacheManager:
         self.redis_client: Optional[redis.Redis] = None
         self._redis_init_attempted: bool = False
         self.max_local_entries: int = max_local_entries
-        self.local_cache: "OrderedDict[str, Tuple[float, str]]" = OrderedDict()
+        self.local_cache: "OrderedDict[str, tuple[float, str]]" = OrderedDict()
 
     def _get_redis_client(self) -> Optional[redis.Redis]:
         if self.redis_client is not None:

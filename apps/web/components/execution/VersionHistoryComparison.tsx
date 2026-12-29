@@ -116,8 +116,8 @@ export const VersionHistoryComparison: React.FC<VersionHistoryComparisonProps> =
         {/* Rows */}
         <div className="space-y-2">
           {rows.map((row, idx) => {
-            const _scoreCurrent = row.metrics?.[0]?.before ?? row.metrics?.[0]?.before ?? "N/A";
-            const _scoreTarget = row.metrics?.[0]?.after ?? row.metrics?.[0]?.after ?? "N/A";
+            const _scoreCurrent = row.metrics?.[0]?.before ?? "N/A";
+            const _scoreTarget = row.metrics?.[0]?.after ?? "N/A";
 
             return (
               <div key={idx} className="p-4 rounded-lg border border-zinc-800/80 bg-zinc-900/60 space-y-3">
