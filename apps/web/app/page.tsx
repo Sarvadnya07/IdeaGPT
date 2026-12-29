@@ -67,8 +67,8 @@ export default function LandingPage() {
       {/* Top Announcement Banner */}
       <div id="updates" className="w-full bg-[#0B0B0E] border-b border-zinc-800/60 py-2 z-50">
         <div className="page-shell flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-zinc-300 text-center">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
-          <span className="font-mono font-bold text-emerald-400 uppercase tracking-wider">
+          <span className="inline-block w-2 h-2 rounded-full bg-amber-400" />
+          <span className="font-mono font-bold text-amber-400 uppercase tracking-wider">
             PLATFORM:
           </span>
           <span className="text-zinc-300">
@@ -76,7 +76,7 @@ export default function LandingPage() {
           </span>
           <Link
             href="/docs"
-            className="text-emerald-400 hover:text-emerald-300 font-bold ml-1 inline-flex items-center gap-0.5 hover:underline"
+            className="text-amber-400 hover:text-amber-300 font-bold ml-1 inline-flex items-center gap-0.5 hover:underline"
           >
             Read docs &rarr;
           </Link>
@@ -109,8 +109,8 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
           {/* Left Column */}
           <div className="lg:col-span-5 space-y-5 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[10px] font-mono font-bold bg-[#111115] border border-zinc-800 text-zinc-300 tracking-wider shadow-inner">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[10px] font-mono font-bold bg-[#111115] border border-amber-400/25 text-zinc-200 tracking-wider shadow-inner">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
               <span>IDEA &rarr; EVIDENCE &rarr; REASONING &rarr; DECISION</span>
             </div>
 
@@ -182,8 +182,11 @@ export default function LandingPage() {
           </div>
 
           {/* Right Column: Product Preview Card */}
-          <div className="lg:col-span-7 self-center w-full">
+          <div className="lg:col-span-7 self-center w-full space-y-2">
             <HeroIntelligenceCard />
+            <p className="text-[10px] font-mono text-zinc-500 text-right">
+              Illustrative preview — live evaluations depend on your project input and configured provider.
+            </p>
           </div>
         </div>
       </section>
@@ -204,7 +207,7 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-4">
             <div className="space-y-2.5">
-              <span className="text-[10px] font-mono font-bold text-[#00C29A] uppercase tracking-widest">
+              <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">
                 Why IdeaGPT
               </span>
               <h2 className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-extrabold tracking-tight text-white leading-[1.1]">
@@ -273,7 +276,7 @@ export default function LandingPage() {
                 >
                   <div>
                     <div className="flex items-center gap-2.5 mb-2">
-                      <Icon className="w-4 h-4 text-[#00C29A] shrink-0" />
+                      <Icon className="w-4 h-4 text-amber-400 shrink-0" />
                       <h3 className="text-sm font-bold text-white tracking-tight">
                         {item.title}
                       </h3>
@@ -306,46 +309,52 @@ export default function LandingPage() {
               {
                 title: "Startup Founders",
                 desc: "Pressure-test venture theses, spot distribution wedges, and prepare structured plans before fundraising or writing code.",
-                output: "Scorecard & Pitch Deck",
+                output: "Evaluate an idea",
+                href: "/ai-analysis",
               },
               {
                 title: "Student Entrepreneurs",
                 desc: "Turn hackathon concepts and capstone projects into structured, defensible plans with clear scope and market framing.",
-                output: "SWOT & Execution Plan",
+                output: "Start a workspace",
+                href: "/sign-up",
               },
               {
                 title: "Product Managers",
                 desc: "Evaluate new product lines, map incumbent gaps, and align engineering and leadership around scoped milestones.",
-                output: "PRD & Phased Roadmap",
+                output: "Open PRD generator",
+                href: "/prd-generator",
               },
               {
                 title: "Indie Hackers",
                 desc: "Quickly filter multiple side-project ideas for demand and build complexity before committing nights and weekends.",
-                output: "Side-by-Side Compare",
+                output: "Build a roadmap",
+                href: "/roadmap",
               },
               {
                 title: "Innovation Teams",
                 desc: "Standardize internal venture evaluation with isolated workspaces, repeatable rubrics, and shared decision history.",
-                output: "Versioned Reports",
+                output: "Compare ideas",
+                href: "/compare",
               },
             ].map((item) => (
-              <div
+              <Link
                 key={item.title}
-                onMouseMove={handleCardSpotlight}
-                className="spotlight-card p-4 rounded-xl bg-[#0D0D10] border border-zinc-800/80 hover:border-zinc-700 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-2.5"
+                href={item.href}
+                className="spotlight-card group p-4 rounded-xl bg-[#0D0D10] border border-zinc-800/80 hover:border-[#00C29A]/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-white tracking-tight">
+                  <h3 className="text-xs sm:text-sm font-bold text-white tracking-tight group-hover:text-[#00C29A] transition-colors">
                     {item.title}
                   </h3>
                   <p className="mt-1.5 text-[11px] sm:text-xs text-zinc-400 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
-                <div className="pt-2 border-t border-zinc-800/60 text-[10px] font-mono text-[#00C29A]/90">
-                  {item.output}
+                <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between text-[10px] font-mono text-[#00C29A]/90">
+                  <span>{item.output}</span>
+                  <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -363,8 +372,9 @@ export default function LandingPage() {
             Transparent plans for solo builders and teams.
           </h2>
           <p className="mt-3 text-xs text-zinc-400 leading-relaxed">
-            IdeaGPT is free to start. Paid plans increase workspace limits,
-            evaluation throughput, and team features. See the{" "}
+            IdeaGPT is free to start and works with your own AI provider keys
+            (BYOK). Online payment processing is not enabled yet — paid plans
+            currently show plan details. See the{" "}
             <Link href="/pricing" className="text-[#00E5FF] hover:underline">
               pricing page
             </Link>{" "}
@@ -385,20 +395,22 @@ export default function LandingPage() {
                     : "bg-[#0D0D10] border-zinc-800/80"
                 }`}
               >
-                {isFeatured && (
-                  <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-[#00C29A] text-zinc-950 text-[10px] font-bold uppercase tracking-wider">
-                    Recommended
-                  </div>
-                )}
                 <div>
-                  <h3 className="text-base font-bold text-white">{plan.name}</h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-base font-bold text-white">{plan.name}</h3>
+                    {isFeatured && (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-bold uppercase tracking-wider shrink-0 shadow-[0_0_16px_rgba(251,191,36,0.3)]">
+                        Recommended
+                      </span>
+                    )}
+                  </div>
                   <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
                     {plan.tagline}
                   </p>
                   <div className="mt-5 flex items-baseline gap-1">
                     <span
                       className={`text-4xl font-black tabular-nums transition-colors duration-200 ${
-                        isFeatured ? "text-[#00C29A]" : "text-white group-hover:text-[#00C29A]"
+                        isFeatured ? "text-amber-400" : "text-white group-hover:text-amber-400"
                       }`}
                     >
                       ${plan.price}
@@ -439,13 +451,20 @@ export default function LandingPage() {
       <section id="faq" className="cv-auto page-shell py-14 lg:py-16 xl:py-20 relative z-10">
         <ScrollReveal>
         <div className="max-w-4xl mx-auto">
-        <div className="mb-10 text-center">
+        <div className="mb-10 text-center space-y-3">
           <span className="text-[10px] font-mono font-bold text-[#00C29A] uppercase tracking-widest">
             FAQ
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             Frequently asked questions
           </h2>
+          <Link
+            href="/faq"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#00C29A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+          >
+            Read the full FAQ
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
         </div>
         <div className="space-y-3">
           {faqs.map((faq, index) => {
@@ -463,10 +482,10 @@ export default function LandingPage() {
                   aria-expanded={isOpen}
                   className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
                 >
-                  <span className={`text-sm font-bold transition-colors ${isOpen ? "text-[#00E5FF]" : "text-white"}`}>{faq.q}</span>
+                  <span className={`text-sm font-bold transition-colors ${isOpen ? "text-amber-300" : "text-white"}`}>{faq.q}</span>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 transition-all duration-200 ${
-                      isOpen ? "rotate-180 text-[#00E5FF]" : "text-zinc-400"
+                      isOpen ? "rotate-180 text-amber-400" : "text-zinc-400"
                     }`}
                   />
                 </button>
@@ -492,7 +511,7 @@ export default function LandingPage() {
           <div className="absolute right-0 top-0 w-96 h-96 bg-[#00C29A]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-4 max-w-xl text-left relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-[#00C29A]/10 border border-[#00C29A]/25 text-[#00C29A]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-amber-400/10 border border-amber-400/30 text-amber-300">
               Free Workspace · Bring Your Own Keys
             </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
@@ -547,12 +566,18 @@ export default function LandingPage() {
             <p className="text-zinc-400 text-xs leading-relaxed max-w-md">
               &copy; {new Date().getFullYear()} IdeaGPT. AI-powered product validation and technical planning.
             </p>
+            <p className="text-[11px] font-mono text-zinc-500">
+              Open source · BYOK · MIT License
+            </p>
+            <p className="text-[11px] text-zinc-500">
+              AI-generated outputs should be independently verified.
+            </p>
             <div className="flex items-center gap-4 pt-2 text-zinc-400">
               <a
                 href="https://github.com/Sarvadnya07/IdeaGPT"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#00E5FF] transition-colors"
+                className="hover:text-amber-400 transition-colors"
               >
                 GitHub
               </a>
@@ -560,7 +585,7 @@ export default function LandingPage() {
                 href="https://github.com/Sarvadnya07/IdeaGPT/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#00E5FF] transition-colors"
+                className="hover:text-amber-400 transition-colors"
               >
                 Issues &amp; Support
               </a>
@@ -597,6 +622,9 @@ export default function LandingPage() {
               </Link>
               <Link href="/api-docs" className="hover:text-white transition-colors">
                 API Docs
+              </Link>
+              <Link href="/faq" className="hover:text-white transition-colors">
+                FAQ
               </Link>
               <a
                 href="https://github.com/Sarvadnya07/IdeaGPT/blob/main/README.md"

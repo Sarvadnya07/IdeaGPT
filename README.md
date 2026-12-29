@@ -1,229 +1,265 @@
 <div align="center">
-  <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px;">
-    <div style="background: linear-gradient(to top right, #4f46e5, #8b5cf6); border-radius: 12px; width: 48px; height: 48px; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 15px rgba(79,70,229,0.3);">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+  <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 16px;">
+    <div style="background: #101012; border: 1px solid #00C29A; border-radius: 12px; width: 48px; height: 48px; display: flex; justify-content: center; align-items: center;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00C29A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
     </div>
-    <h1 style="margin: 0; font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">IdeaGPT</h1>
+    <h1 style="margin: 0; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em;">IdeaGPT</h1>
   </div>
 
-  <p><strong>Validate Concepts Instantly</strong></p>
-  <p><em>Advanced AI co-founder for technical feasibility, architectural blueprints, and timeline evaluation.</em></p>
+  <p><strong>AI-Powered Product Validation &amp; Technical Planning Workspace</strong></p>
+  <p>Turn raw startup concepts into evidence-tagged evaluations, side-by-side comparisons, architecture blueprints, PRDs, pitch decks, and phased roadmaps inside isolated project workspaces.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Python-3.12-blue.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-    <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI" />
-    <img src="https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/Turborepo-EF4444?style=for-the-badge&logo=turborepo&logoColor=white" alt="Turborepo" />
-    <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+    <a href="https://idea-gpt-web.vercel.app">Live App</a> ·
+    <a href="https://idea-gpt-web.vercel.app/docs">Docs</a> ·
+    <a href="https://idea-gpt-web.vercel.app/api-docs">API Docs</a> ·
+    <a href="https://idea-gpt-web.vercel.app/changelog">Changelog</a> ·
+    <a href="https://github.com/Sarvadnya07/IdeaGPT/issues">Issues</a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12" />
+    <img src="https://img.shields.io/badge/FastAPI-0.141-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 16" />
+    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/PostgreSQL-15+-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+    <img src="https://img.shields.io/badge/License-MIT-FBBF24?style=flat-square" alt="MIT License" />
   </p>
 </div>
 
 ---
 
-## 📖 Overview
+## Overview
 
-**IdeaGPT** is an AI-powered SaaS platform designed to bridge the gap between ideation and execution. Tailored for founders, product managers, and software engineers, IdeaGPT acts as an automated technical co-founder. By evaluating startup concepts, generating precise product roadmaps, and recommending custom technology stacks, it provides data-driven architectural blueprints that minimize risk and accelerate time-to-market.
+**IdeaGPT** consolidates early-stage product validation and technical planning into one tenant-isolated workspace for **startup founders**, **product managers**, **engineers**, **indie hackers**, and **innovation teams**.
 
----
+Instead of scattering research across notes, spreadsheets, and ad-hoc chat prompts, each project keeps ideas, evaluations, comparisons, roadmaps, architecture diagrams, and exportable reports together with explicit source tagging.
 
-## ✨ Features
+### Evidence Taxonomy
 
-- **🧠 Automated Idea Analysis:** Instantly evaluate technical complexity, time-to-market metrics, and strategic strengths/weaknesses.
-- **📂 Isolated Workspaces:** Fully paginated, searchable, and isolated project domains.
-- **🤖 Provider-Agnostic AI Orchestrator:** Seamlessly integrates with Groq (Llama 3.3), OpenAI, Gemini, and Ollama with dynamic model discovery and cached fallback routing.
-- **⚖️ Idea Benchmarking Engine:** Side-by-side comparative matrices evaluating 2–5 ideas with score deltas and ranking.
-- **📊 Platform Analytics & Velocity:** Real-time metrics on project velocity, evaluation score distributions, and dimensional criteria averages.
-- **🛠️ Tech Stack Architect:** 5-layer tailored recommendations across Frontend, Backend, Database, AI, and DevOps with architectural trade-offs.
-- **🏛️ Architecture Blueprints Studio:** System topologies, Mermaid data flow diagrams, RESTful API registries, and database ER models.
-- **📋 PRD & Pitch Deck Generator:** Automated Product Requirements Documents and 10-slide VC pitch deck outlines with Markdown/JSON exports.
-- **📑 Saved Reports & Exports Hub:** Instant preview, clipboard copy, and `.md` / `.json` downloads for all evaluations.
-- **🗺️ Intelligent Roadmapping:** Project-specific milestone timelines, objectives, and task trackers backed by PostgreSQL.
-- **🔒 Enterprise-Grade Security:** Strict multi-tenant data isolation via PostgreSQL and secure JWT-based session management through Clerk.
+Grounded research and evaluation claims are labeled to separate sourced data from model assumptions:
 
-### 🚧 Future Vision & Roadmap
+| Tag | Meaning |
+| :--- | :--- |
+| **`FACT`** | Verified or externally grounded claim |
+| **`ESTIMATE`** | Calculated or projected figure |
+| **`INFERENCE`** | Model-derived conclusion |
+| **`RECOMMENDATION`** | Suggested next action or decision step |
 
-- **🤝 Extended Simulations:** AI Mentor, Recruiter Sim, GitHub Lab, and Strategy Lab (see [FUTURE_SCOPE.md](./FUTURE_SCOPE.md)).
+> **Verification notice:** AI-generated outputs are decision-support materials, not legal, financial, or engineering guarantees. Independently verify market sizing, regulatory claims, and technical choices before committing capital or shipping to production.
 
 ---
 
-## 📸 Screenshots & Demo
+## Features
 
-_(Note: Replace placeholder links with actual demo screenshots when ready)_
+### Core Workspace
+- **Project Workspaces:** Paginated, searchable, pinnable, and archivable workspaces isolated per authenticated user.
+- **Idea Definition & Autosave:** Structured problem/solution/market/execution form with debounced persistence and hydration protection.
+- **Automated Idea Evaluation:** Deterministic multi-dimensional scoring, strengths/weaknesses, and async task polling.
+- **Side-by-Side Comparison:** Matrix benchmarking for **2–5 ideas** with rankings, score deltas, and dimensional breakdowns.
+- **Reports & Exports:** Formatted preview, clipboard copy, and **Markdown (`.md`)** / **JSON (`.json`)** exports.
 
-|                                                      Dashboard Overview                                                       |                                              Idea Analysis & Insights                                               |
-| :---------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: |
-| <img src="https://via.placeholder.com/600x350/0c0c0e/ffffff?text=Dashboard+Overview" alt="Dashboard Overview" width="100%" /> | <img src="https://via.placeholder.com/600x350/0c0c0e/ffffff?text=Idea+Analysis" alt="Idea Analysis" width="100%" /> |
+### Planning & Technical Tools
+- **Roadmaps:** Milestone timelines, objectives, and task status tracking backed by PostgreSQL.
+- **Tech Stack Architect:** 5-layer stack recommendations across Frontend, Backend, Database, AI, and DevOps.
+- **Blueprint Studio:** System topologies, Mermaid diagrams, API registries, and data models.
+- **PRD & Pitch Deck Generators:** Structured requirement documents and 10-slide outlines with export support.
 
----
+### Simulations, Strategy & Operations
+- **Strategy Lab:** Assumption priority tables, scenario simulation, trade-off matrices, and decision gates.
+- **Investor Analysis:** Valuation framing, unit economics, moat assessment, and red-flag checks.
+- **AI Mentor:** Structured interview and critique workflows.
+- **Recruiter Sim:** Hiring blueprints, role specs, and interview scorecards.
+- **GitHub Lab:** Repository scaffolding blueprints, directory layout, CI/CD, and Dockerfile generation.
+- **Platform Ops (`/analytics`):** Evaluation score distributions, dimensional averages, and provider telemetry.
 
-## 🛠️ Tech Stack
+### AI Routing & BYOK
+- **Provider-Agnostic Orchestrator:** Supports **Groq**, **OpenAI**, **Google Gemini**, and **Ollama**, plus **Tavily** for web-grounded research.
+- **Encrypted BYOK Vault (`/settings`):** Store personal API keys encrypted server-side at rest with connectivity testing and masked key hints.
 
-**Frontend Environment:**
-
-- **Framework:** Next.js 16+ (React 19, App Router, Turbopack)
-- **Language:** TypeScript
-- **Styling:** TailwindCSS, Framer Motion
-- **State Management:** TanStack React Query v5, Zustand
-- **Authentication:** Clerk
-
-**Backend Environment:**
-
-- **Framework:** FastAPI
-- **Language:** Python 3.12
-- **Database:** PostgreSQL (with Asyncpg & SQLAlchemy)
-- **Migrations:** Alembic
-- **Validation:** Pydantic
-
-**Infrastructure & Tooling:**
-
-- **Monorepo Management:** Turborepo
-- **Package Manager:** pnpm
+### Public Pages
+- `/` (Landing), `/about`, `/pricing` *(configuration-only; online billing is not yet enabled)*, `/faq`, `/changelog`, `/docs`, `/api-docs`, `/security`, `/privacy`, `/terms`.
 
 ---
 
-## 🏗️ Architecture
+## Screenshots & Demo
 
-IdeaGPT is structured as an enterprise-ready **Turborepo** monorepo, strictly separating frontend presentation layers from robust backend inference and data APIs. The Next.js client handles session states and optimistic UI updates while the Python-based FastAPI backend orchestrates heavy LLM inference, schema generation, and asynchronous PostgreSQL persistence.
+| Landing Hero | Capabilities & Workflow |
+| :---: | :---: |
+| <img src="./docs/direction-a-acceptance/screenshots/1440x900-section-hero.png" alt="IdeaGPT Landing Hero" width="100%" /> | <img src="./docs/direction-a-acceptance/screenshots/1440x900-section-capabilities.png" alt="IdeaGPT Capabilities" width="100%" /> |
+
+| Product Showcase | Mobile Responsive View |
+| :---: | :---: |
+| <img src="./docs/direction-a-acceptance/screenshots/1440x900-section-showcase.png" alt="IdeaGPT Product Showcase" width="100%" /> | <img src="./docs/direction-a-acceptance/screenshots/390x844-section-hero.png" alt="IdeaGPT Mobile Hero" width="45%" /> |
 
 ---
 
-## 🚀 Quick Start (The Golden Path)
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Next.js 16.5 (App Router, Turbopack), React 19, TypeScript 5.9, Tailwind CSS v4, Radix UI, Framer Motion, TanStack React Query v5, Zustand, Sonner, Lucide Icons, Mermaid |
+| **Backend** | FastAPI 0.141, Python 3.12, SQLAlchemy 2.1 (`asyncpg` / `aiosqlite`), Alembic, Pydantic v2, `slowapi`, `structlog`, `cryptography`, `PyJWT` |
+| **Data & Auth** | PostgreSQL 15+, Redis, Clerk (RS256 JWKS) |
+| **Testing & Tooling** | Turborepo, pnpm 12.23, Vitest, Testing Library, Playwright, ESLint, Prettier, Husky |
+
+---
+
+## Quick Start
 
 ### Prerequisites
+- **Node.js** `>=22.13.0`
+- **pnpm** `12.23.0` (`corepack enable`)
+- **Python** `3.12` (`>=3.12,<3.13`)
+- **Docker & Docker Compose** *(optional, for local PostgreSQL 15+ and Redis)*
 
-- [Node.js (>=22.13.0, recommended 22.23.2)](https://nodejs.org/) & [pnpm (11.1.1)](https://pnpm.io/)
-- [Python (3.12+)](https://www.python.org/)
-- *(Optional)* [Docker & Docker Compose](https://www.docker.com/) for local PostgreSQL 15+ & Redis 7
-
-### 3-Step Setup
+### Setup & Run
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Sarvadnya07/IdeaGPT.git
 cd IdeaGPT
 
-# 2. Install dependencies & bootstrap environment (idempotent setup)
+# 2. Install workspace dependencies and bootstrap .env / Python venv
 pnpm install
 pnpm setup
 
-# 3. Start local development (Next.js + FastAPI concurrently)
+# 3. (Optional) Start local PostgreSQL & Redis and run migrations
+pnpm db:up
+pnpm db:migrate
+
+# 4. Start Next.js (web) and FastAPI (api) concurrently
 pnpm dev
 ```
 
-- **Next.js Web UI:** [http://localhost:3000](http://localhost:3000)
+- **Web UI:** [http://localhost:3000](http://localhost:3000)
 - **FastAPI Server:** [http://localhost:8000](http://localhost:8000)
-- **OpenAPI Swagger Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **OpenAPI / Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
+
+Run a single app if needed: `pnpm --filter web dev` or `pnpm --filter api dev`.
 
 ---
 
-## 🛠️ Canonical Developer Commands
+## Developer Commands
 
 | Command | Action |
 | :--- | :--- |
-| `pnpm setup` | Bootstrap environment, virtualenv, dependencies & `.env` files |
-| `pnpm dev` | Start full-stack development servers with Turborepo concurrency |
-| `pnpm test` | Run complete unified test suite (Frontend Vitest + Backend Pytest) |
-| `pnpm test:integration` | Run native PostgreSQL 15+ integration tests (schema, cascade, jsonb) |
-| `pnpm test:e2e` | Run Playwright browser automation suite (auth & route protection) |
-| `pnpm typecheck` | Run static type checking across web (TypeScript) and backend (Mypy) |
-| `pnpm lint` | Run ESLint and Flake8 linters |
-| `pnpm build` | Compile Next.js production build and validate all routes |
-| `pnpm clean` | Safely remove build artifacts and test caches |
-| `pnpm verify:env` | Diagnostic check of toolchain, venv, and environment configuration |
-| `pnpm db:up` | Start local PostgreSQL & Redis containers (Docker Compose) |
-| `pnpm db:down` | Stop local PostgreSQL & Redis containers |
-| `pnpm db:migrate` | Run Alembic migrations against local database |
+| `pnpm setup` | Bootstrap virtualenv, dependencies, and local `.env` files |
+| `pnpm dev` | Start full-stack dev servers via Turborepo |
+| `pnpm build` | Build workspace packages and Next.js production app |
+| `pnpm test` | Run unified unit test suite (Vitest + Pytest) |
+| `pnpm test:integration` | Run PostgreSQL integration tests |
+| `pnpm test:e2e` | Run Playwright end-to-end tests |
+| `pnpm typecheck` | Run TypeScript (`tsc --noEmit`) and backend static checks |
+| `pnpm lint` | Run ESLint and Python linting |
+| `pnpm format` | Format repository files with Prettier |
+| `pnpm verify:env` | Verify local toolchain, venv, and env configuration |
+| `pnpm db:up` / `pnpm db:down` | Start or stop local Docker PostgreSQL & Redis services |
+| `pnpm db:migrate` | Apply Alembic database migrations |
+| `pnpm clean` / `pnpm clean:deep` | Remove build artifacts and test caches |
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
-Copy the provided example environment files and populate them with your credentials.
+Copy `.env.example` into the app-specific files below (never commit real secrets):
 
-**1. Frontend (`apps/web/.env.local`)**
-
+**Frontend (`apps/web/.env.local`)**
 ```env
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
 CLERK_SECRET_KEY=sk_test_...
-NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 ```
 
-**2. Backend (`apps/api/.env`)**
-
+**Backend (`apps/api/.env`)**
 ```env
-DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/ideagpt
-OPENAI_API_KEY=sk-...
+APP_ENV=development
+DATABASE_URL=postgresql+asyncpg://ideagpt:password@localhost:5432/ideagpt
+REDIS_URL=redis://localhost:6379/0
+CORS_ORIGINS=http://localhost:3000
 CLERK_SECRET_KEY=sk_test_...
+CLERK_JWT_ISSUER=
+GROQ_API_KEY=gsk_...
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+TAVILY_API_KEY=
+ENABLE_OLLAMA=false
+OLLAMA_URL=http://localhost:11434
 ```
+
+See [`.env.example`](./.env.example) for the complete list including rate-limit variables.
 
 ---
 
-## 📁 Folder Structure
+## Folder Structure
 
 ```text
 IdeaGPT/
 ├── apps/
-│   ├── api/                    # FastAPI Backend Application (Python)
-│   │   ├── alembic/            # Database Migrations
-│   │   ├── app/                # Core API Logic & Routers
-│   │   └── requirements.txt    # Python Dependencies
-│   └── web/                    # Next.js Frontend Application (TypeScript)
-│       ├── app/                # Next.js App Router Pages
-│       ├── components/         # Reusable UI Components
-│       └── lib/                # Client Utilities & Hooks
-├── packages/                   # Shared Monorepo Packages
-│   ├── @ideagpt/typescript-config
-│   └── @ideagpt/ui
-├── docs/                       # Project Documentation
-├── turbo.json                  # Turborepo Configuration
-└── pnpm-workspace.yaml         # Monorepo Workspace Config
+│   ├── api/                    # FastAPI backend (Python 3.12, SQLAlchemy, Alembic)
+│   │   ├── alembic/            # Database migrations
+│   │   ├── app/                # Routes, services, AI gateway, schemas, models
+│   │   └── pyproject.toml      # Backend dependencies & metadata
+│   └── web/                    # Next.js 16 App Router frontend (TypeScript)
+│       ├── app/                # Public routes, auth routes, dashboard & project routes
+│       ├── components/         # Layout, landing, shared, UI, and domain components
+│       ├── hooks/              # React Query & feature hooks
+│       ├── lib/                # API client, pricing config, utilities
+│       ├── styles/             # Design system docs & token definitions
+│       ├── tests/              # Vitest unit & component tests
+│       └── e2e/                # Playwright end-to-end tests
+├── packages/
+│   ├── typescript-config/      # Shared TypeScript configs (@ideagpt/typescript-config)
+│   └── ui/                     # Shared UI primitives (@ideagpt/ui)
+├── docs/                       # Guides, ADRs, architecture, security, UI system docs
+├── infrastructure/             # Dockerfiles and deployment configs
+├── scripts/                    # Setup, clean, env check, integration test scripts
+├── docker-compose.yml          # Local PostgreSQL & Redis stack
+├── turbo.json                  # Turborepo task pipeline
+└── pnpm-workspace.yaml         # pnpm monorepo workspace config
 ```
 
 ---
 
-## 📚 API Documentation
+## Documentation
 
-The FastAPI backend is fully self-documenting. When running the API server, navigate to `http://localhost:8000/docs` to interact with the interactive Swagger UI. This provides full schema definitions, endpoint payloads, and real-time route testing.
-
----
-
-## ⚡ Performance / Optimization Notes
-
-- **Query Caching:** Heavily utilizes TanStack React Query on the frontend to minimize redundant API calls.
-- **Asynchronous DB:** The backend leverages `asyncpg` for non-blocking, high-concurrency database transactions.
-- **Turborepo Caching:** Intelligent build and execution caching drastically reduces local build times and CI/CD pipeline durations.
-
----
-
-## 🛡️ Security Considerations
-
-- **Authentication:** Managed externally by Clerk, ensuring secure JWT minting without locally storing raw passwords.
-- **Data Isolation:** All PostgreSQL queries are strictly filtered by Tenant/User ID at the ORM level.
-- **Rate Limiting:** FastAPI endpoints are actively wrapped in `slowapi` to prevent abuse of downstream LLM inference APIs.
+| Guide | Path |
+| :--- | :--- |
+| Setup Guide | [docs/SETUP.md](./docs/SETUP.md) |
+| Architecture | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) |
+| API Reference | [docs/API.md](./docs/API.md) |
+| Deployment | [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) |
+| Security | [docs/SECURITY.md](./docs/SECURITY.md) |
+| Testing | [docs/TESTING.md](./docs/TESTING.md) |
+| Design System | [docs/ui-system/](./docs/ui-system/) |
+| ADRs | [docs/ADR/](./docs/ADR/) |
+| Changelog | [CHANGELOG.md](./CHANGELOG.md) |
+| Future Scope | [FUTURE_SCOPE.md](./FUTURE_SCOPE.md) |
 
 ---
 
-## 🤝 Contributing Guidelines
+## Security & Scope
 
-We welcome community contributions!
+- **Authentication:** Managed via Clerk using RS256 JWKS JWT verification; raw passwords are never stored locally.
+- **Tenant Isolation:** Authenticated API routes scope queries by verified user identity.
+- **BYOK Protection:** Personal API keys are encrypted server-side at rest and masked in the UI.
+- **Abuse & Header Hardening:** `slowapi` rate limiting on FastAPI inference routes; CSP, HSTS, `X-Frame-Options: DENY`, and `nosniff` headers in Next.js.
+- **Scope Disclosure:** IdeaGPT is an actively developed engineering platform and does **not** claim SOC 2, ISO 27001, HIPAA, or PCI-DSS certification. Do not submit regulated personal health data, payment card numbers, or classified trade secrets into AI prompts.
 
-1. Fork the project.
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
-
-For future roadmap items, refer to our [FUTURE_SCOPE.md](./FUTURE_SCOPE.md).
+For vulnerability reporting, see [SECURITY.md](./SECURITY.md).
 
 ---
 
-## 📄 License
+## Contributing
 
-Distributed under the MIT License. See `LICENSE` for more information.
+1. Fork the repository and create a feature branch (`git checkout -b feat/your-change`).
+2. Keep changes focused and run `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` before opening a PR.
+3. Open a pull request describing what changed and how it was verified.
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for repository workflow conventions.
 
 ---
 
-## ✍️ Author / Credits
+## License
 
-Built with ❤️ by the **IdeaGPT Engineering Team** (Sarvadnya07).
+Distributed under the MIT License. See [LICENSE](./LICENSE) for details.

@@ -84,7 +84,7 @@ export function DecisionSnapshotCard() {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.1 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -117,7 +117,7 @@ export function DecisionSnapshotCard() {
       style={{ perspective: 900 }}
     >
       <div
-        className="cta-glow-pulse absolute -inset-4 rounded-3xl blur-2xl pointer-events-none transition-colors duration-500"
+        className="cta-glow-pulse absolute -inset-4 rounded-3xl blur-2xl pointer-events-none transition-colors duration-200"
         style={{
           background: `radial-gradient(circle, ${active.dotColor}40 0%, rgba(0,229,255,0.12) 50%, transparent 75%)`,
         }}
@@ -129,7 +129,7 @@ export function DecisionSnapshotCard() {
         onMouseLeave={handleMouseLeave}
       >
         <div
-          className="relative w-full rounded-xl bg-[#0D0D12]/95 border border-zinc-700/70 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 space-y-3 overflow-hidden transition-transform duration-200 ease-out"
+          className="relative w-full rounded-xl bg-[#0D0D12]/95 border border-zinc-700/70 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-4 space-y-3 overflow-hidden transition-transform duration-100 ease-out"
           style={{
             transform:
               reduced || !tilt.active
@@ -140,7 +140,7 @@ export function DecisionSnapshotCard() {
           {/* Cursor sheen */}
           {!reduced && (
             <div
-              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-150"
               style={{
                 opacity: tilt.active ? 1 : 0,
                 background: `radial-gradient(240px circle at ${tilt.mx}% ${tilt.my}%, rgba(255,255,255,0.08), transparent 65%)`,
@@ -152,7 +152,7 @@ export function DecisionSnapshotCard() {
           <div className="relative flex items-center justify-between gap-2 pb-2.5 border-b border-zinc-800/80">
             <div className="flex items-center gap-2 min-w-0">
               <span
-                className="w-2 h-2 rounded-full shrink-0 transition-colors duration-300"
+                className="w-2 h-2 rounded-full shrink-0 transition-colors duration-150"
                 style={{
                   backgroundColor: active.dotColor,
                   boxShadow: `0 0 10px ${active.dotColor}`,
@@ -178,7 +178,7 @@ export function DecisionSnapshotCard() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setVerdict(key)}
-                  className={`flex-1 py-1 px-2 rounded-md border text-[10px] font-mono font-bold uppercase tracking-wider transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+                  className={`flex-1 py-1 px-2 rounded-md border text-[10px] font-mono font-bold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
                     isSelected
                       ? presets[key].badgeClass
                       : "bg-[#121218] border-zinc-800 text-zinc-500 hover:text-zinc-200 hover:border-zinc-700"
@@ -197,7 +197,7 @@ export function DecisionSnapshotCard() {
               return (
                 <React.Fragment key={stage.label}>
                   <span
-                    className={`px-1.5 py-0.5 rounded border transition-all duration-300 ${
+                    className={`px-1.5 py-0.5 rounded border transition-all duration-150 ${
                       lit
                         ? stage.color
                         : "bg-zinc-900/60 border-zinc-800 text-zinc-600"
@@ -225,7 +225,7 @@ export function DecisionSnapshotCard() {
                 </div>
                 <div className="h-1.5 rounded-full bg-zinc-800/90 overflow-hidden">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${row.bar} transition-all duration-700 ease-out`}
+                    className={`h-full rounded-full bg-gradient-to-r ${row.bar} transition-all duration-200 ease-out`}
                     style={{ width: inView ? `${row.score}%` : "0%" }}
                   />
                 </div>
