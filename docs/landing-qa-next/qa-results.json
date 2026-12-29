@@ -1,0 +1,289 @@
+[
+  {
+    "viewport": "desktop-1440x900",
+    "status": 200,
+    "metrics": {
+      "finalUrl": "http://localhost:3001/",
+      "title": "IdeaGPT - AI-Powered Project Analysis & Roadmapping",
+      "hasLandingRoot": true,
+      "rootBackground": "rgb(8, 11, 18)",
+      "rootColor": "rgb(248, 250, 252)",
+      "h1Text": "Transform Ideas Into Structured Decisions.",
+      "h1Color": "rgb(248, 250, 252)",
+      "h1FontSize": "58px",
+      "demoContainerVisible": true,
+      "oldIntelligenceCardPresent": false,
+      "taxonomyBadges": [
+        "FACT",
+        "ESTIMATE",
+        "INFERENCE",
+        "RECOMMENDATION"
+      ],
+      "showShowcaseTabs": [
+        "Evaluation",
+        "SWOT & Risks",
+        "Architecture",
+        "Roadmap"
+      ],
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "pricingText": [
+        "Starter",
+        "Pro",
+        "Business"
+      ],
+      "footerLinks": 16,
+      "sectionCount": 10,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "issueLink": "https://github.com/Sarvadnya07/IdeaGPT",
+      "signUpLinks": [
+        "Get Started",
+        "Get Started",
+        "Start a workspace",
+        "Get Started",
+        "Get Started"
+      ]
+    },
+    "interaction": {
+      "tabs": [
+        {
+          "label": "Evaluation",
+          "selected": "true",
+          "panelVisible": true
+        },
+        {
+          "label": "SWOT & Risks",
+          "selected": "true",
+          "panelVisible": true
+        },
+        {
+          "label": "Architecture",
+          "selected": "true",
+          "panelVisible": true
+        },
+        {
+          "label": "Roadmap",
+          "selected": "true",
+          "panelVisible": true
+        }
+      ],
+      "faq3Expanded": "true",
+      "faq1Collapsed": "false",
+      "mobileMenuHiddenDesktop": true
+    },
+    "consoleErrors": [
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fdocs&__clerk_db_jwt=eyJhbGciOiJSUzI1NiIsInR5cCI6ImNsZXJrLWxhenktZGV2YnJvd3Nlcitqd3QifQ.eyJkZXYiOiJkdmJfM08wVnFJSTUxNW85WXVoTHA3eFoxSWpHdjhWIiwiZXhwIjoxODAzNDY0NjYwLCJob21lX29yaWdpbiI6Imh0dHA6L",
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fai-analysis&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V' violates the following Content Security Policy directive: \"connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com htt",
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fstrategy-lab&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V' violates the following Content Security Policy directive: \"connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com ht",
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Farchitecture&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V' violates the following Content Security Policy directive: \"connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com ht",
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Froadmap&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V' violates the following Content Security Policy directive: \"connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com https:/",
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fpricing&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V' violates the following Content Security Policy directive: \"connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com https:/",
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Ffaq&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V' violates the following Content Security Policy directive: \"connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com https://cle"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fdocs&__clerk_db_jwt=eyJhbGciOiJSUzI1NiIsInR5cCI6ImNsZXJrLWxhenktZGV :: csp",
+      "https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fai-analysis&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V :: csp",
+      "https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fstrategy-lab&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V :: csp",
+      "https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Farchitecture&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V :: csp",
+      "https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Froadmap&__clerk_db_jwt=dvb_3O0VqII515o9YuhLp7xZ1IjGv8V :: csp"
+    ]
+  },
+  {
+    "viewport": "laptop-1280x800",
+    "status": 200,
+    "metrics": {
+      "finalUrl": "http://localhost:3001/",
+      "title": "IdeaGPT - AI-Powered Project Analysis & Roadmapping",
+      "hasLandingRoot": true,
+      "rootBackground": "rgb(8, 11, 18)",
+      "rootColor": "rgb(248, 250, 252)",
+      "h1Text": "Transform Ideas Into Structured Decisions.",
+      "h1Color": "rgb(248, 250, 252)",
+      "h1FontSize": "58px",
+      "demoContainerVisible": true,
+      "oldIntelligenceCardPresent": false,
+      "taxonomyBadges": [
+        "FACT",
+        "ESTIMATE",
+        "INFERENCE",
+        "RECOMMENDATION"
+      ],
+      "showShowcaseTabs": [
+        "Evaluation",
+        "SWOT & Risks",
+        "Architecture",
+        "Roadmap"
+      ],
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "pricingText": [
+        "Starter",
+        "Pro",
+        "Business"
+      ],
+      "footerLinks": 16,
+      "sectionCount": 10,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "issueLink": "https://github.com/Sarvadnya07/IdeaGPT",
+      "signUpLinks": [
+        "Get Started",
+        "Get Started",
+        "Start a workspace",
+        "Get Started",
+        "Get Started"
+      ]
+    },
+    "interaction": {},
+    "consoleErrors": [
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fdocs&__clerk_db_jwt=eyJhbGciOiJSUzI1NiIsInR5cCI6ImNsZXJrLWxhenktZGV2YnJvd3Nlcitqd3QifQ.eyJkZXYiOiJkdmJfM08wVnJHUlVCWndiT2VnM3I1cVlhUmVsUDRlIiwiZXhwIjoxODAzNDY0NjY4LCJob21lX29yaWdpbiI6Imh0dHA6L"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fdocs&__clerk_db_jwt=eyJhbGciOiJSUzI1NiIsInR5cCI6ImNsZXJrLWxhenktZGV :: csp"
+    ]
+  },
+  {
+    "viewport": "tablet-768x1024",
+    "status": 200,
+    "metrics": {
+      "finalUrl": "http://localhost:3001/",
+      "title": "IdeaGPT - AI-Powered Project Analysis & Roadmapping",
+      "hasLandingRoot": true,
+      "rootBackground": "rgb(8, 11, 18)",
+      "rootColor": "rgb(248, 250, 252)",
+      "h1Text": "Transform Ideas Into Structured Decisions.",
+      "h1Color": "rgb(248, 250, 252)",
+      "h1FontSize": "48px",
+      "demoContainerVisible": true,
+      "oldIntelligenceCardPresent": false,
+      "taxonomyBadges": [
+        "FACT",
+        "ESTIMATE",
+        "INFERENCE",
+        "RECOMMENDATION"
+      ],
+      "showShowcaseTabs": [
+        "Evaluation",
+        "SWOT & Risks",
+        "Architecture",
+        "Roadmap"
+      ],
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "pricingText": [
+        "Starter",
+        "Pro",
+        "Business"
+      ],
+      "footerLinks": 16,
+      "sectionCount": 10,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "issueLink": "https://github.com/Sarvadnya07/IdeaGPT",
+      "signUpLinks": [
+        "Get Started",
+        "Get Started",
+        "Start a workspace",
+        "Get Started",
+        "Get Started"
+      ]
+    },
+    "interaction": {},
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "mobile-390x844",
+    "status": 200,
+    "metrics": {
+      "finalUrl": "http://localhost:3001/",
+      "title": "IdeaGPT - AI-Powered Project Analysis & Roadmapping",
+      "hasLandingRoot": true,
+      "rootBackground": "rgb(8, 11, 18)",
+      "rootColor": "rgb(248, 250, 252)",
+      "h1Text": "Transform Ideas Into Structured Decisions.",
+      "h1Color": "rgb(248, 250, 252)",
+      "h1FontSize": "36px",
+      "demoContainerVisible": true,
+      "oldIntelligenceCardPresent": false,
+      "taxonomyBadges": [
+        "FACT",
+        "ESTIMATE",
+        "INFERENCE",
+        "RECOMMENDATION"
+      ],
+      "showShowcaseTabs": [
+        "Evaluation",
+        "SWOT & Risks",
+        "Architecture",
+        "Roadmap"
+      ],
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "pricingText": [
+        "Starter",
+        "Pro",
+        "Business"
+      ],
+      "footerLinks": 16,
+      "sectionCount": 10,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "issueLink": "https://github.com/Sarvadnya07/IdeaGPT",
+      "signUpLinks": [
+        "Get Started",
+        "Get Started",
+        "Start a workspace",
+        "Get Started",
+        "Get Started"
+      ]
+    },
+    "interaction": {
+      "mobileMenuVisible": true,
+      "mobileMenuClosedEscape": true
+    },
+    "consoleErrors": [
+      "Connecting to 'https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fdocs&__clerk_db_jwt=dvb_3O0VsgN632wxiqcOqe6zBmYWaol' violates the following Content Security Policy directive: \"connect-src 'self' https://*.clerk.accounts.dev https://api.clerk.com https://cl"
+    ],
+    "pageErrors": [],
+    "failedRequests": [
+      "https://healthy-sunbeam-68.accounts.dev/sign-in?redirect_url=http%3A%2F%2Flocalhost%3A3001%2Fdocs&__clerk_db_jwt=dvb_3O0VsgN632wxiqcOqe6zBmYWaol :: csp"
+    ]
+  }
+]

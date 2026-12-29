@@ -1,0 +1,134 @@
+[
+  {
+    "viewport": "desktop-1440x900",
+    "status": 200,
+    "metrics": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "sections": 9,
+      "mode": "dark"
+    },
+    "interaction": {
+      "showcaseTabs": [
+        {
+          "label": "Evaluation",
+          "selected": "true",
+          "visible": true
+        },
+        {
+          "label": "SWOT & Risks",
+          "selected": "true",
+          "visible": true
+        },
+        {
+          "label": "Architecture",
+          "selected": "true",
+          "visible": true
+        },
+        {
+          "label": "Roadmap",
+          "selected": "true",
+          "visible": true
+        }
+      ],
+      "faqSecondExpanded": "true",
+      "faqFirstCollapsed": "false",
+      "mobileMenuButtonVisibleDesktop": false
+    },
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": []
+  },
+  {
+    "viewport": "laptop-1280x800",
+    "status": 200,
+    "metrics": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "sections": 9,
+      "mode": "dark"
+    },
+    "interaction": {},
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": "tablet-768x1024",
+    "status": 200,
+    "metrics": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "bodyScrollWidth": 768,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "sections": 9,
+      "mode": "dark"
+    },
+    "interaction": {},
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": "mobile-390x844",
+    "status": 200,
+    "metrics": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "bodyScrollWidth": 390,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "h2s": [
+        "Reasoning you can inspect, not a black box.",
+        "Everything you need to take an idea seriously.",
+        "From raw idea to a decision you can defend.",
+        "One workspace. Every decision artifact.",
+        "Built for people who take ideas seriously.",
+        "Start free. Scale when your decisions do.",
+        "Common questions",
+        "Your Next Big Idea Deserves a Better Starting Point."
+      ],
+      "sections": 9,
+      "mode": "dark"
+    },
+    "interaction": {
+      "mobileMenuVisible": true,
+      "mobileNavLinkCount": 8,
+      "mobileMenuClosedByEscape": true
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  }
+]
