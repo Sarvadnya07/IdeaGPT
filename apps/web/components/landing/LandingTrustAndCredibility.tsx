@@ -95,8 +95,8 @@ export function LandingTrustAndCredibility() {
                     index === 0 ? "sm:col-span-2 sm:flex-row sm:items-start sm:gap-5" : ""
                   }`}
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-400/15 bg-[#172235] text-[#00e5ff]">
-                    <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-400/15 bg-[#172235] text-[#00e5ff]">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="text-[15px] font-bold tracking-[-0.01em] text-[#f8fafc]">

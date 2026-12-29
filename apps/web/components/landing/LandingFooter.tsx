@@ -7,7 +7,7 @@ const FOOTER_COLUMNS = [
     heading: "Product",
     links: [
       { label: "Workspace", href: "/dashboard" },
-      { label: "Features", href: "/#features" },
+      { label: "Features", href: "/#capabilities" },
       { label: "How It Works", href: "/#how-it-works" },
       { label: "Pricing", href: "/pricing" },
       { label: "Changelog", href: "/changelog" },

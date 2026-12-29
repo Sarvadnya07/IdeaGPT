@@ -12,7 +12,7 @@
   --lp-teal: #00c29a;
   --lp-cyan: #00e5ff;
   --lp-blue: #3b82f6;
-  --lp-radius: 16px;
+  --lp-radius: 14px;
   background-color: var(--lp-bg);
   color: var(--lp-text);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -145,15 +145,22 @@
 }
 
 .lp-section {
-  padding-top: 88px;
-  padding-bottom: 88px;
+  padding-top: 64px;
+  padding-bottom: 64px;
   position: relative;
+}
+
+@media (min-width: 768px) {
+  .lp-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
 }
 
 @media (min-width: 1024px) {
   .lp-section {
-    padding-top: 112px;
-    padding-bottom: 112px;
+    padding-top: 96px;
+    padding-bottom: 96px;
   }
 }
 
