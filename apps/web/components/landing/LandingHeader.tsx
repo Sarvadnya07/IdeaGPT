@@ -28,37 +28,37 @@ function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
 
 export function LandingHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#080808]/85 backdrop-blur-md border-b border-white/[0.08]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 w-full bg-[#080b12]/85 backdrop-blur-md border-b border-slate-400/[0.12]">
+      <div className="lp-container h-16 flex items-center justify-between gap-4">
         {/* Left: Brand Logo */}
         <Link
           href="/"
           aria-label="IdeaGPT Home"
-          className="inline-flex items-center shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B78AFF]"
+          className="inline-flex items-center shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
         >
           <IdeaGPTLogo size="sm" variant="compact" showSubtitle={false} />
         </Link>
 
-        {/* Right: GitHub Star, Sign In, Start Free */}
+        {/* Right: GitHub Star, Sign In, Start Free / Dashboard */}
         <nav
           aria-label="Header Actions"
-          className="flex items-center gap-2 sm:gap-3 shrink-0"
+          className="flex items-center gap-2 sm:gap-2.5 shrink-0"
         >
           <a
             href="https://github.com/Sarvadnya07/IdeaGPT"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Star IdeaGPT on GitHub"
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-md border border-white/[0.1] bg-[#141414] hover:border-white/[0.2] hover:bg-[#1A1A1A] text-[12px] sm:text-[13px] font-medium text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B78AFF]"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-slate-400/[0.16] bg-[#111927]/80 hover:border-slate-300/[0.3] hover:bg-[#172235] text-[13px] font-medium text-[#a3b0c2] hover:text-[#f8fafc] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
           >
-            <GithubIcon className="w-3.5 h-3.5 text-[#A3A3A3]" />
+            <GithubIcon className="w-3.5 h-3.5 text-current" />
             <span className="hidden sm:inline">GitHub</span>
             <span
-              className="hidden sm:inline-block h-3 w-px bg-white/[0.12]"
+              className="hidden sm:inline-block h-3.5 w-px bg-slate-400/[0.18]"
               aria-hidden="true"
             />
             <Star
-              className="w-3.5 h-3.5 text-[#B78AFF]"
+              className="w-3.5 h-3.5 text-[#00e5ff]"
               aria-hidden="true"
             />
             <span>Star</span>
@@ -67,13 +67,13 @@ export function LandingHeader() {
           <Show when="signed-out">
             <Link
               href="/sign-in"
-              className="inline-flex items-center h-8 px-2.5 sm:px-3 rounded-md text-[12px] sm:text-[13px] font-medium text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B78AFF]"
+              className="inline-flex items-center h-9 px-3 rounded-lg text-[13px] font-medium text-[#a3b0c2] hover:text-[#f8fafc] hover:bg-slate-400/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
             >
               Sign In
             </Link>
             <Link
               href="/sign-up"
-              className="inline-flex items-center gap-1 h-8 px-3 sm:px-3.5 rounded-md bg-[#B78AFF] hover:bg-[#C8A6FF] text-[#080808] text-[12px] sm:text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B78AFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
+              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-lg bg-gradient-to-r from-[#00c29a] to-[#00e5ff] hover:opacity-95 text-[#041016] text-[13px] font-semibold tracking-[-0.01em] transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080b12]"
             >
               <span>Start Free</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function LandingHeader() {
           <Show when="signed-in">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1 h-8 px-3 sm:px-3.5 rounded-md bg-[#B78AFF] hover:bg-[#C8A6FF] text-[#080808] text-[12px] sm:text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B78AFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
+              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-lg bg-gradient-to-r from-[#00c29a] to-[#00e5ff] hover:opacity-95 text-[#041016] text-[13px] font-semibold tracking-[-0.01em] transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080b12]"
             >
               <span>Dashboard</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
