@@ -65,9 +65,15 @@ export default function LandingPage() {
       {/* Subtle branded intro reveal (first visit per session, non-blocking) */}
       <BrandIntroReveal />
       {/* Top Announcement Banner */}
-      <div id="updates" className="w-full bg-[#0B0B0E] border-b border-zinc-800/60 py-2 z-50">
-        <div className="page-shell flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-zinc-300 text-center">
-          <span className="inline-block w-2 h-2 rounded-full bg-amber-400" />
+      <div
+        id="updates"
+        className="platform-banner-shimmer w-full bg-[#0B0B0E] border-b border-amber-400/20 py-2 z-50"
+      >
+        <div className="page-shell relative z-10 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-zinc-300 text-center">
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+          </span>
           <span className="font-mono font-bold text-amber-400 uppercase tracking-wider">
             PLATFORM:
           </span>
@@ -76,9 +82,15 @@ export default function LandingPage() {
           </span>
           <Link
             href="/docs"
-            className="text-amber-400 hover:text-amber-300 font-bold ml-1 inline-flex items-center gap-0.5 hover:underline"
+            className="group text-amber-400 hover:text-amber-300 font-bold ml-1 inline-flex items-center gap-0.5 hover:underline"
           >
-            Read docs &rarr;
+            <span>Read docs</span>
+            <span
+              className="inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            >
+              &rarr;
+            </span>
           </Link>
         </div>
       </div>
@@ -131,7 +143,7 @@ export default function LandingPage() {
               <Show when="signed-out">
                 <Link
                   href="/sign-up"
-                  className="flex items-center gap-2 px-6 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_25px_rgba(0,194,154,0.4)] rounded-xl transition-colors active:scale-95"
+                  className="btn-sheen flex items-center gap-2 px-6 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_25px_rgba(0,194,154,0.4)] hover:shadow-[0_0_32px_rgba(0,194,154,0.55)] rounded-xl"
                 >
                   <Play className="w-3.5 h-3.5 fill-zinc-950" />
                   <span>Start Free</span>
@@ -140,7 +152,7 @@ export default function LandingPage() {
               <Show when="signed-in">
                 <Link
                   href="/dashboard"
-                  className="flex items-center gap-2 px-7 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_25px_rgba(0,194,154,0.4)] rounded-xl transition-colors active:scale-95"
+                  className="btn-sheen flex items-center gap-2 px-7 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_25px_rgba(0,194,154,0.4)] hover:shadow-[0_0_32px_rgba(0,194,154,0.55)] rounded-xl"
                 >
                   <Play className="w-3.5 h-3.5 fill-zinc-950" />
                   <span>Go to Workspace</span>
@@ -148,7 +160,7 @@ export default function LandingPage() {
               </Show>
               <Link
                 href="#how-it-works"
-                className="flex items-center gap-2 px-5 py-3 text-xs font-semibold text-zinc-300 bg-[#141418] border border-zinc-800 hover:bg-zinc-800 hover:text-white rounded-xl transition-colors"
+                className="btn-sheen flex items-center gap-2 px-5 py-3 text-xs font-semibold text-zinc-300 bg-[#141418] border border-zinc-800 hover:bg-zinc-800 hover:border-amber-400/40 hover:text-white rounded-xl"
               >
                 <Eye className="w-4 h-4 text-zinc-400" />
                 <span>See How It Works</span>
@@ -527,7 +539,7 @@ export default function LandingPage() {
               <Show when="signed-out">
                 <Link
                   href="/sign-up"
-                  className="flex items-center gap-2 px-6 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_20px_rgba(0,194,154,0.4)] rounded-xl transition-colors active:scale-95"
+                  className="btn-sheen flex items-center gap-2 px-6 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_20px_rgba(0,194,154,0.4)] hover:shadow-[0_0_30px_rgba(0,194,154,0.55)] rounded-xl"
                 >
                   <Play className="w-3.5 h-3.5 fill-zinc-950" />
                   <span>Start Free</span>
@@ -536,7 +548,7 @@ export default function LandingPage() {
               <Show when="signed-in">
                 <Link
                   href="/dashboard"
-                  className="flex items-center gap-2 px-7 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_20px_rgba(0,194,154,0.4)] rounded-xl transition-colors active:scale-95"
+                  className="btn-sheen flex items-center gap-2 px-7 py-3 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_20px_rgba(0,194,154,0.4)] hover:shadow-[0_0_30px_rgba(0,194,154,0.55)] rounded-xl"
                 >
                   <Play className="w-3.5 h-3.5 fill-zinc-950" />
                   <span>Open Dashboard</span>
@@ -544,7 +556,7 @@ export default function LandingPage() {
               </Show>
               <Link
                 href="#how-it-works"
-                className="flex items-center gap-2 px-5 py-3 text-xs font-semibold text-zinc-300 bg-[#141418] border border-zinc-800 hover:bg-zinc-800 hover:text-white rounded-xl transition-colors"
+                className="btn-sheen flex items-center gap-2 px-5 py-3 text-xs font-semibold text-zinc-300 bg-[#141418] border border-zinc-800 hover:bg-zinc-800 hover:border-amber-400/40 hover:text-white rounded-xl"
               >
                 <Eye className="w-4 h-4 text-zinc-400" />
                 <span>See How It Works</span>

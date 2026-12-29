@@ -228,6 +228,60 @@
     animation: cta-glow-pulse 1.8s ease-in-out infinite;
   }
 
+  .platform-banner-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .platform-banner-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(251, 191, 36, 0.14) 50%,
+      transparent 65%
+    );
+    transform: translate3d(-100%, 0, 0);
+    animation: platform-shimmer 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.32) 50%,
+      transparent 72%
+    );
+    transform: translate3d(-120%, 0, 0);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-sheen:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-sheen:hover::after {
+    transform: translate3d(120%, 0, 0);
+  }
+
+  .btn-sheen:active {
+    transform: scale(0.97);
+  }
+
   .bar-fill-anim {
     transform-origin: left center;
     animation: bar-fill-grow 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -354,6 +408,16 @@
   50% {
     transform: scale(1.08);
     opacity: 0.62;
+  }
+}
+
+@keyframes platform-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  45%,
+  100% {
+    transform: translate3d(100%, 0, 0);
   }
 }
 
