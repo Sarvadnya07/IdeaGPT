@@ -78,11 +78,15 @@
 }
 
 .lp-card-hover {
-  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lp-card-hover:hover {
-  border-color: var(--lp-border-strong);
-  transform: translateY(-2px);
+  border-color: rgba(0, 194, 154, 0.32);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 194, 154, 0.08);
 }
 
 .lp-btn-primary {
@@ -99,14 +103,18 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   box-shadow: 0 8px 28px rgba(0, 194, 154, 0.22);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lp-btn-primary:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 10px 34px rgba(0, 229, 255, 0.28);
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(0, 229, 255, 0.3);
 }
 .lp-btn-primary:active {
-  transform: translateY(1px) scale(0.99);
+  transform: translateY(0) scale(0.98);
 }
 
 .lp-btn-secondary {
@@ -122,11 +130,18 @@
   color: var(--lp-text);
   font-size: 13px;
   font-weight: 600;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lp-btn-secondary:hover {
-  border-color: rgba(0, 229, 255, 0.4);
-  background: rgba(23, 34, 53, 0.9);
+  transform: translateY(-1px);
+  border-color: rgba(0, 229, 255, 0.42);
+  background: rgba(23, 34, 53, 0.92);
+}
+.lp-btn-secondary:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .lp-section {
@@ -184,6 +199,32 @@
   animation: lp-pulse-dot 2.4s ease-in-out infinite;
 }
 
+@keyframes lp-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.lp-panel-in {
+  animation: lp-panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lp-ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, 12px, 0) scale(1.05);
+  }
+}
+.lp-ambient-drift {
+  animation: lp-ambient-drift 18s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .landing-root *,
   .landing-root *::before,
@@ -193,11 +234,14 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .lp-rise {
+  .lp-rise,
+  .lp-panel-in {
     opacity: 1 !important;
     transform: none !important;
   }
-  .lp-card-hover:hover {
+  .lp-card-hover:hover,
+  .lp-btn-primary:hover,
+  .lp-btn-secondary:hover {
     transform: none;
   }
 }

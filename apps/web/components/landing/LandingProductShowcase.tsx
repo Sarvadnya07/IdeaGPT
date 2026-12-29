@@ -303,7 +303,7 @@ export function LandingProductShowcase() {
             </span>
           </div>
 
-          <div key={active.id} id={`showcase-panel-${active.id}`} role="tabpanel" aria-labelledby={`showcase-tab-${active.id}`} className="lp-rise p-4 sm:p-6">
+          <div key={active.id} id={`showcase-panel-${active.id}`} role="tabpanel" aria-labelledby={`showcase-tab-${active.id}`} className="lp-panel-in p-4 sm:p-6">
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h3 className="text-lg font-bold tracking-[-0.015em] text-[#f8fafc]">{active.title}</h3>
