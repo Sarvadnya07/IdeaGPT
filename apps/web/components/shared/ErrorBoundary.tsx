@@ -37,11 +37,12 @@ export class ErrorBoundary extends Component<Props, State> {
             Something went wrong
           </h2>
           <p className="text-sm text-muted-foreground mb-6 max-w-md">
-            An unexpected error occurred in this component. Our team has been
-            notified.
+            An unexpected error occurred in this section. You can retry
+            rendering it or refresh the page.
           </p>
           <button
-            className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors"
+            type="button"
+            className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={() => this.setState({ hasError: false })}
           >
             Try again

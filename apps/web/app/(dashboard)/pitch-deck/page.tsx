@@ -155,18 +155,18 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 p-6 md:p-10 space-y-8">
+    <div className="min-h-screen bg-background text-foreground p-6 md:p-10 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-border pb-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 font-medium text-sm mb-1">
+          <div className="flex items-center gap-2 text-primary font-medium text-sm mb-1">
             <Presentation className="w-4 h-4" />
             <span>Venture Pitch Deck Generator</span>
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">
             Pitch Deck Architect
           </h1>
-          <p className="text-neutral-400 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Structured 10-slide startup narrative covering problem, solution,
             TAM/SAM/SOM, and financial ask.
           </p>
@@ -175,9 +175,10 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
         {/* Project Selector & Actions */}
         <div className="flex flex-wrap items-center gap-3">
           <select
+            aria-label="AI model"
             value={selectedModel}
             onChange={(e) => setSelectedModel(e.target.value)}
-            className="bg-neutral-900 border border-neutral-800 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+            className="bg-card border border-border rounded-lg px-2.5 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="llama-3.3-70b-versatile">
               Llama 3.3 70B (Groq Fast)
@@ -190,18 +191,19 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
           </select>
 
           {projects.length > 0 && (
-            <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-lg p-2">
-              <Layers className="w-4 h-4 text-neutral-400 ml-1" />
+            <div className="flex items-center gap-2 bg-card border border-border rounded-lg p-2">
+              <Layers className="w-4 h-4 text-muted-foreground ml-1" />
               <select
+                aria-label="Select project"
                 value={activeProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="bg-transparent text-xs text-neutral-200 focus:outline-none cursor-pointer pr-2"
+                className="bg-transparent text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer pr-2"
               >
                 {projects.map((p) => (
                   <option
                     key={p.id}
                     value={p.id}
-                    className="bg-neutral-900 text-neutral-200"
+                    className="bg-card text-foreground"
                   >
                     {p.title}
                   </option>
@@ -214,7 +216,7 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
           <Button
             onClick={handleRegenerate}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-all shadow-lg shadow-indigo-950/50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all"
           >
             {isLoading ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -228,7 +230,7 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
             <Button
               variant="outline"
               onClick={handleDownloadMarkdown}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border-border bg-card hover:bg-secondary text-foreground rounded-lg text-xs font-bold transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export MD</span>
@@ -238,14 +240,15 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
       </div>
 
       {/* Target Raise & Pitch Tuning */}
-      <div className="bg-neutral-900/70 border border-neutral-800 rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
+      <div className="bg-card/70 border border-border rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
         <div className="flex items-center gap-2 shrink-0">
           <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
-          <span className="text-xs text-neutral-400 font-medium">Target Round:</span>
+          <span className="text-xs text-muted-foreground font-medium">Target Round:</span>
           <select
+            aria-label="Target raise amount"
             value={targetRaise}
             onChange={(e) => setTargetRaise(e.target.value)}
-            className="bg-neutral-950 border border-neutral-800 rounded-md px-2 py-1 text-xs text-emerald-400 font-bold focus:outline-none"
+            className="bg-background border border-border rounded-md px-2 py-1 text-xs text-emerald-400 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="$500k Pre-Seed">$500k Pre-Seed</option>
             <option value="$1.5M Seed">$1.5M Seed</option>
@@ -257,10 +260,11 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
         <div className="w-full flex items-center gap-2">
           <input
             type="text"
+            aria-label="Custom pitch angle"
             value={pitchAngle}
             onChange={(e) => setPitchAngle(e.target.value)}
             placeholder="Custom pitch angle (e.g. AI gross-margin expansion, viral founder network effects)..."
-            className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-background border border-border rounded-lg px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onKeyDown={(e) => {
               if (e.key === "Enter") handleRegenerate();
             }}
@@ -270,7 +274,7 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
             disabled={isLoading}
             size="sm"
             variant="secondary"
-            className="shrink-0 text-xs h-8 bg-neutral-800 hover:bg-neutral-700 text-white"
+            className="shrink-0 text-xs h-8 bg-secondary hover:bg-secondary text-secondary-foreground"
           >
             Re-tune
           </Button>
@@ -279,21 +283,21 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
 
       {/* Main Content */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-24 text-neutral-400 gap-3">
-          <RefreshCw className="w-6 h-6 animate-spin text-indigo-400" />
+        <div role="status" className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-3">
+          <RefreshCw className="w-6 h-6 animate-spin text-primary" />
           <span className="text-sm font-medium">Crafting 10-Slide Pitch Narrative with AI Gateway...</span>
-          <span className="text-xs text-neutral-500">Formatting problem/solution fit, TAM/SAM/SOM, and milestone ask</span>
+          <span className="text-xs text-muted-foreground">Formatting problem/solution fit, TAM/SAM/SOM, and milestone ask</span>
         </div>
       ) : !deckData || slides.length === 0 ? (
-        <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
-          <Presentation className="w-12 h-12 text-neutral-600 mx-auto" />
-          <h3 className="text-lg font-bold text-white">No Pitch Deck Generated</h3>
-          <p className="text-xs text-neutral-400">
+        <div className="bg-card/50 border border-border rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
+          <Presentation className="w-12 h-12 text-muted-foreground mx-auto" />
+          <h3 className="text-lg font-bold text-foreground">No Pitch Deck Generated</h3>
+          <p className="text-xs text-muted-foreground">
             Click &quot;Regenerate Deck with AI&quot; to synthesize an institutional pitch deck.
           </p>
           <Button
             onClick={handleRegenerate}
-            className="bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white"
+            className="text-xs font-bold"
           >
             <Sparkles className="w-3.5 h-3.5 mr-2" />
             Generate Pitch Deck Now
@@ -304,10 +308,10 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
           {/* Slide Deck Navigation Sidebar */}
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center justify-between px-1">
-              <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 10-Slide Overview
               </span>
-              <span className="text-xs font-mono text-indigo-400">
+              <span className="text-xs font-mono text-primary">
                 {currentSlideIndex + 1} / {slides.length}
               </span>
             </div>
@@ -316,25 +320,27 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
               {slides.map((s, idx) => (
                 <button
                   key={idx}
+                  type="button"
+                  aria-pressed={currentSlideIndex === idx}
                   onClick={() => setCurrentSlideIndex(idx)}
-                  className={`w-full text-left p-3.5 rounded-xl border text-xs transition-all flex items-start gap-3 ${
+                  className={`w-full text-left p-3.5 rounded-xl border text-xs transition-all flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                     currentSlideIndex === idx
-                      ? "bg-indigo-950/40 border-indigo-500/50 text-white shadow-md shadow-indigo-950/20"
-                      : "bg-neutral-900/60 border-neutral-800 text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900"
+                      ? "bg-primary/10 border-primary/50 text-foreground shadow-sm"
+                      : "bg-card/60 border-border text-muted-foreground hover:text-foreground hover:bg-card"
                   }`}
                 >
                   <span
                     className={`px-2 py-0.5 rounded font-mono font-bold text-[10px] shrink-0 ${
                       currentSlideIndex === idx
-                        ? "bg-indigo-600 text-white"
-                        : "bg-neutral-800 text-neutral-400"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-muted-foreground"
                     }`}
                   >
                     {s.slide_number}
                   </span>
                   <div className="truncate">
                     <div className="font-semibold truncate">{s.title}</div>
-                    <div className="text-[11px] text-neutral-500 truncate mt-0.5">
+                    <div className="text-[11px] text-muted-foreground truncate mt-0.5">
                       {s.headline}
                     </div>
                   </div>
@@ -346,26 +352,27 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
           {/* Active Slide Presentation Canvas */}
           <div className="lg:col-span-8 space-y-4">
             {currentSlide && (
-              <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 md:p-12 space-y-8 min-h-[480px] flex flex-col justify-between relative shadow-2xl">
+              <div className="bg-card border border-border rounded-3xl p-8 md:p-12 space-y-8 min-h-[480px] flex flex-col justify-between relative shadow-2xl">
                 {/* Slide Header */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-full text-xs font-mono font-bold">
+                    <span className="px-3 py-1 bg-primary/10 border border-primary/20 text-primary rounded-full text-xs font-mono font-bold">
                       SLIDE {currentSlide.slide_number} OF {slides.length}
                     </span>
                     <button
+                      type="button"
                       onClick={handleCopySlide}
-                      className="inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors bg-neutral-800/80 px-3 py-1.5 rounded-lg border border-neutral-700/50"
+                      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors bg-secondary/80 px-3 py-1.5 rounded-lg border border-border/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{isCopied ? "Copied" : "Copy Slide"}</span>
                     </button>
                   </div>
 
-                  <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight pt-2">
+                  <h2 className="text-3xl md:text-4xl font-black text-foreground tracking-tight pt-2">
                     {currentSlide.title}
                   </h2>
-                  <p className="text-sm md:text-base text-neutral-400 font-medium">
+                  <p className="text-sm md:text-base text-muted-foreground font-medium">
                     {currentSlide.headline}
                   </p>
                 </div>
@@ -375,10 +382,10 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
                   {(currentSlide.bullet_points || []).map((bullet, bIdx) => (
                     <div
                       key={bIdx}
-                      className="flex items-start gap-4 p-4 rounded-xl bg-neutral-950/60 border border-neutral-800/80"
+                      className="flex items-start gap-4 p-4 rounded-xl bg-background/60 border border-border/80"
                     >
-                      <CheckCircle2 className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
-                      <p className="text-xs md:text-sm text-neutral-200 leading-relaxed font-normal">
+                      <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                      <p className="text-xs md:text-sm text-foreground leading-relaxed font-normal">
                         {bullet}
                       </p>
                     </div>
@@ -386,7 +393,7 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
                 </div>
 
                 {/* Slide Controls Footer */}
-                <div className="flex items-center justify-between border-t border-neutral-800 pt-6 mt-6">
+                <div className="flex items-center justify-between border-t border-border pt-6 mt-6">
                   <Button
                     variant="outline"
                     size="sm"
@@ -394,13 +401,13 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
                     onClick={() =>
                       setCurrentSlideIndex((prev) => Math.max(0, prev - 1))
                     }
-                    className="border-neutral-800 text-neutral-300 hover:bg-neutral-800 text-xs"
+                    className="border-border text-foreground/90 hover:bg-secondary text-xs"
                   >
                     <ChevronLeft className="w-4 h-4 mr-1" />
                     <span>Previous</span>
                   </Button>
 
-                  <span className="text-xs font-mono text-neutral-500">
+                  <span className="text-xs font-mono text-muted-foreground">
                     {deckData.title} • {targetRaise}
                   </span>
 
@@ -413,7 +420,7 @@ ${(s.bullet_points || []).map((b) => `- ${b}`).join("\n")}
                         Math.min(slides.length - 1, prev + 1),
                       )
                     }
-                    className="border-neutral-800 text-neutral-300 hover:bg-neutral-800 text-xs"
+                    className="border-border text-foreground/90 hover:bg-secondary text-xs"
                   >
                     <span>Next</span>
                     <ChevronRight className="w-4 h-4 ml-1" />

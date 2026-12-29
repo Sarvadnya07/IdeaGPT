@@ -25,7 +25,7 @@ export const ProvenanceBadge: React.FC<ProvenanceBadgeProps> = ({
     case "USER_INPUT":
       return (
         <span
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 ${className}`}
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-primary/10 text-primary border border-primary/20 ${className}`}
         >
           <User className="w-2.5 h-2.5" /> USER INPUT
         </span>
@@ -62,7 +62,7 @@ export const ProvenanceBadge: React.FC<ProvenanceBadgeProps> = ({
     default:
       return (
         <span
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-500/10 text-slate-400 border border-slate-500/20 ${className}`}
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-secondary text-muted-foreground border border-border ${className}`}
         >
           <Sparkles className="w-2.5 h-2.5" /> MODEL INFERENCE
         </span>

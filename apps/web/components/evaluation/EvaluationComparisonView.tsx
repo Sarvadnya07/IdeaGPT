@@ -62,14 +62,14 @@ const STATUS_BADGES: Record<
   },
   unchanged: {
     label: "Unchanged",
-    textClass: "text-zinc-400",
-    bgClass: "bg-zinc-800/60 border-zinc-700/60",
+    textClass: "text-muted-foreground",
+              bgClass: "bg-secondary/60 border-border/60",
     icon: Minus,
   },
   unavailable: {
     label: "Unavailable",
-    textClass: "text-zinc-500",
-    bgClass: "bg-zinc-900 border-zinc-800",
+    textClass: "text-muted-foreground/70",
+    bgClass: "bg-background border-border",
     icon: HelpCircle,
   },
 };
@@ -93,23 +93,23 @@ export function EvaluationComparisonView({
   return (
     <div className="space-y-8" data-testid="evaluation-version-comparison-view">
       {/* 1. Version Selectors Bar */}
-      <div className="bg-[#0e0e12] border border-zinc-800/80 rounded-2xl p-6 shadow-xl space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/60 pb-5">
+      <div className="bg-card border border-border/80 rounded-2xl p-6 shadow-xl space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-5">
           <div>
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Layers className="w-5 h-5 text-indigo-400" />
+            <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
+              <Layers className="w-5 h-5 text-primary" />
               Select Evaluation Runs to Compare
             </h2>
-            <p className="text-xs text-zinc-400 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               Choose an earlier baseline run (Version A) and a subsequent run (Version B) to evaluate progression.
             </p>
           </div>
           {comparison && (
             <div className="text-right">
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500 block">
+              <span className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground block">
                 Analysis Engine
               </span>
-              <span className="text-xs font-mono text-indigo-300">
+              <span className="text-xs font-mono text-primary">
                 100% Deterministic Arithmetic
               </span>
             </div>
@@ -119,17 +119,19 @@ export function EvaluationComparisonView({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
           {/* Selector A */}
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 inline-flex items-center justify-center text-[11px] font-bold">
+            <label htmlFor="comparison-run-a" className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <span className="w-5 h-5 rounded-full bg-secondary text-secondary-foreground inline-flex items-center justify-center text-[11px] font-bold">
                 A
               </span>
               Baseline Run (Version A)
             </label>
             <select
+              id="comparison-run-a"
+              aria-label="Baseline run (Version A)"
               data-testid="selector-evaluation-a"
               value={selectedA || ""}
               onChange={(e) => onSelectA(e.target.value)}
-              className="w-full px-4 py-3 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-zinc-200 focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full px-4 py-3 bg-background border border-border rounded-xl text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
             >
               <option value="" disabled>
                 Select baseline version...
@@ -150,11 +152,11 @@ export function EvaluationComparisonView({
               })}
             </select>
             {runA && (
-              <div className="flex items-center gap-2 text-[11px] text-zinc-400 pt-1">
-                <Calendar className="w-3 h-3 text-zinc-500" />
+              <div className="flex items-center gap-2 text-[11px] text-muted-foreground pt-1">
+                <Calendar className="w-3 h-3 text-muted-foreground" />
                 <span>{new Date(runA.created_at).toLocaleString()}</span>
-                <span className="text-zinc-600">•</span>
-                <span className="text-zinc-300 font-semibold">
+                <span className="text-muted-foreground/70">•</span>
+                <span className="text-foreground/85 font-semibold">
                   Score: {runA.score ?? "N/A"}
                 </span>
               </div>
@@ -163,17 +165,19 @@ export function EvaluationComparisonView({
 
           {/* Selector B */}
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-full bg-indigo-900/60 text-indigo-300 border border-indigo-500/40 inline-flex items-center justify-center text-[11px] font-bold">
+            <label htmlFor="comparison-run-b" className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <span className="w-5 h-5 rounded-full bg-primary/15 text-primary border border-primary/30 inline-flex items-center justify-center text-[11px] font-bold">
                 B
               </span>
               Comparison Run (Version B)
             </label>
             <select
+              id="comparison-run-b"
+              aria-label="Comparison run (Version B)"
               data-testid="selector-evaluation-b"
               value={selectedB || ""}
               onChange={(e) => onSelectB(e.target.value)}
-              className="w-full px-4 py-3 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-zinc-200 focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full px-4 py-3 bg-background border border-border rounded-xl text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
             >
               <option value="" disabled>
                 Select comparison version...
@@ -194,11 +198,11 @@ export function EvaluationComparisonView({
               })}
             </select>
             {runB && (
-              <div className="flex items-center gap-2 text-[11px] text-zinc-400 pt-1">
-                <Calendar className="w-3 h-3 text-zinc-500" />
+              <div className="flex items-center gap-2 text-[11px] text-muted-foreground pt-1">
+                <Calendar className="w-3 h-3 text-muted-foreground" />
                 <span>{new Date(runB.created_at).toLocaleString()}</span>
-                <span className="text-zinc-600">•</span>
-                <span className="text-zinc-300 font-semibold">
+                <span className="text-muted-foreground/70">•</span>
+                <span className="text-foreground/85 font-semibold">
                   Score: {runB.score ?? "N/A"}
                 </span>
               </div>
@@ -209,12 +213,12 @@ export function EvaluationComparisonView({
 
       {/* 2. Loading State */}
       {isLoading && (
-        <div className="flex flex-col items-center justify-center py-24 bg-[#0b0b0d] border border-zinc-800/60 rounded-2xl space-y-4">
-          <Zap className="w-8 h-8 text-indigo-400 animate-bounce" />
-          <p className="text-sm font-semibold text-zinc-300">
+        <div role="status" className="flex flex-col items-center justify-center py-24 bg-background border border-border/60 rounded-2xl space-y-4">
+          <Zap className="w-8 h-8 text-primary animate-bounce" />
+          <p className="text-sm font-semibold text-foreground/85">
             Calculating deterministic version comparison...
           </p>
-          <span className="text-xs text-zinc-500">
+          <span className="text-xs text-muted-foreground">
             Diffing overall score, dimensional progression, SWOT vectors, and sections
           </span>
         </div>
@@ -222,10 +226,10 @@ export function EvaluationComparisonView({
 
       {/* 3. Error State */}
       {isError && (
-        <div className="bg-rose-950/20 border border-rose-800/50 rounded-2xl p-6 text-center space-y-3">
-          <AlertTriangle className="w-8 h-8 text-rose-400 mx-auto" />
-          <h3 className="text-sm font-bold text-rose-200">Comparison Unavailable</h3>
-          <p className="text-xs text-rose-300/80 max-w-md mx-auto">
+        <div role="alert" className="bg-destructive/10 border border-destructive/30 rounded-2xl p-6 text-center space-y-3">
+          <AlertTriangle className="w-8 h-8 text-destructive mx-auto" />
+          <h3 className="text-sm font-bold text-foreground">Comparison Unavailable</h3>
+          <p className="text-xs text-muted-foreground max-w-md mx-auto">
             {error?.message || "Failed to load version comparison. Please verify both runs belong to this idea."}
           </p>
         </div>
@@ -233,10 +237,10 @@ export function EvaluationComparisonView({
 
       {/* 4. Empty State */}
       {!isLoading && !isError && (!selectedA || !selectedB || selectedA === selectedB) && (
-        <div className="text-center py-20 bg-[#0b0b0d] border border-dashed border-zinc-800 rounded-2xl p-8 space-y-3">
-          <Layers className="w-10 h-10 text-zinc-600 mx-auto" />
-          <h3 className="text-base font-bold text-white">Select Two Evaluation Runs</h3>
-          <p className="text-xs text-zinc-400 max-w-sm mx-auto">
+        <div className="text-center py-20 bg-background border border-dashed border-border rounded-2xl p-8 space-y-3">
+          <Layers className="w-10 h-10 text-muted-foreground/60 mx-auto" />
+          <h3 className="text-base font-bold text-foreground">Select Two Evaluation Runs</h3>
+          <p className="text-xs text-muted-foreground max-w-sm mx-auto">
             Select a distinct baseline Version A and comparison Version B from the dropdowns above to view side-by-side progression metrics.
           </p>
         </div>
@@ -246,13 +250,13 @@ export function EvaluationComparisonView({
       {!isLoading && !isError && comparison && (
         <div className="space-y-8" data-testid="comparison-content">
           {/* Executive Summary & Overall Score Delta */}
-          <div className="bg-gradient-to-br from-[#0e0e14] via-[#0b0b0e] to-zinc-950 border border-zinc-800/80 rounded-2xl p-6 md:p-8 shadow-2xl space-y-6">
+          <div className="bg-linear-to-br from-card via-background to-background border border-border/80 rounded-2xl p-6 md:p-8 shadow-2xl space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-2.5 py-1 rounded">
                   Executive Delta Summary
                 </span>
-                <h3 className="text-xl font-black text-white tracking-tight">
+                <h3 className="text-xl font-black text-foreground tracking-tight">
                   {comparison.summary}
                 </h3>
               </div>
@@ -260,38 +264,38 @@ export function EvaluationComparisonView({
               {/* Score Delta Display Card */}
               <div
                 className={`px-6 py-4 rounded-2xl border flex items-center gap-5 shadow-lg shrink-0 ${
-                  STATUS_BADGES[comparison.overall_score.status]?.bgClass || "bg-zinc-900 border-zinc-800"
+                  STATUS_BADGES[comparison.overall_score.status]?.bgClass || "bg-secondary border-border"
                 }`}
               >
                 <div className="text-center">
-                  <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">
                     Version A
                   </span>
-                  <span className="text-2xl font-black text-zinc-300">
+                  <span className="text-2xl font-black text-foreground/85">
                     {comparison.overall_score.value_a ?? "N/A"}
                   </span>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-zinc-600" />
+                <ArrowRight className="w-4 h-4 text-muted-foreground/70" />
 
                 <div className="text-center">
-                  <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">
                     Version B
                   </span>
-                  <span className="text-2xl font-black text-white">
+                  <span className="text-2xl font-black text-foreground">
                     {comparison.overall_score.value_b ?? "N/A"}
                   </span>
                 </div>
 
-                <div className="border-l border-zinc-700/50 pl-5 text-right">
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
+                <div className="border-l border-border/50 pl-5 text-right">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">
                     Overall Delta
                   </span>
                   <div className="flex items-center gap-1 justify-end mt-0.5">
                     <span
                       data-testid="overall-delta-value"
                       className={`text-2xl font-black tracking-tight ${
-                        STATUS_BADGES[comparison.overall_score.status]?.textClass || "text-zinc-200"
+                        STATUS_BADGES[comparison.overall_score.status]?.textClass || "text-foreground"
                       }`}
                     >
                       {comparison.overall_score.formatted_delta ?? "N/A"}
@@ -300,7 +304,7 @@ export function EvaluationComparisonView({
                   <span
                     data-testid="overall-delta-badge"
                     className={`inline-block text-[10px] font-extrabold uppercase tracking-widest mt-1 ${
-                      STATUS_BADGES[comparison.overall_score.status]?.textClass || "text-zinc-400"
+                      STATUS_BADGES[comparison.overall_score.status]?.textClass || "text-muted-foreground"
                     }`}
                   >
                     [{STATUS_BADGES[comparison.overall_score.status]?.label}]
@@ -314,11 +318,11 @@ export function EvaluationComparisonView({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h4 className="text-base font-bold text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                <h4 className="text-base font-bold text-foreground flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-primary" />
                   Dimensional Score Progression
                 </h4>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-muted-foreground">
                   Calculated against established criteria with semantic direction awareness (e.g. Lower Complexity is Improved).
                 </p>
               </div>
@@ -332,14 +336,14 @@ export function EvaluationComparisonView({
                   <div
                     key={dim.key}
                     data-testid={`dimension-card-${dim.key}`}
-                    className="bg-[#0c0c10] border border-zinc-800/70 rounded-xl p-4 shadow-sm space-y-3 transition-all hover:border-zinc-700"
+                    className="bg-background border border-border/70 rounded-xl p-4 shadow-sm space-y-3 transition-all hover:border-primary/40"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-xs font-bold text-zinc-200 block">
+                        <span className="text-xs font-bold text-foreground block">
                           {dim.label}
                         </span>
-                        <span className="text-[10px] text-zinc-500 capitalize">
+                        <span className="text-[10px] text-muted-foreground capitalize">
                           {dim.direction === "lower_is_better" ? "Lower is better" : "Higher is better"}
                         </span>
                       </div>
@@ -351,22 +355,22 @@ export function EvaluationComparisonView({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-zinc-900 text-xs">
-                      <div className="text-zinc-400">
-                        <span className="text-[10px] text-zinc-500 block">Run A</span>
-                        <span className="font-semibold text-zinc-300">
+                    <div className="flex items-center justify-between pt-2 border-t border-border/60 text-xs">
+                      <div className="text-muted-foreground">
+                        <span className="text-[10px] text-muted-foreground block">Run A</span>
+                        <span className="font-semibold text-foreground/85">
                           {dim.value_a !== null ? dim.value_a.toFixed(1) : "Unavailable"}
                         </span>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-zinc-600" />
-                      <div className="text-zinc-400 text-right">
-                        <span className="text-[10px] text-zinc-500 block">Run B</span>
-                        <span className="font-semibold text-white">
+                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/70" />
+                      <div className="text-muted-foreground text-right">
+                        <span className="text-[10px] text-muted-foreground block">Run B</span>
+                        <span className="font-semibold text-foreground">
                           {dim.value_b !== null ? dim.value_b.toFixed(1) : "Unavailable"}
                         </span>
                       </div>
-                      <div className="border-l border-zinc-800 pl-3 text-right">
-                        <span className="text-[10px] text-zinc-500 block">Delta</span>
+                      <div className="border-l border-border pl-3 text-right">
+                        <span className="text-[10px] text-muted-foreground block">Delta</span>
                         <span className={`font-mono font-bold ${badge.textClass}`}>
                           {dim.formatted_delta ?? "N/A"}
                         </span>
@@ -381,21 +385,21 @@ export function EvaluationComparisonView({
           {/* SWOT Evolution Breakdown */}
           <div className="space-y-4">
             <div>
-              <h4 className="text-base font-bold text-white flex items-center gap-2">
+              <h4 className="text-base font-bold text-foreground flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 SWOT & Recommendations Evolution
               </h4>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-muted-foreground">
                 Deterministic text analysis highlighting newly emerged and resolved factors.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Strengths Evolution */}
-              <div className="bg-[#0b0b0e] border border-zinc-800/80 rounded-xl p-5 space-y-3">
+              <div className="bg-background border border-border/80 rounded-xl p-5 space-y-3">
                 <h5 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-between">
                   <span>Strengths Evolution</span>
-                  <span className="text-[10px] font-normal text-zinc-500">
+                  <span className="text-[10px] font-normal text-muted-foreground">
                     +{comparison.swot.strengths?.added?.length || 0} / -{comparison.swot.strengths?.removed?.length || 0}
                   </span>
                 </h5>
@@ -409,16 +413,16 @@ export function EvaluationComparisonView({
                     </div>
                   ))}
                   {comparison.swot.strengths?.removed?.map((s, i) => (
-                    <div key={`sr-${i}`} className="flex items-start gap-2 text-zinc-500 line-through">
-                      <span className="text-[10px] font-bold bg-zinc-800 px-1.5 py-0.2 rounded shrink-0 text-zinc-400">
+                    <div key={`sr-${i}`} className="flex items-start gap-2 text-muted-foreground line-through">
+                      <span className="text-[10px] font-bold bg-secondary px-1.5 py-0.2 rounded shrink-0 text-muted-foreground">
                         REMOVED
                       </span>
                       <span>{s}</span>
                     </div>
                   ))}
                   {comparison.swot.strengths?.retained?.map((s, i) => (
-                    <div key={`sk-${i}`} className="flex items-start gap-2 text-zinc-400">
-                      <span className="text-zinc-600">•</span>
+                    <div key={`sk-${i}`} className="flex items-start gap-2 text-muted-foreground">
+                      <span className="text-muted-foreground/70">•</span>
                       <span>{s}</span>
                     </div>
                   ))}
@@ -426,16 +430,16 @@ export function EvaluationComparisonView({
                     (comparison.swot.strengths.added.length === 0 &&
                       comparison.swot.strengths.removed.length === 0 &&
                       comparison.swot.strengths.retained.length === 0)) && (
-                    <p className="text-xs text-zinc-600 italic">No structured strengths recorded in either run.</p>
+                    <p className="text-xs text-muted-foreground/70 italic">No structured strengths recorded in either run.</p>
                   )}
                 </div>
               </div>
 
               {/* Weaknesses Evolution */}
-              <div className="bg-[#0b0b0e] border border-zinc-800/80 rounded-xl p-5 space-y-3">
+              <div className="bg-background border border-border/80 rounded-xl p-5 space-y-3">
                 <h5 className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center justify-between">
                   <span>Weaknesses Evolution</span>
-                  <span className="text-[10px] font-normal text-zinc-500">
+                  <span className="text-[10px] font-normal text-muted-foreground">
                     +{comparison.swot.weaknesses?.added?.length || 0} / -{comparison.swot.weaknesses?.removed?.length || 0}
                   </span>
                 </h5>
@@ -457,8 +461,8 @@ export function EvaluationComparisonView({
                     </div>
                   ))}
                   {comparison.swot.weaknesses?.retained?.map((w, i) => (
-                    <div key={`wk-${i}`} className="flex items-start gap-2 text-zinc-400">
-                      <span className="text-zinc-600">•</span>
+                    <div key={`wk-${i}`} className="flex items-start gap-2 text-muted-foreground">
+                      <span className="text-muted-foreground/70">•</span>
                       <span>{w}</span>
                     </div>
                   ))}
@@ -466,7 +470,7 @@ export function EvaluationComparisonView({
                     (comparison.swot.weaknesses.added.length === 0 &&
                       comparison.swot.weaknesses.removed.length === 0 &&
                       comparison.swot.weaknesses.retained.length === 0)) && (
-                    <p className="text-xs text-zinc-600 italic">No structured weaknesses recorded in either run.</p>
+                    <p className="text-xs text-muted-foreground/70 italic">No structured weaknesses recorded in either run.</p>
                   )}
                 </div>
               </div>
@@ -477,11 +481,11 @@ export function EvaluationComparisonView({
           {comparison.sections && comparison.sections.length > 0 && (
             <div className="space-y-4">
               <div>
-                <h4 className="text-base font-bold text-white flex items-center gap-2">
-                  <Info className="w-4 h-4 text-indigo-400" />
+                <h4 className="text-base font-bold text-foreground flex items-center gap-2">
+                  <Info className="w-4 h-4 text-primary" />
                   Structured Sections Progression
                 </h4>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-muted-foreground">
                   Presence and structural diffing of specialized report segments.
                 </p>
               </div>
@@ -490,10 +494,10 @@ export function EvaluationComparisonView({
                 {comparison.sections.map((sec: SectionDelta) => (
                   <div
                     key={sec.section_key}
-                    className="bg-[#0b0b0e] border border-zinc-800/80 rounded-xl p-4 space-y-2"
+                    className="bg-background border border-border/80 rounded-xl p-4 space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-zinc-200">{sec.label}</span>
+                      <span className="text-xs font-bold text-foreground">{sec.label}</span>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                           sec.status === "added"
@@ -501,16 +505,16 @@ export function EvaluationComparisonView({
                             : sec.status === "removed"
                             ? "text-rose-400 bg-rose-500/10 border border-rose-500/20"
                             : sec.status === "changed"
-                            ? "text-indigo-300 bg-indigo-500/10 border border-indigo-500/20"
+                            ? "text-primary bg-primary/10 border border-primary/20"
                             : sec.status === "unchanged"
-                            ? "text-zinc-400 bg-zinc-800 border border-zinc-700"
-                            : "text-zinc-600 bg-zinc-900 border border-zinc-800"
+                            ? "text-muted-foreground bg-secondary border border-border"
+                            : "text-muted-foreground/70 bg-background border border-border"
                         }`}
                       >
                         [{sec.status.toUpperCase()}]
                       </span>
                     </div>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-muted-foreground">
                       {sec.diff_summary || "No change information available."}
                     </p>
                   </div>
@@ -520,54 +524,54 @@ export function EvaluationComparisonView({
           )}
 
           {/* Execution Provenance & Timing Comparison */}
-          <div className="bg-[#0b0b0e] border border-zinc-800/80 rounded-2xl p-6 space-y-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-zinc-500" />
+          <div className="bg-background border border-border/80 rounded-2xl p-6 space-y-4">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-muted-foreground" />
               Execution Provenance (Read-Only Metadata)
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
               <div>
-                <span className="text-[10px] font-bold uppercase text-zinc-500 block mb-1">
+                <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
                   Provider & Model
                 </span>
-                <span className="text-zinc-300 font-mono">
+                <span className="text-foreground/85 font-mono">
                   {comparison.provenance_comparison.provider_transition}
                 </span>
-                <span className="text-zinc-500 block mt-0.5 font-mono text-[11px]">
+                <span className="text-muted-foreground block mt-0.5 font-mono text-[11px]">
                   {comparison.provenance_comparison.model_transition}
                 </span>
               </div>
 
               <div>
-                <span className="text-[10px] font-bold uppercase text-zinc-500 block mb-1">
+                <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
                   Duration Delta
                 </span>
-                <span className="text-zinc-300">
+                <span className="text-foreground/85">
                   {comparison.provenance_comparison.duration_ms_delta !== null
                     ? `${comparison.provenance_comparison.duration_ms_delta > 0 ? "+" : ""}${
                         comparison.provenance_comparison.duration_ms_delta
                       }ms`
                     : "N/A"}
                 </span>
-                <span className="text-zinc-500 block mt-0.5 text-[11px]">
+                <span className="text-muted-foreground block mt-0.5 text-[11px]">
                   {comparison.evaluation_a.duration_ms ?? "N/A"}ms →{" "}
                   {comparison.evaluation_b.duration_ms ?? "N/A"}ms
                 </span>
               </div>
 
               <div>
-                <span className="text-[10px] font-bold uppercase text-zinc-500 block mb-1">
+                <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
                   Token Usage Delta
                 </span>
-                <span className="text-zinc-300">
+                <span className="text-foreground/85">
                   {comparison.provenance_comparison.token_usage_delta !== null
                     ? `${comparison.provenance_comparison.token_usage_delta > 0 ? "+" : ""}${
                         comparison.provenance_comparison.token_usage_delta
                       } tokens`
                     : "N/A"}
                 </span>
-                <span className="text-zinc-500 block mt-0.5 text-[11px]">
+                <span className="text-muted-foreground block mt-0.5 text-[11px]">
                   {comparison.evaluation_a.token_usage ?? "N/A"} →{" "}
                   {comparison.evaluation_b.token_usage ?? "N/A"}
                 </span>

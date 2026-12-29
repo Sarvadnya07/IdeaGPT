@@ -72,11 +72,11 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
     <div className={`space-y-6 ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="text-sm font-bold text-white flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-indigo-400" />
+          <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+            <Sliders className="w-4 h-4 text-primary" />
             Controlled What-If Scenario Simulator
           </h4>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Perturb operational parameters to test capital runway, feasibility
             elasticity, and execution risks.
           </p>
@@ -85,14 +85,14 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
       </div>
 
       {/* Interactive Sliders Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#0b0b0d] border border-white/10 rounded-2xl p-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-background border border-border rounded-2xl p-5">
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-zinc-400 font-medium flex items-center gap-1">
+            <span className="text-muted-foreground font-medium flex items-center gap-1">
               <DollarSign className="w-3.5 h-3.5 text-emerald-400" /> Available
               Budget
             </span>
-            <span className="font-mono font-bold text-white">
+            <span className="font-mono font-bold text-foreground">
               ${budget.toLocaleString()}
             </span>
           </div>
@@ -105,16 +105,16 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
             onChange={(e) =>
               handleSliderChange(Number(e.target.value), timeline, burn)
             }
-            className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+            className="w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"
           />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-zinc-400 font-medium flex items-center gap-1">
+            <span className="text-muted-foreground font-medium flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-amber-400" /> Time to MVP
             </span>
-            <span className="font-mono font-bold text-white">
+            <span className="font-mono font-bold text-foreground">
               {timeline} months
             </span>
           </div>
@@ -127,16 +127,16 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
             onChange={(e) =>
               handleSliderChange(budget, Number(e.target.value), burn)
             }
-            className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+            className="w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"
           />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-zinc-400 font-medium flex items-center gap-1">
+            <span className="text-muted-foreground font-medium flex items-center gap-1">
               <Zap className="w-3.5 h-3.5 text-rose-400" /> Monthly Burn Rate
             </span>
-            <span className="font-mono font-bold text-white">
+            <span className="font-mono font-bold text-foreground">
               ${burn.toLocaleString()}/mo
             </span>
           </div>
@@ -149,34 +149,34 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
             onChange={(e) =>
               handleSliderChange(budget, timeline, Number(e.target.value))
             }
-            className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+            className="w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"
           />
         </div>
       </div>
 
       {/* Output Metrics Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+        <div className="p-4 rounded-xl bg-background border border-border/60 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-zinc-500">
+            <span className="text-[10px] font-bold uppercase text-muted-foreground">
               Calculated Runway
             </span>
             <ProvenanceBadge type="DETERMINISTIC_CALCULATION" />
           </div>
-          <div className="text-2xl font-black text-white font-mono">
+          <div className="text-2xl font-black text-foreground font-mono">
             {runwayMonths}{" "}
-            <span className="text-xs font-normal text-zinc-400">months</span>
+            <span className="text-xs font-normal text-muted-foreground">months</span>
           </div>
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-[11px] text-muted-foreground">
             {runwayMonths >= timeline
               ? "Runway extends beyond planned MVP launch."
               : "Capital exhausts before target launch."}
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+        <div className="p-4 rounded-xl bg-background border border-border/60 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-zinc-500">
+            <span className="text-[10px] font-bold uppercase text-muted-foreground">
               Simulated Feasibility
             </span>
             <ProvenanceBadge type="DETERMINISTIC_CALCULATION" />
@@ -184,14 +184,14 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
           <div className="text-2xl font-black text-emerald-400 font-mono">
             {feasibilityScore}%
           </div>
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-[11px] text-muted-foreground">
             Based on capital cushion vs execution duration.
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+        <div className="p-4 rounded-xl bg-background border border-border/60 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase text-zinc-500">
+            <span className="text-[10px] font-bold uppercase text-muted-foreground">
               Risk Profile
             </span>
             <ProvenanceBadge type="DETERMINISTIC_CALCULATION" />
@@ -207,7 +207,7 @@ export const ScenarioSimulator: React.FC<ScenarioSimulatorProps> = ({
           >
             {riskLevel} RISK
           </div>
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-[11px] text-muted-foreground">
             {riskLevel === "LOW"
               ? "Buffer allows error iteration."
               : "High sensitivity to launch delays."}

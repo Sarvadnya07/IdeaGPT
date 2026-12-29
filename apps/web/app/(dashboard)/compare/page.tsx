@@ -116,6 +116,11 @@ export default function ComparePage() {
     }
   };
 
+  const activeProject = useMemo(
+    () => projects.find((p) => p.id === selectedProjectId) || null,
+    [projects, selectedProjectId],
+  );
+
   const highestScoreIdea = useMemo(() => {
     if (!comparisonResult?.ideas || comparisonResult.ideas.length === 0)
       return null;
@@ -125,21 +130,21 @@ export default function ComparePage() {
   }, [comparisonResult]);
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 p-6 md:p-10 space-y-8">
+    <div className="text-foreground py-4 space-y-8">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-border pb-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 font-medium text-sm mb-1">
+          <div className="flex items-center gap-2 text-primary font-medium text-sm mb-1">
             <GitCompare className="w-4 h-4" />
             <span>Multi-Concept Comparative Matrix</span>
-            <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[10px] px-2 py-0.5 rounded font-mono">
+            <span className="bg-primary/10 text-primary border border-primary/20 text-[10px] px-2 py-0.5 rounded font-mono">
               ⚡ Powered by Groq
             </span>
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">
             Compare Startup Ideas
           </h1>
-          <p className="text-neutral-400 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Side-by-side multi-dimensional benchmarking and competitive gap
             analysis.
           </p>
@@ -148,9 +153,10 @@ export default function ComparePage() {
         {/* Project Selector & AI Model */}
         <div className="flex flex-wrap items-center gap-3">
           <select
+            aria-label="Comparison model"
             value={selectedModel}
             onChange={(e) => setSelectedModel(e.target.value)}
-            className="bg-neutral-900 border border-neutral-800 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+            className="bg-card border border-border rounded-lg px-2.5 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="llama-3.3-70b-versatile">
               Llama 3.3 70B Versatile (Groq)
@@ -160,9 +166,10 @@ export default function ComparePage() {
           </select>
 
           {projects.length > 0 && (
-            <div className="flex items-center gap-3 bg-neutral-900 border border-neutral-800 rounded-lg p-2">
-              <Layers className="w-4 h-4 text-neutral-400 ml-2" />
+            <div className="flex items-center gap-3 bg-card border border-border rounded-lg p-2">
+              <Layers className="w-4 h-4 text-muted-foreground ml-2" />
               <select
+                aria-label="Select project"
                 value={selectedProjectId}
                 onChange={(e) => {
                   setSelectedProjectId(e.target.value);
@@ -170,13 +177,13 @@ export default function ComparePage() {
                   setComparisonResult(null);
                   setErrorMsg(null);
                 }}
-                className="bg-transparent text-sm text-neutral-200 focus:outline-none cursor-pointer pr-4"
+                className="bg-transparent text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer pr-4"
               >
                 {projects.map((p) => (
                   <option
                     key={p.id}
                     value={p.id}
-                    className="bg-neutral-900 text-neutral-200"
+                    className="bg-card text-foreground"
                   >
                     {p.title}
                   </option>
@@ -189,52 +196,70 @@ export default function ComparePage() {
 
       {/* Main Content Area */}
       {projectsQuery.isLoading ? (
-        <div className="flex items-center justify-center py-20 text-neutral-400 gap-3">
+        <div className="flex items-center justify-center py-20 text-muted-foreground gap-3">
           <RefreshCw className="w-5 h-5 animate-spin" />
           <span>Loading workspace projects...</span>
         </div>
+      ) : projectsQuery.isError ? (
+        <div className="bg-red-950/30 border border-red-900/50 rounded-xl p-10 text-center max-w-lg mx-auto my-12 space-y-4">
+          <AlertCircle className="w-8 h-8 text-red-400 mx-auto" />
+          <h3 className="text-lg font-semibold text-foreground">
+            Unable to load projects
+          </h3>
+          <p className="text-muted-foreground text-xs">
+            Please verify your connection and retry loading your workspace.
+          </p>
+          <button
+            type="button"
+            onClick={() => projectsQuery.refetch()}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-secondary hover:bg-secondary text-secondary-foreground text-xs font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            Retry
+          </button>
+        </div>
       ) : projects.length === 0 ? (
         /* Empty State: No Projects */
-        <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
-          <div className="w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center mx-auto text-neutral-400">
+        <div className="bg-card/50 border border-border rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
+          <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mx-auto text-muted-foreground">
             <Layers className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-semibold text-white">
+          <h3 className="text-xl font-semibold text-foreground">
             No Projects Available
           </h3>
-          <p className="text-neutral-400 text-sm">
+          <p className="text-muted-foreground text-sm">
             You need at least one project with ideas to start comparing startup
             concepts.
           </p>
           <Link
             href="/projects/new"
-            className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium px-4 py-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <Plus className="w-4 h-4" />
             <span>Create First Project</span>
           </Link>
         </div>
       ) : ideasQuery.isLoading ? (
-        <div className="flex items-center justify-center py-20 text-neutral-400 gap-3">
+        <div className="flex items-center justify-center py-20 text-muted-foreground gap-3">
           <RefreshCw className="w-5 h-5 animate-spin" />
           <span>Loading project ideas...</span>
         </div>
       ) : ideas.length === 0 ? (
         /* Empty State: No Ideas in Selected Project */
-        <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
-          <div className="w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center mx-auto text-neutral-400">
+        <div className="bg-card/50 border border-border rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
+          <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mx-auto text-muted-foreground">
             <GitCompare className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-semibold text-white">
+          <h3 className="text-xl font-semibold text-foreground">
             No Ideas in Selected Project
           </h3>
-          <p className="text-neutral-400 text-sm">
+          <p className="text-muted-foreground text-sm">
             Add at least two ideas to this project to perform multi-dimensional
             comparison.
           </p>
           <Link
-            href={`/projects/${encodeURIComponent(selectedProjectId)}/idea`}
-            className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+            href={`/projects/${encodeURIComponent(activeProject?.slug || selectedProjectId)}/idea`}
+            className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium px-4 py-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Idea</span>
@@ -243,17 +268,17 @@ export default function ComparePage() {
       ) : (
         /* Selector & Action Bar */
         <div className="space-y-6">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 space-y-4">
+          <div className="bg-card border border-border rounded-xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-foreground">
                   Select Ideas to Compare
                 </h2>
-                <p className="text-xs text-neutral-400 mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   Choose between 2 and 5 ideas from this project.
                 </p>
               </div>
-              <div className="text-xs font-mono px-3 py-1 bg-neutral-800 text-neutral-300 rounded-full border border-neutral-700">
+              <div className="text-xs font-mono px-3 py-1 bg-secondary text-foreground/90 rounded-full border border-border">
                 {selectedIdeaIds.length} / 5 Selected
               </div>
             </div>
@@ -263,24 +288,26 @@ export default function ComparePage() {
               {ideas.map((idea) => {
                 const isSelected = selectedIdeaIds.includes(idea.id || "");
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={idea.id}
+                    aria-pressed={isSelected}
                     onClick={() => idea.id && handleToggleIdea(idea.id)}
-                    className={`p-4 rounded-lg border transition-all cursor-pointer flex items-start justify-between gap-3 ${
+                    className={`w-full text-left p-4 rounded-lg border transition-all cursor-pointer flex items-start justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                       isSelected
-                        ? "bg-indigo-950/40 border-indigo-500 text-white"
-                        : "bg-neutral-950/60 border-neutral-800 hover:border-neutral-700 text-neutral-300"
+                        ? "bg-primary/10 border-primary text-foreground"
+                        : "bg-background/60 border-border hover:border-border text-foreground/90"
                     }`}
                   >
                     <div className="space-y-1 pr-2">
-                      <div className="font-medium text-sm text-white line-clamp-1">
+                      <div className="font-medium text-sm text-foreground line-clamp-1">
                         {idea.title}
                       </div>
-                      <p className="text-xs text-neutral-400 line-clamp-2">
+                      <p className="text-xs text-muted-foreground line-clamp-2">
                         {idea.problem_statement || "No problem statement"}
                       </p>
                       {idea.stage && (
-                        <span className="inline-block text-[10px] uppercase font-mono px-2 py-0.5 bg-neutral-800 text-neutral-400 rounded mt-1">
+                        <span className="inline-block text-[10px] uppercase font-mono px-2 py-0.5 bg-secondary text-muted-foreground rounded mt-1">
                           {idea.stage}
                         </span>
                       )}
@@ -288,13 +315,13 @@ export default function ComparePage() {
                     <div
                       className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 mt-0.5 ${
                         isSelected
-                          ? "bg-indigo-600 border-indigo-600 text-white"
-                          : "border-neutral-700 bg-neutral-900"
+                          ? "bg-primary border-primary text-primary-foreground"
+                          : "border-border bg-card"
                       }`}
                     >
                       {isSelected && <CheckCircle2 className="w-3.5 h-3.5" />}
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -310,12 +337,13 @@ export default function ComparePage() {
             {/* Compare Action Button */}
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
+                type="button"
                 onClick={handleCompare}
                 disabled={selectedIdeaIds.length < 2 || isComparing}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                   selectedIdeaIds.length >= 2 && !isComparing
-                    ? "bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-950/50 cursor-pointer"
-                    : "bg-neutral-800 text-neutral-500 cursor-not-allowed border border-neutral-700/50"
+                    ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg cursor-pointer"
+                    : "bg-secondary text-muted-foreground cursor-not-allowed border border-border/50"
                 }`}
               >
                 {isComparing ? (
@@ -344,21 +372,21 @@ export default function ComparePage() {
             <div className="space-y-8 animate-in fade-in duration-300">
               {/* Winner Banner */}
               {highestScoreIdea && (
-                <div className="bg-linear-to-r from-indigo-950/80 via-neutral-900 to-neutral-900 border border-indigo-800/60 rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
+                <div className="bg-linear-to-r from-primary/20 via-card to-card border border-primary/30 rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                    <div className="w-12 h-12 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
                       <Award className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-xs uppercase font-mono tracking-wider text-indigo-400 font-semibold mb-1">
+                      <div className="text-xs uppercase font-mono tracking-wider text-primary font-semibold mb-1">
                         Highest Evaluated Score
                       </div>
-                      <h3 className="text-2xl font-bold text-white">
+                      <h3 className="text-2xl font-bold text-foreground">
                         {highestScoreIdea.title}
                       </h3>
-                      <p className="text-xs text-neutral-400 mt-0.5">
+                      <p className="text-xs text-muted-foreground mt-0.5">
                         Achieved top score of{" "}
-                        <span className="text-indigo-300 font-semibold">
+                        <span className="text-primary font-semibold">
                           {highestScoreIdea.overall_score}/100
                         </span>{" "}
                         across evaluated criteria.
@@ -373,22 +401,22 @@ export default function ComparePage() {
                 {comparisonResult.ideas.map((item) => (
                   <div
                     key={item.idea_id}
-                    className={`bg-neutral-900 border rounded-xl p-6 space-y-5 flex flex-col justify-between ${
+                    className={`bg-card border rounded-xl p-6 space-y-5 flex flex-col justify-between ${
                       item.idea_id === comparisonResult.highest_score_idea_id
-                        ? "border-indigo-500/80 ring-1 ring-indigo-500/30"
-                        : "border-neutral-800"
+                        ? "border-primary/80 ring-1 ring-primary/30"
+                        : "border-border"
                     }`}
                   >
                     <div className="space-y-4">
                       {/* Card Header */}
-                      <div className="flex items-start justify-between gap-2 border-b border-neutral-800 pb-4">
+                      <div className="flex items-start justify-between gap-2 border-b border-border pb-4">
                         <div>
                           {item.rank && (
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-400 bg-indigo-950 border border-indigo-800/50 px-2 py-0.5 rounded">
+                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary bg-primary/15 border border-primary/30 px-2 py-0.5 rounded">
                               Rank #{item.rank}
                             </span>
                           )}
-                          <h3 className="text-xl font-bold text-white mt-1 line-clamp-1">
+                          <h3 className="text-xl font-bold text-foreground mt-1 line-clamp-1">
                             {item.title}
                           </h3>
                         </div>
@@ -397,7 +425,7 @@ export default function ComparePage() {
                         {item.evaluation_status === "evaluated" &&
                         item.overall_score !== null ? (
                           <div className="text-right">
-                            <div className="text-2xl font-black text-indigo-400">
+                            <div className="text-2xl font-black text-primary">
                               {item.overall_score}
                             </div>
                             {item.score_delta !== undefined &&
@@ -405,8 +433,8 @@ export default function ComparePage() {
                                 <div
                                   className={`text-[10px] font-mono ${
                                     item.score_delta === 0
-                                      ? "text-neutral-400"
-                                      : "text-emerald-400"
+                                      ? "text-emerald-400"
+                                      : "text-muted-foreground"
                                   }`}
                                 >
                                   {item.score_delta === 0
@@ -424,15 +452,15 @@ export default function ComparePage() {
 
                       {/* Completeness Bar */}
                       <div className="space-y-1">
-                        <div className="flex justify-between text-xs text-neutral-400">
+                        <div className="flex justify-between text-xs text-muted-foreground">
                           <span>Data Completeness</span>
-                          <span className="font-mono text-neutral-200">
+                          <span className="font-mono text-foreground">
                             {item.completeness_score}%
                           </span>
                         </div>
-                        <div className="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-indigo-500 rounded-full transition-all duration-500"
+                            className="h-full bg-primary rounded-full transition-all duration-500"
                             style={{ width: `${item.completeness_score}%` }}
                           />
                         </div>
@@ -440,16 +468,16 @@ export default function ComparePage() {
 
                       {/* Key Attributes */}
                       <div className="space-y-2 text-xs">
-                        <div className="text-neutral-400">
-                          <span className="font-semibold text-neutral-300">
+                        <div className="text-muted-foreground">
+                          <span className="font-semibold text-foreground/90">
                             Stage:
                           </span>{" "}
                           <span className="capitalize">
                             {item.stage || "Not specified"}
                           </span>
                         </div>
-                        <div className="text-neutral-400 line-clamp-2">
-                          <span className="font-semibold text-neutral-300">
+                        <div className="text-muted-foreground line-clamp-2">
+                          <span className="font-semibold text-foreground/90">
                             Problem:
                           </span>{" "}
                           {item.problem_statement || "No details provided"}
@@ -459,13 +487,17 @@ export default function ComparePage() {
 
                     {/* Unevaluated Call-to-Action */}
                     {item.evaluation_status === "unevaluated" && (
-                      <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3 text-center space-y-2">
-                        <p className="text-xs text-neutral-400">
+                      <div className="bg-background border border-border rounded-lg p-3 text-center space-y-2">
+                        <p className="text-xs text-muted-foreground">
                           Evaluation not available for this idea.
                         </p>
                         <Link
-                          href={`/projects/${item.project_id}/idea`}
-                          className="inline-flex items-center justify-center gap-1.5 w-full bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium py-1.5 rounded transition-colors"
+                          href={`/projects/${encodeURIComponent(
+                            projects.find((p) => p.id === item.project_id)?.slug ||
+                              activeProject?.slug ||
+                              item.project_id,
+                          )}/idea`}
+                          className="inline-flex items-center justify-center gap-1.5 w-full bg-secondary hover:bg-secondary/80 text-foreground text-xs font-medium py-1.5 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <span>Run Evaluation</span>
                           <ArrowRight className="w-3 h-3" />
@@ -477,22 +509,22 @@ export default function ComparePage() {
               </div>
 
               {/* Dimensional Breakdown Matrix Table */}
-              <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 space-y-4 overflow-x-auto">
-                <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-                  <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+              <div className="bg-card border border-border rounded-xl p-6 space-y-4 overflow-x-auto">
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-primary" />
                     <span>Evaluation Dimensions Comparison</span>
                   </h3>
                 </div>
 
-                <table className="w-full text-left text-sm text-neutral-300">
+                <table className="w-full text-left text-sm text-foreground/90">
                   <thead>
-                    <tr className="border-b border-neutral-800 text-xs font-mono uppercase text-neutral-400">
-                      <th className="py-3 px-4 min-w-45">Dimension</th>
+                    <tr className="border-b border-border text-xs font-mono uppercase text-muted-foreground">
+                      <th scope="col" className="py-3 px-4 min-w-45">Dimension</th>
                       {comparisonResult.ideas.map((item) => (
                         <th
+                          scope="col"
                           key={item.idea_id}
-                
                           className="py-3 px-4 min-w-40"
                         >
                           {item.title}
@@ -500,11 +532,11 @@ export default function ComparePage() {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-800/60">
+                  <tbody className="divide-y divide-border/60">
                     {Object.entries(comparisonResult.dimension_labels).map(
                       ([key, label]) => (
-                        <tr key={key} className="hover:bg-neutral-800/30">
-                          <td className="py-3 px-4 font-medium text-neutral-200">
+                        <tr key={key} className="hover:bg-secondary/30">
+                          <td className="py-3 px-4 font-medium text-foreground">
                             {label}
                           </td>
                           {comparisonResult.ideas.map((item) => {
@@ -514,20 +546,20 @@ export default function ComparePage() {
                                 {item.evaluation_status === "evaluated" &&
                                 val !== undefined ? (
                                   <div className="flex items-center gap-2">
-                                    <div className="w-12 bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                    <div className="w-12 bg-secondary h-2 rounded-full overflow-hidden">
                                       <div
-                                        className="h-full bg-indigo-400"
+                                        className="h-full bg-primary/80"
                                         style={{
                                           width: `${Math.min(val, 100)}%`,
                                         }}
                                       />
                                     </div>
-                                    <span className="font-mono text-xs text-neutral-200">
+                                    <span className="font-mono text-xs text-foreground">
                                       {val}
                                     </span>
                                   </div>
                                 ) : (
-                                  <span className="text-xs text-neutral-500 italic">
+                                  <span className="text-xs text-muted-foreground italic">
                                     N/A
                                   </span>
                                 )}

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useApiClient } from "@/lib/api/client";
 import { useAICredentials } from "../../../hooks/useAICredentials";
 import { useAIProviders } from "../../../hooks/useAIProviders";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import {
   Settings,
   Save,
@@ -47,12 +48,7 @@ const _LANGUAGES = ["English", "Spanish", "French", "German", "Japanese"];
 const _THEMES = ["Dark", "System"];
 
 const SHORTCUT_MAP = [
-  { action: "New Project", keys: "⌘ N" },
-  { action: "Global Search", keys: "⌘ K" },
-  { action: "Save", keys: "⌘ S" },
-  { action: "Open Settings", keys: "⌘ ," },
-  { action: "Navigate Dashboard", keys: "G D" },
-  { action: "Navigate Analysis", keys: "G A" },
+  { action: "Global Search / Quick Jump", keys: "⌘ K" },
 ];
 
 export default function SettingsPage() {
@@ -91,6 +87,10 @@ export default function SettingsPage() {
   const [verifyingProvider, setVerifyingProvider] = useState<string | null>(
     null,
   );
+  const [pendingRevokeProvider, setPendingRevokeProvider] = useState<
+    string | null
+  >(null);
+  const [isRevokingProvider, setIsRevokingProvider] = useState(false);
 
   // Theme & Language
   const [_theme, _setTheme] = useState("Dark");
@@ -116,6 +116,17 @@ export default function SettingsPage() {
     loadUser();
   }, []);
 
+  useEffect(() => {
+    try {
+      const savedProvider = localStorage.getItem("ideagpt_default_provider");
+      const savedModel = localStorage.getItem("ideagpt_default_model");
+      if (savedProvider && PROVIDERS.includes(savedProvider)) {
+        setDefaultProvider(savedProvider);
+        if (savedModel) setDefaultModel(savedModel);
+      }
+    } catch {}
+  }, []);
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
@@ -125,6 +136,10 @@ export default function SettingsPage() {
         full_name: fullName,
         timezone,
       });
+      try {
+        localStorage.setItem("ideagpt_default_provider", defaultProvider);
+        localStorage.setItem("ideagpt_default_model", defaultModel);
+      } catch {}
       toast.success("Settings saved successfully");
     } catch (_err) {
       toast.error("Failed to save settings");
@@ -168,25 +183,34 @@ export default function SettingsPage() {
     }
   };
 
-  const handleDeleteBYOK = async (providerName: string) => {
+  const handleDeleteBYOK = (providerName: string) => {
+    setPendingRevokeProvider(providerName);
+  };
+
+  const confirmDeleteBYOK = async () => {
+    if (!pendingRevokeProvider) return;
+    setIsRevokingProvider(true);
     try {
-      await deleteCredential(providerName);
-      toast.success(`Revoked ${providerName.toUpperCase()} API key`);
+      await deleteCredential(pendingRevokeProvider);
+      toast.success(`Revoked ${pendingRevokeProvider.toUpperCase()} API key`);
       refetchProviders();
     } catch (_err: any) {
       toast.error("Failed to revoke API key");
+    } finally {
+      setIsRevokingProvider(false);
+      setPendingRevokeProvider(null);
     }
   };
 
   const sectionCls =
-    "p-6 rounded-2xl bg-zinc-950/40 border border-zinc-900 backdrop-blur-xl relative overflow-hidden";
+    "p-6 rounded-2xl bg-card border border-border backdrop-blur-xl relative overflow-hidden";
   const sectionHeaderCls =
-    "text-base font-semibold text-white mb-4 flex items-center gap-2";
-  const labelCls = "text-xs font-medium text-zinc-400 block mb-1.5";
+    "text-base font-semibold text-foreground mb-4 flex items-center gap-2";
+  const labelCls = "text-xs font-medium text-muted-foreground block mb-1.5";
   const inputCls =
-    "block w-full px-4 py-2.5 text-xs text-white bg-zinc-900/80 border border-zinc-800 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all";
+    "block w-full px-4 py-2.5 text-xs text-foreground bg-card/80 border border-border rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-all";
   const selectCls =
-    "block w-full px-4 py-2.5 text-xs text-white bg-zinc-900/80 border border-zinc-800 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all";
+    "block w-full px-4 py-2.5 text-xs text-foreground bg-card/80 border border-border rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-all";
 
   const _renderToggle = (
     label: string,
@@ -196,14 +220,14 @@ export default function SettingsPage() {
   ) => (
     <div className="flex items-center justify-between py-2">
       <div>
-        <span className="text-xs font-medium text-white block">{label}</span>
-        <span className="text-[11px] text-zinc-500">{desc}</span>
+        <span className="text-xs font-medium text-foreground block">{label}</span>
+        <span className="text-[11px] text-muted-foreground">{desc}</span>
       </div>
       <button
         type="button"
         onClick={() => onChange(!value)}
         className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-          value ? "bg-indigo-600" : "bg-zinc-800"
+          value ? "bg-primary" : "bg-secondary"
         }`}
       >
         <span
@@ -217,25 +241,25 @@ export default function SettingsPage() {
 
   if (isLoadingUser) {
     return (
-      <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
+      <div role="status" className="flex justify-center py-20">
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 py-4 select-none max-w-4xl mx-auto">
+    <div className="space-y-8 py-4 max-w-4xl mx-auto">
       {/* Title */}
-      <div className="space-y-2 border-b border-zinc-900 pb-6">
+      <div className="space-y-2 border-b border-border pb-6">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+          <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
             <Settings className="w-5 h-5" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
             Settings
           </h1>
         </div>
-        <p className="text-sm text-zinc-500 leading-relaxed">
+        <p className="text-sm text-muted-foreground leading-relaxed">
           Manage your authenticated profile, AI gateway configurations, and BYOK
           credentials.
         </p>
@@ -245,13 +269,14 @@ export default function SettingsPage() {
         {/* ── Identity & Profile Card ── */}
         <div className={sectionCls}>
           <h3 className={sectionHeaderCls}>
-            <UserIcon className="w-4 h-4 text-indigo-400" />
+            <UserIcon className="w-4 h-4 text-primary" />
             Authenticated Profile
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-1.5">
-              <label className={labelCls}>Display Name</label>
+              <label htmlFor="settings-display-name" className={labelCls}>Display Name</label>
               <input
+                id="settings-display-name"
                 type="text"
                 value={profileName}
                 onChange={(e) => setProfileName(e.target.value)}
@@ -260,8 +285,9 @@ export default function SettingsPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className={labelCls}>Full Name</label>
+              <label htmlFor="settings-full-name" className={labelCls}>Full Name</label>
               <input
+                id="settings-full-name"
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -270,20 +296,22 @@ export default function SettingsPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className={labelCls}>Email Address (Clerk Verified)</label>
+              <label htmlFor="settings-email" className={labelCls}>Email Address (Clerk Verified)</label>
               <div className="relative">
                 <input
+                  id="settings-email"
                   type="email"
                   disabled
                   value={user?.email || "No email claim"}
-                  className="block w-full px-4 py-2.5 text-xs text-zinc-500 bg-zinc-900/50 border border-zinc-800/80 rounded-xl outline-none cursor-not-allowed font-medium pr-10"
+                  className="block w-full px-4 py-2.5 text-xs text-muted-foreground bg-card/50 border border-border/80 rounded-xl outline-none cursor-not-allowed font-medium pr-10"
                 />
-                <Lock className="w-3.5 h-3.5 text-zinc-600 absolute right-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-3.5 h-3.5 text-muted-foreground absolute right-3 top-1/2 -translate-y-1/2" />
               </div>
             </div>
             <div className="space-y-1.5">
-              <label className={labelCls}>Timezone</label>
+              <label htmlFor="settings-timezone" className={labelCls}>Timezone</label>
               <input
+                id="settings-timezone"
                 type="text"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
@@ -299,14 +327,16 @@ export default function SettingsPage() {
             <Cpu className="w-4 h-4 text-purple-400" />
             AI Provider Defaults
           </h3>
-          <p className="text-xs text-zinc-500 mb-5 -mt-2 leading-relaxed">
-            Select default AI routing preferences and generation
-            hyperparameters.
+          <p className="text-xs text-muted-foreground mb-5 -mt-2 leading-relaxed">
+            Select default AI routing preferences. Profile fields sync to your
+            account; provider defaults are saved locally in this browser.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-1.5">
-              <label className={labelCls}>Default Provider</label>
+              <label htmlFor="settings-default-provider" className={labelCls}>Default Provider</label>
               <select
+                id="settings-default-provider"
+                aria-label="Default AI provider"
                 value={defaultProvider}
                 onChange={(e) => {
                   setDefaultProvider(e.target.value);
@@ -324,8 +354,10 @@ export default function SettingsPage() {
               </select>
             </div>
             <div className="space-y-1.5">
-              <label className={labelCls}>Default Model</label>
+              <label htmlFor="settings-default-model" className={labelCls}>Default Model</label>
               <select
+                id="settings-default-model"
+                aria-label="Default AI model"
                 value={defaultModel}
                 onChange={(e) => setDefaultModel(e.target.value)}
                 className={selectCls}
@@ -345,7 +377,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={isSaving}
-            className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground rounded-xl text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {isSaving ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -363,7 +395,7 @@ export default function SettingsPage() {
           <KeyRound className="w-4 h-4 text-amber-400" />
           AI Provider BYOK Key Vault (Encrypted)
         </h3>
-        <p className="text-xs text-zinc-500 mb-5 -mt-2 leading-relaxed">
+        <p className="text-xs text-muted-foreground mb-5 -mt-2 leading-relaxed">
           Provide your own API keys for personal quota and unthrottled
           capability routing. Keys are encrypted server-side and never exposed.
         </p>
@@ -371,22 +403,22 @@ export default function SettingsPage() {
         {/* Active BYOK Credentials Table */}
         {credentials.length > 0 ? (
           <div className="space-y-3 mb-6">
-            <span className="text-xs font-medium text-zinc-300">
+            <span className="text-xs font-medium text-foreground/80">
               Configured BYOK Keys
             </span>
             <div className="space-y-2">
               {credentials.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80 text-xs"
+                  className="flex items-center justify-between p-3 rounded-xl bg-card/60 border border-border/80 text-xs"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 rounded-full bg-emerald-400" />
                     <div>
-                      <span className="font-semibold text-white uppercase">
+                      <span className="font-semibold text-foreground uppercase">
                         {c.provider}
                       </span>
-                      <span className="text-zinc-500 ml-2 font-mono">
+                      <span className="text-muted-foreground ml-2 font-mono">
                         {c.key_hint}
                       </span>
                     </div>
@@ -396,7 +428,7 @@ export default function SettingsPage() {
                       type="button"
                       onClick={() => handleVerifyBYOK(c.provider)}
                       disabled={verifyingProvider === c.provider}
-                      className="px-3 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg font-medium text-[11px] flex items-center gap-1.5 transition-all"
+                      className="px-3 py-1 bg-secondary hover:bg-secondary/80 text-secondary-foreground rounded-lg font-medium text-[11px] flex items-center gap-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
                     >
                       {verifyingProvider === c.provider ? (
                         <Loader2 className="w-3 h-3 animate-spin" />
@@ -408,8 +440,9 @@ export default function SettingsPage() {
                     <button
                       type="button"
                       onClick={() => handleDeleteBYOK(c.provider)}
-                      className="p-1.5 text-zinc-500 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-all"
+                      className="p-1.5 text-muted-foreground hover:text-destructive rounded-lg hover:bg-destructive/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       title="Revoke Key"
+                      aria-label={`Revoke ${c.provider} API key`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -419,8 +452,8 @@ export default function SettingsPage() {
             </div>
           </div>
         ) : (
-          <div className="p-4 mb-6 rounded-xl bg-zinc-900/30 border border-zinc-800/50 text-xs text-zinc-500 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-zinc-400" />
+          <div className="p-4 mb-6 rounded-xl bg-card/30 border border-border/50 text-xs text-muted-foreground flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-muted-foreground" />
             No personal BYOK keys configured yet. IdeaGPT will route through
             system-managed tier.
           </div>
@@ -429,11 +462,13 @@ export default function SettingsPage() {
         {/* Add Key Form */}
         <form
           onSubmit={handleSaveBYOK}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-zinc-900"
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-border"
         >
           <div className="space-y-1.5">
-            <label className={labelCls}>Provider</label>
+            <label htmlFor="settings-byok-provider" className={labelCls}>Provider</label>
             <select
+              id="settings-byok-provider"
+              aria-label="BYOK provider"
               value={byokProvider}
               onChange={(e) => setByokProvider(e.target.value)}
               className={selectCls}
@@ -446,9 +481,10 @@ export default function SettingsPage() {
             </select>
           </div>
           <div className="space-y-1.5 md:col-span-2">
-            <label className={labelCls}>API Key</label>
+            <label htmlFor="settings-byok-api-key" className={labelCls}>API Key</label>
             <div className="flex gap-2">
               <input
+                id="settings-byok-api-key"
                 type="password"
                 placeholder={`Enter your ${byokProvider.toUpperCase()} API key`}
                 value={byokApiKey}
@@ -458,7 +494,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={isSavingCred || !byokApiKey.trim()}
-                className="px-4 py-2 bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 cursor-pointer shadow-md shadow-amber-600/20"
+                className="px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 {isSavingCred ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -475,23 +511,39 @@ export default function SettingsPage() {
       {/* ── System Preferences & Shortcuts ── */}
       <div className={sectionCls}>
         <h3 className={sectionHeaderCls}>
-          <Keyboard className="w-4 h-4 text-emerald-400" />
+                      <Keyboard className="w-4 h-4 text-primary" />
           Global Keyboard Shortcuts
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
           {SHORTCUT_MAP.map((sc) => (
             <div
               key={sc.action}
-              className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/40 border border-zinc-900"
+              className="flex items-center justify-between p-3 rounded-xl bg-card/40 border border-border"
             >
-              <span className="text-zinc-400">{sc.action}</span>
-              <kbd className="px-2 py-1 bg-zinc-800/80 border border-zinc-700/50 rounded-lg text-zinc-300 font-mono text-[10px]">
+              <span className="text-muted-foreground">{sc.action}</span>
+              <kbd className="px-2 py-1 bg-secondary border border-border rounded-lg text-secondary-foreground font-mono text-[10px]">
                 {sc.keys}
               </kbd>
             </div>
           ))}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={pendingRevokeProvider !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingRevokeProvider(null);
+        }}
+        title="Revoke API key?"
+        description={
+          pendingRevokeProvider
+            ? `Revoke your stored ${pendingRevokeProvider.toUpperCase()} API key? Future requests will fall back to the system-managed route.`
+            : "This action removes the selected API key."
+        }
+        confirmLabel="Revoke Key"
+        isPending={isRevokingProvider}
+        onConfirm={confirmDeleteBYOK}
+      />
     </div>
   );
 }

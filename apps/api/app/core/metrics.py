@@ -278,11 +278,12 @@ class PrometheusMetricsMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next):
         method = request.method
-        # We start with normalized raw path; will refine with matched route after call_next
-        route_label = normalize_route_path(request.url.path)
+        # Keep the exact label used for .inc() so .dec() never leaks orphaned gauge series
+        in_progress_label = normalize_route_path(request.url.path)
+        route_label = in_progress_label
 
         try:
-            http_requests_in_progress.labels(method=method, route=route_label).inc()
+            http_requests_in_progress.labels(method=method, route=in_progress_label).inc()
         except Exception:
             pass
 
@@ -302,7 +303,7 @@ class PrometheusMetricsMiddleware(BaseHTTPMiddleware):
         finally:
             duration = time.perf_counter() - start_time
             try:
-                http_requests_in_progress.labels(method=method, route=route_label).dec()
+                http_requests_in_progress.labels(method=method, route=in_progress_label).dec()
             except Exception:
                 pass
 

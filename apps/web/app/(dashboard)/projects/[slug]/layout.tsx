@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   BrainCircuit,
+  History,
   Map,
   FileText,
   Settings,
@@ -29,13 +30,17 @@ export default function ProjectLayout({
       icon: BrainCircuit,
     },
     { name: "Roadmap", href: `/projects/${slug}/roadmap`, icon: Map },
+    { name: "History", href: `/projects/${slug}/history`, icon: History },
     { name: "Reports", href: `/projects/${slug}/reports`, icon: FileText },
     { name: "Settings", href: `/projects/${slug}/settings`, icon: Settings },
   ];
 
   return (
     <div className="space-y-6 py-4">
-      <nav className="flex gap-2 border-b border-border/50 pb-4 overflow-x-auto">
+      <nav
+        aria-label="Project navigation"
+        className="flex gap-2 border-b border-border/50 pb-4 overflow-x-auto"
+      >
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -43,10 +48,11 @@ export default function ProjectLayout({
             <Link
               key={item.name}
               href={item.href}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+              aria-current={isActive ? "page" : undefined}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                 isActive
-                  ? "bg-indigo-500/10 text-indigo-400"
-                  : "text-zinc-500 hover:text-white hover:bg-zinc-800/50"
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -56,7 +62,7 @@ export default function ProjectLayout({
         })}
       </nav>
 
-      <main>{children}</main>
+      <div>{children}</div>
     </div>
   );
 }

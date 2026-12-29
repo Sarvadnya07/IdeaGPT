@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Show } from "@clerk/nextjs";
 import { IdeaGPTLogo } from "../brand/IdeaGPTLogo";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -43,6 +44,7 @@ interface ResourceItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   color: string;
+  requiresAuth?: boolean;
 }
 
 const learnResources: ResourceItem[] = [
@@ -59,6 +61,7 @@ const learnResources: ResourceItem[] = [
     href: "/strategy-lab",
     icon: GitFork,
     color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+    requiresAuth: true,
   },
   {
     title: "Architecture & Blueprints",
@@ -66,6 +69,7 @@ const learnResources: ResourceItem[] = [
     href: "/architecture",
     icon: Layers,
     color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+    requiresAuth: true,
   },
 ];
 
@@ -76,6 +80,7 @@ const platformResources: ResourceItem[] = [
     href: "/reports",
     icon: FileCheck,
     color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+    requiresAuth: true,
   },
   {
     title: "GitHub Integration Lab",
@@ -83,6 +88,7 @@ const platformResources: ResourceItem[] = [
     href: "/github-lab",
     icon: GithubIcon,
     color: "text-blue-400 bg-blue-500/10 border-blue-500/20",
+    requiresAuth: true,
   },
   {
     title: "Platform Settings & BYOK",
@@ -90,6 +96,7 @@ const platformResources: ResourceItem[] = [
     href: "/settings",
     icon: Sliders,
     color: "text-teal-400 bg-teal-500/10 border-teal-500/20",
+    requiresAuth: true,
   },
 ];
 
@@ -97,11 +104,46 @@ export function LandingHeader() {
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const reduced = useReducedMotion();
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
-  // Close on outside click
+  useEffect(() => {
+    let rafId = 0;
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const paint = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled((prev) => (prev !== y > 24 ? y > 24 : prev));
+      if (progressBarRef.current) {
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(paint);
+    };
+
+    const onResize = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!rafId) rafId = window.requestAnimationFrame(paint);
+    };
+
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -117,22 +159,45 @@ export function LandingHeader() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close on Escape key
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setResourcesOpen(false);
-        setMobileMenuOpen(false);
-        triggerRef.current?.focus();
+        if (resourcesOpen) {
+          setResourcesOpen(false);
+          triggerRef.current?.focus();
+        } else if (mobileMenuOpen) {
+          setMobileMenuOpen(false);
+        }
       }
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [resourcesOpen, mobileMenuOpen]);
+
+  const menuClasses = reduced
+    ? "lg:hidden absolute inset-x-0 top-full bg-[#0A0A0D] border-b border-zinc-800/90 p-5 space-y-4 z-50 shadow-[0_16px_48px_rgba(0,0,0,0.85)]"
+    : "lg:hidden absolute inset-x-0 top-full bg-[#0A0A0D] border-b border-zinc-800/90 p-5 space-y-4 z-50 shadow-[0_16px_48px_rgba(0,0,0,0.85)] animate-in slide-in-from-top-2 duration-200";
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#070709]/90 backdrop-blur-md border-b border-zinc-800/70 px-4 sm:px-8 lg:px-12 py-3.5 transition-all">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <header
+      className={`sticky top-0 z-50 w-full backdrop-blur-md border-b py-3.5 transition-all duration-200 relative ${
+        scrolled
+          ? "bg-[#070709]/95 border-zinc-800 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+          : "bg-[#070709]/85 border-zinc-800/70"
+      }`}
+    >
+      {/* Hairline scroll progress indicator (GPU scaleX — zero React re-renders per frame) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-transparent overflow-hidden"
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-[#00C29A] via-[#00E5FF] to-[#3B82F6]"
+          style={{ transform: "scaleX(0)", willChange: "transform" }}
+        />
+      </div>
+      <div className="page-shell flex items-center justify-between">
         {/* Left: Brand Logo */}
         <Link
           href="/"
@@ -172,7 +237,7 @@ export function LandingHeader() {
             Strategy
           </Link>
           <Link
-            href="/#pricing"
+            href="/pricing"
             className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5FF] rounded px-1.5 py-0.5"
           >
             Pricing
@@ -206,13 +271,15 @@ export function LandingHeader() {
                 ref={dropdownRef}
                 role="region"
                 aria-label="Resources Menu"
-                className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[560px] rounded-2xl bg-[#0D0D10]/95 backdrop-blur-xl border border-zinc-800/90 shadow-[0_16px_48px_rgba(0,0,0,0.85)] p-5 z-50 animate-in fade-in-0 zoom-in-95 duration-150"
+                className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[560px] rounded-2xl bg-[#0D0D10]/95 backdrop-blur-xl border border-zinc-800/90 shadow-[0_16px_48px_rgba(0,0,0,0.85)] p-5 z-50 ${
+                  reduced ? "" : "animate-in fade-in-0 zoom-in-95 duration-150"
+                }`}
               >
                 <div className="grid grid-cols-2 gap-5">
                   {/* Learn Column */}
                   <div>
                     <div className="text-[10px] font-mono font-bold tracking-widest text-zinc-400 uppercase mb-3 px-2">
-                      LEARN & METHODOLOGY
+                      LEARN &amp; METHODOLOGY
                     </div>
                     <div className="space-y-1">
                       {learnResources.map((item) => {
@@ -222,7 +289,7 @@ export function LandingHeader() {
                             key={item.title}
                             href={item.href}
                             onClick={() => setResourcesOpen(false)}
-                            className="flex items-start gap-3 p-2 rounded-xl hover:bg-[#16161B] border border-transparent hover:border-zinc-800 transition-all group"
+                            className="flex items-start gap-3 p-2 rounded-xl hover:bg-[#16161B] border border-transparent hover:border-zinc-800 transition-colors group"
                           >
                             <div
                               className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 mt-0.5 ${item.color}`}
@@ -230,8 +297,13 @@ export function LandingHeader() {
                               <Icon className="w-3.5 h-3.5" />
                             </div>
                             <div>
-                              <div className="text-xs font-bold text-zinc-200 group-hover:text-white transition-colors">
-                                {item.title}
+                              <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-200 group-hover:text-white transition-colors">
+                                <span>{item.title}</span>
+                                {item.requiresAuth && (
+                                  <span className="text-[9px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-800/80 text-zinc-400">
+                                    Sign in
+                                  </span>
+                                )}
                               </div>
                               <p className="text-[11px] text-zinc-400 leading-snug mt-0.5">
                                 {item.desc}
@@ -246,7 +318,7 @@ export function LandingHeader() {
                   {/* Platform Column */}
                   <div>
                     <div className="text-[10px] font-mono font-bold tracking-widest text-zinc-400 uppercase mb-3 px-2">
-                      PLATFORM & VALIDATION
+                      PLATFORM &amp; VALIDATION
                     </div>
                     <div className="space-y-1">
                       {platformResources.map((item) => {
@@ -256,7 +328,7 @@ export function LandingHeader() {
                             key={item.title}
                             href={item.href}
                             onClick={() => setResourcesOpen(false)}
-                            className="flex items-start gap-3 p-2 rounded-xl hover:bg-[#16161B] border border-transparent hover:border-zinc-800 transition-all group"
+                            className="flex items-start gap-3 p-2 rounded-xl hover:bg-[#16161B] border border-transparent hover:border-zinc-800 transition-colors group"
                           >
                             <div
                               className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 mt-0.5 ${item.color}`}
@@ -264,8 +336,13 @@ export function LandingHeader() {
                               <Icon className="w-3.5 h-3.5" />
                             </div>
                             <div>
-                              <div className="text-xs font-bold text-zinc-200 group-hover:text-white transition-colors">
-                                {item.title}
+                              <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-200 group-hover:text-white transition-colors">
+                                <span>{item.title}</span>
+                                {item.requiresAuth && (
+                                  <span className="text-[9px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-800/80 text-zinc-400">
+                                    Sign in
+                                  </span>
+                                )}
                               </div>
                               <p className="text-[11px] text-zinc-400 leading-snug mt-0.5">
                                 {item.desc}
@@ -291,7 +368,7 @@ export function LandingHeader() {
             rel="noopener noreferrer"
             aria-label="Open IdeaGPT on GitHub"
             title="Open IdeaGPT on GitHub"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141418] hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800/90 hover:border-zinc-700 transition-all text-xs font-semibold group shadow-sm active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5FF]"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141418] hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800/90 hover:border-zinc-700 transition-colors text-xs font-semibold group shadow-sm active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5FF]"
           >
             <GithubIcon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
             <span className="hidden sm:inline">GitHub</span>
@@ -304,13 +381,13 @@ export function LandingHeader() {
           <Show when="signed-out">
             <Link
               href="/sign-in"
-              className="text-xs font-semibold text-zinc-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5FF] rounded px-1.5 py-1"
+              className="text-xs font-semibold text-zinc-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5FF] rounded px-1.5 py-1 whitespace-nowrap"
             >
               Sign In
             </Link>
             <Link
               href="/sign-up"
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-950 bg-[#00E5FF] hover:bg-[#00D0E8] shadow-[0_0_20px_rgba(0,229,255,0.35)] rounded-full transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_20px_rgba(0,194,154,0.35)] rounded-full transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00C29A] whitespace-nowrap"
             >
               Start Free
             </Link>
@@ -319,7 +396,7 @@ export function LandingHeader() {
           <Show when="signed-in">
             <Link
               href="/dashboard"
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-950 bg-[#00E5FF] hover:bg-[#00D0E8] shadow-[0_0_20px_rgba(0,229,255,0.35)] rounded-full transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-950 bg-[#00C29A] hover:bg-[#00A58A] shadow-[0_0_20px_rgba(0,194,154,0.35)] rounded-full transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00C29A]"
             >
               Dashboard
               <ArrowRight className="w-3.5 h-3.5" />
@@ -331,6 +408,7 @@ export function LandingHeader() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-menu"
             aria-label="Toggle mobile menu"
             className="lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5FF]"
           >
@@ -345,7 +423,7 @@ export function LandingHeader() {
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-[#0A0A0D]/95 backdrop-blur-2xl border-b border-zinc-800/90 p-5 space-y-4 shadow-2xl z-50 animate-in slide-in-from-top-2 duration-200">
+        <div id="mobile-navigation-menu" className={menuClasses}>
           <nav className="flex flex-col space-y-3 text-sm font-semibold text-zinc-300">
             <Link
               href="/#product"
@@ -376,7 +454,7 @@ export function LandingHeader() {
               Strategy
             </Link>
             <Link
-              href="/#pricing"
+              href="/pricing"
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-white py-1 transition-colors"
             >
@@ -437,14 +515,14 @@ export function LandingHeader() {
               <Link
                 href="/sign-in"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2 text-xs font-semibold text-zinc-300 hover:text-white bg-[#141418] border border-zinc-800 rounded-xl transition-all"
+                className="w-full text-center py-2 text-xs font-semibold text-zinc-300 hover:text-white bg-[#141418] border border-zinc-800 rounded-xl transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 href="/sign-up"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2.5 text-xs font-bold text-zinc-950 bg-[#00E5FF] hover:bg-[#00D0E8] shadow-[0_0_15px_rgba(0,229,255,0.3)] rounded-xl transition-all"
+                className="w-full text-center py-2.5 text-xs font-bold text-zinc-950 bg-[#00E5FF] hover:bg-[#00D0E8] shadow-[0_0_15px_rgba(0,229,255,0.3)] rounded-xl transition-colors"
               >
                 Start Free
               </Link>
@@ -453,7 +531,7 @@ export function LandingHeader() {
               <Link
                 href="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2.5 text-xs font-bold text-zinc-950 bg-[#00E5FF] hover:bg-[#00D0E8] shadow-[0_0_15px_rgba(0,229,255,0.3)] rounded-xl transition-all"
+                className="w-full text-center py-2.5 text-xs font-bold text-zinc-950 bg-[#00E5FF] hover:bg-[#00D0E8] shadow-[0_0_15px_rgba(0,229,255,0.3)] rounded-xl transition-colors"
               >
                 Open Dashboard Workspace
               </Link>

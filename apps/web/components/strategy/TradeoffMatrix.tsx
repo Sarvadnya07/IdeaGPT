@@ -32,7 +32,7 @@ export const TradeoffMatrix: React.FC<TradeoffMatrixProps> = ({
 }) => {
   if (!tradeoffs || tradeoffs.length === 0) {
     return (
-      <div className="text-xs text-slate-500 italic p-4 text-center border border-zinc-800 rounded-xl">
+      <div className="text-xs text-muted-foreground italic p-4 text-center border border-border rounded-xl">
         No strategic trade-offs recorded.
       </div>
     );
@@ -42,11 +42,11 @@ export const TradeoffMatrix: React.FC<TradeoffMatrixProps> = ({
     <div className={`space-y-4 ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="text-sm font-bold text-white flex items-center gap-2">
-            <Scale className="w-4 h-4 text-indigo-400" />
+          <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+            <Scale className="w-4 h-4 text-primary" />
             Strategic Trade-Off & Reversibility Analysis
           </h4>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Explicit evaluation of strategic alternatives, opportunity costs,
             and reversal friction.
           </p>
@@ -58,14 +58,14 @@ export const TradeoffMatrix: React.FC<TradeoffMatrixProps> = ({
         {tradeoffs.map((item, idx) => (
           <div
             key={item.id || idx}
-            className="p-5 rounded-2xl bg-[#0b0b0d] border border-white/10 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
+            className="p-5 rounded-2xl bg-background border border-border space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
           >
-            <div className="flex items-start justify-between gap-2 border-b border-white/5 pb-3">
+            <div className="flex items-start justify-between gap-2 border-b border-border/60 pb-3">
               <div>
-                <span className="text-[10px] font-bold uppercase text-zinc-500 tracking-wider">
+                <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">
                   Dimension
                 </span>
-                <h5 className="text-xs font-bold text-white mt-0.5">
+                <h5 className="text-xs font-bold text-foreground mt-0.5">
                   {item.dimension}
                 </h5>
               </div>
@@ -84,19 +84,19 @@ export const TradeoffMatrix: React.FC<TradeoffMatrixProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-3 rounded-lg bg-slate-900/60 border border-white/5 space-y-1">
-                <span className="text-[10px] font-bold text-indigo-400 uppercase">
+              <div className="p-3 rounded-lg bg-background border border-border/60 space-y-1">
+                <span className="text-[10px] font-bold text-primary uppercase">
                   Option A
                 </span>
-                <p className="text-zinc-200 font-semibold text-[11px]">
+                <p className="text-foreground/90 font-semibold text-[11px]">
                   {item.option_a_name}
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-slate-900/60 border border-white/5 space-y-1">
+              <div className="p-3 rounded-lg bg-background border border-border/60 space-y-1">
                 <span className="text-[10px] font-bold text-purple-400 uppercase">
                   Option B
                 </span>
-                <p className="text-zinc-200 font-semibold text-[11px]">
+                <p className="text-foreground/90 font-semibold text-[11px]">
                   {item.option_b_name}
                 </p>
               </div>
@@ -104,10 +104,10 @@ export const TradeoffMatrix: React.FC<TradeoffMatrixProps> = ({
 
             <div className="space-y-2 text-xs">
               <div>
-                <span className="text-[10px] font-bold uppercase text-zinc-400">
+                <span className="text-[10px] font-bold uppercase text-muted-foreground">
                   Core Differential
                 </span>
-                <p className="text-zinc-300 mt-0.5 leading-relaxed">
+                <p className="text-foreground/85 mt-0.5 leading-relaxed">
                   {item.difference}
                 </p>
               </div>
@@ -115,7 +115,7 @@ export const TradeoffMatrix: React.FC<TradeoffMatrixProps> = ({
                 <span className="text-[10px] font-bold uppercase text-amber-400">
                   Strategic Consequence
                 </span>
-                <p className="text-zinc-300 mt-0.5 leading-relaxed">
+                <p className="text-foreground/85 mt-0.5 leading-relaxed">
                   {item.consequence}
                 </p>
               </div>

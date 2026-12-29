@@ -168,38 +168,62 @@ class DeterministicEvaluationEngine:
             weaknesses = []
             recommendations = []
 
+            # Domain detection for tailored deterministic recommendations (no fabricated stats)
+            is_cybersecurity = any(
+                kw in combined_text
+                for kw in ("phish", "cybersecurity", "threat", "malware", "urlscan", "soc", "siem", "forensic", "ssrf", "spoof", "ransomware")
+            )
+
+            def _clean_sentence(text: str) -> str:
+                return text.rstrip(". ").strip() + "."
+
             # Dynamic Strengths
             if target_users:
-                strengths.append(f"Clear target user persona defined: {target_users}.")
+                strengths.append(_clean_sentence(f"Clear target user persona defined: {target_users}"))
             if tech_stack:
-                strengths.append(f"Modern technical foundation specified: {tech_stack} on {platforms}.")
+                strengths.append(_clean_sentence(f"Modern technical foundation specified: {tech_stack} on {platforms}"))
             if has_ai:
-                strengths.append("High leverage AI/LLM capability targeting productivity augmentation.")
+                strengths.append(
+                    "High-leverage AI capability focused on automated threat triage and explainable analysis."
+                    if is_cybersecurity
+                    else "High-leverage AI/LLM capability targeting workflow augmentation."
+                )
             if has_freemium:
-                strengths.append(f"Monetization model '{business_model}' enables viral developer/student adoption loops.")
+                strengths.append(_clean_sentence(f"Monetization model '{business_model}' enables self-serve adoption loops"))
 
             # Dynamic Weaknesses
             if tech_risks:
-                weaknesses.append(f"Identified Technical Risk: {tech_risks}.")
+                weaknesses.append(_clean_sentence(f"Identified Technical Risk: {tech_risks}"))
+            elif is_cybersecurity:
+                weaknesses.append("Balancing false-positive fatigue against missed threats requires continuous calibration.")
             else:
-                weaknesses.append("Potential LLM hallucinations and syntax correctness challenges in code generation.")
+                weaknesses.append("Potential LLM hallucinations and output consistency challenges require deterministic validation.")
             if competitors:
-                weaknesses.append(f"Competitive Landscape: Needs distinct feature specialization against {competitors} and generalist LLMs.")
+                weaknesses.append(_clean_sentence(f"Competitive Landscape: Needs distinct specialization against {competitors}"))
             if has_freemium:
-                weaknesses.append("High inference compute cost per active user on free tier can pressure gross margins.")
+                weaknesses.append("Inference and analysis compute costs per active free-tier user can pressure gross margins.")
 
-            # Dynamic Recommendations
-            if has_code_dev and has_ai:
+            # Dynamic Recommendations (domain-aware)
+            if is_cybersecurity:
+                recommendations.append("Build a labeled synthetic benchmark set to measure false-positive and false-negative rates continuously.")
+                recommendations.append("Isolate URL/email inspection with strict egress/SSRF controls, timeouts, and explainable risk factors.")
+                recommendations.append("Document data-retention and privacy safeguards for submitted emails, URLs, and forensic artifacts.")
+            elif has_code_dev and has_ai:
                 recommendations.append("Implement an isolated code sandbox (e.g., Pyodide / Docker) for automated syntax and test validation.")
                 recommendations.append("Incorporate RAG over official framework documentation to reduce outdated code suggestions.")
             if has_freemium:
-                recommendations.append("Enforce daily token quotas or rate-limiting for free users to maintain positive unit economics.")
-            recommendations.append("Conduct user interviews with target cohort to validate critical workflow friction points.")
+                recommendations.append("Enforce daily quotas and rate limiting for free-tier users to maintain positive unit economics.")
+            recommendations.append("Conduct user interviews with the target cohort to validate critical workflow friction points.")
 
+            focus_area = (
+                "detection accuracy and secure analysis isolation"
+                if is_cybersecurity
+                else "technical reliability"
+            )
             summary = (
                 f"Evaluation for '{title}': Overall score of {overall_score}/100. "
-                f"The concept shows strong potential for {target_users or 'target developers'} with an innovation rating of {innovation_score}/100. "
-                f"Primary execution focus should be on code reliability ({tech_feasibility_score}/100) and scalable freemium economics."
+                f"The concept targets {target_users or 'its defined user segment'} with an innovation rating of {innovation_score}/100. "
+                f"Primary execution focus should be on {focus_area} ({tech_feasibility_score}/100) and scalable unit economics."
             )
 
             arch_breakdown = (

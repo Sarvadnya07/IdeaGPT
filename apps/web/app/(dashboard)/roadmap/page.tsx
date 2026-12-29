@@ -10,6 +10,14 @@ import {
   
 } from "../../../hooks/useRoadmaps";
 import { useApiClient } from "@/lib/api/client";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Map,
   Plus,
@@ -55,6 +63,7 @@ export default function RoadmapPage() {
 
   // New Milestone Form State
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [confirmDeleteRoadmapOpen, setConfirmDeleteRoadmapOpen] = useState(false);
   const [milestoneTitle, setMilestoneTitle] = useState("");
   const [milestoneObjective, setMilestoneObjective] = useState("");
   const [taskTitle, setTaskTitle] = useState("");
@@ -162,32 +171,37 @@ export default function RoadmapPage() {
     }
   };
 
-  const handleDeleteRoadmap = async () => {
+  const handleDeleteRoadmap = () => {
     if (!activeRoadmap) return;
-    if (confirm("Are you sure you want to delete this roadmap?")) {
-      try {
-        await deleteRoadmap.mutateAsync(activeRoadmap.id);
-        toast.success("Roadmap deleted.");
-      } catch (_err) {
-        toast.error("Failed to delete roadmap.");
-      }
+    setConfirmDeleteRoadmapOpen(true);
+  };
+
+  const confirmDeleteRoadmap = async () => {
+    if (!activeRoadmap) return;
+    try {
+      await deleteRoadmap.mutateAsync(activeRoadmap.id);
+      toast.success("Roadmap deleted.");
+    } catch (_err) {
+      toast.error("Failed to delete roadmap.");
+    } finally {
+      setConfirmDeleteRoadmapOpen(false);
     }
   };
 
   return (
-    <div className="space-y-8 py-4 select-none max-w-6xl mx-auto">
+    <div className="space-y-8 py-4 max-w-6xl mx-auto">
       {/* Top Heading & Project Selector */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-900 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+            <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
               <Map className="w-4 h-4" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground">
               Product Roadmaps
             </h1>
           </div>
-          <p className="text-xs text-zinc-500 max-w-2xl leading-relaxed">
+          <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
             Track execution timelines, milestones, and task statuses across your
             projects.
           </p>
@@ -196,13 +210,14 @@ export default function RoadmapPage() {
         {/* Project Dropdown */}
         {projects.length > 0 && (
           <div className="flex items-center gap-3">
-            <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+            <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
               Project:
             </label>
             <select
+              aria-label="Select project"
               value={activeProjectId || ""}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="bg-[#0b0b0d] border border-zinc-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="bg-card border border-border rounded-xl px-4 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -216,40 +231,41 @@ export default function RoadmapPage() {
 
       {/* Loading State */}
       {projectsQuery.isLoading || roadmapsQuery.isLoading ? (
-        <div className="flex justify-center py-20">
-          <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
+        <div role="status" className="flex justify-center py-20">
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
         </div>
       ) : projects.length === 0 ? (
         /* Empty State: No Projects */
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <Layers className="w-12 h-12 text-zinc-700 mb-2" />
-          <h3 className="text-lg font-bold text-white">
+        <div className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <Layers className="w-12 h-12 text-muted-foreground/60 mb-2" />
+          <h3 className="text-lg font-bold text-foreground">
             No Projects Available
           </h3>
-          <p className="text-xs text-zinc-500 max-w-md">
+          <p className="text-xs text-muted-foreground max-w-md">
             Create your first project from the dashboard before generating a
             product roadmap.
           </p>
         </div>
       ) : !activeRoadmap ? (
         /* Empty State: Project Has No Roadmap */
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-2">
+        <div className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-2">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-white">
+          <h3 className="text-lg font-bold text-foreground">
             No Roadmap for {activeProject?.title}
           </h3>
-          <p className="text-xs text-zinc-500 max-w-md leading-relaxed">
+          <p className="text-xs text-muted-foreground max-w-md leading-relaxed">
             Generate an AI-synthesized execution roadmap tailored specifically
             to your startup idea.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <select
+              aria-label="AI model"
               value={selectedModel}
               onChange={(e) => setSelectedModel(e.target.value)}
-              className="bg-black/80 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="llama-3.3-70b-versatile">
                 Llama 3.3 70B Versatile (Groq)
@@ -259,9 +275,10 @@ export default function RoadmapPage() {
             </select>
 
             <button
+              type="button"
               onClick={handleCreateRoadmap}
               disabled={isGeneratingAI || createRoadmap.isPending}
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all shadow-[0_0_20px_rgba(79,70,229,0.3)] disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition-all disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {isGeneratingAI || createRoadmap.isPending ? (
                 <>
@@ -280,24 +297,25 @@ export default function RoadmapPage() {
         /* Populated State: Active Roadmap View */
         <div className="space-y-6">
           {/* Action Header */}
-          <div className="flex flex-wrap items-center justify-between bg-[#0b0b0d] border border-zinc-900/60 rounded-2xl p-4 px-6 gap-3">
+          <div className="flex flex-wrap items-center justify-between bg-card border border-border/60 rounded-2xl p-4 px-6 gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">
+              <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
                 Status:
               </span>
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
                 {activeRoadmap.status}
               </span>
-              <span className="text-xs text-zinc-600">
+              <span className="text-xs text-muted-foreground">
                 • {activeRoadmap.milestones.length} Milestones
               </span>
             </div>
 
             <div className="flex items-center gap-3">
               <select
+                aria-label="AI model"
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="bg-black/80 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500"
+                className="bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="llama-3.3-70b-versatile">
                   Llama 3.3 70B Versatile (Groq)
@@ -307,9 +325,10 @@ export default function RoadmapPage() {
               </select>
 
               <button
+                type="button"
                 onClick={handleGenerateAIRoadmap}
                 disabled={isGeneratingAI}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-950/60 border border-indigo-500/40 hover:bg-indigo-900/60 text-indigo-300 rounded-lg text-xs font-bold transition-all disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 border border-primary/30 hover:bg-primary/20 text-primary rounded-lg text-xs font-bold transition-all disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 {isGeneratingAI ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -320,16 +339,19 @@ export default function RoadmapPage() {
               </button>
 
               <button
+                type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Milestone
               </button>
 
               <button
+                type="button"
                 onClick={handleDeleteRoadmap}
-                className="p-1.5 rounded-lg hover:bg-red-500/10 text-zinc-500 hover:text-red-400 border border-transparent hover:border-red-500/20 transition-all"
+                className="p-1.5 rounded-lg hover:bg-red-500/10 text-muted-foreground hover:text-destructive border border-transparent hover:border-destructive/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 title="Delete Roadmap"
+                aria-label="Delete Roadmap"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -341,25 +363,26 @@ export default function RoadmapPage() {
             {activeRoadmap.milestones.map((milestone, mIdx) => (
               <div
                 key={mIdx}
-                className="bg-[#0b0b0d] border border-zinc-900/60 rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.4)] space-y-4"
+                className="bg-card border border-border/60 rounded-2xl p-6 shadow-[0_4px_24px_rgba(0,0,0,0.4)] space-y-4"
               >
-                <div className="flex items-start justify-between border-b border-zinc-900/60 pb-3">
+                <div className="flex items-start justify-between border-b border-border/60 pb-3">
                   <div>
-                    <h3 className="text-base font-bold text-white flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xs font-black">
+                    <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-xs font-black">
                         {mIdx + 1}
                       </span>
                       {milestone.title}
                     </h3>
-                    <p className="text-xs text-zinc-500 mt-1 font-medium leading-relaxed">
+                    <p className="text-xs text-muted-foreground mt-1 font-medium leading-relaxed">
                       {milestone.objective}
                     </p>
                   </div>
 
                   <button
+                    type="button"
                     onClick={handleGenerateAIRoadmap}
                     disabled={isGeneratingAI}
-                    className="text-[11px] flex items-center gap-1 text-zinc-400 hover:text-indigo-400 px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors"
+                    className="text-[11px] flex items-center gap-1 text-muted-foreground hover:text-primary px-2.5 py-1 rounded bg-card border border-border hover:border-border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
                   >
                     <RefreshCw className="w-3 h-3" /> Regenerate
                   </button>
@@ -368,29 +391,31 @@ export default function RoadmapPage() {
                 {/* Tasks List */}
                 <div className="space-y-2 pt-2">
                   {milestone.tasks.length === 0 ? (
-                    <div className="text-xs text-zinc-600 italic">
+                    <div className="text-xs text-muted-foreground/70 italic">
                       No tasks listed for this milestone.
                     </div>
                   ) : (
                     milestone.tasks.map((task, tIdx) => (
-                      <div
+                      <button
                         key={tIdx}
+                        type="button"
                         onClick={() => handleToggleTaskStatus(mIdx, tIdx)}
-                        className="flex items-center justify-between p-3 bg-[#070709] border border-zinc-900 rounded-xl hover:border-zinc-800 transition-all cursor-pointer group"
+                        aria-label={`${task.title}: ${task.status.replace("_", " ")}. Click to change status.`}
+                        className="w-full text-left flex items-center justify-between p-3 bg-background border border-border rounded-xl hover:border-border transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
                         <div className="flex items-center gap-3">
                           {task.status === "completed" ? (
                             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                           ) : task.status === "in_progress" ? (
-                            <Clock className="w-4 h-4 text-indigo-400 shrink-0 animate-pulse" />
+                            <Clock className="w-4 h-4 text-primary shrink-0 animate-pulse" />
                           ) : (
-                            <Circle className="w-4 h-4 text-zinc-600 shrink-0 group-hover:text-zinc-400" />
+                            <Circle className="w-4 h-4 text-muted-foreground/70 shrink-0 group-hover:text-muted-foreground" />
                           )}
                           <span
                             className={`text-xs font-semibold ${
                               task.status === "completed"
-                                ? "text-zinc-500 line-through"
-                                : "text-zinc-200"
+                                ? "text-muted-foreground line-through"
+                                : "text-foreground"
                             }`}
                           >
                             {task.title}
@@ -399,7 +424,7 @@ export default function RoadmapPage() {
 
                         <div className="flex items-center gap-3">
                           {task.estimated_days && (
-                            <span className="text-[10px] text-zinc-600 font-medium">
+                            <span className="text-[10px] text-muted-foreground/70 font-medium">
                               {task.estimated_days}d est.
                             </span>
                           )}
@@ -408,14 +433,14 @@ export default function RoadmapPage() {
                               task.status === "completed"
                                 ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                                 : task.status === "in_progress"
-                                  ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
-                                  : "bg-zinc-900 text-zinc-500 border-zinc-800"
+                                  ? "bg-primary/10 text-primary border-primary/20"
+                                  : "bg-card text-muted-foreground border-border"
                             }`}
                           >
                             {task.status.replace("_", " ")}
                           </span>
                         </div>
-                      </div>
+                      </button>
                     ))
                   )}
                 </div>
@@ -426,75 +451,93 @@ export default function RoadmapPage() {
       )}
 
       {/* Add Milestone Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#0b0b0d] border border-zinc-800 rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl">
-            <h3 className="text-lg font-bold text-white">Add Milestone</h3>
-            <form onSubmit={handleAddMilestone} className="space-y-4">
-              <div>
-                <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">
-                  Milestone Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Phase 3: Scaling & Analytics"
-                  value={milestoneTitle}
-                  onChange={(e) => setMilestoneTitle(e.target.value)}
-                  className="w-full bg-[#070709] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
-                />
-              </div>
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogContent className="bg-card border-border text-card-foreground rounded-2xl p-6 w-[calc(100%-2rem)] max-w-md shadow-2xl">
+          <DialogHeader className="text-left">
+            <DialogTitle className="text-lg font-bold text-foreground">
+              Add Milestone
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Add a new milestone and optional initial task to this roadmap.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleAddMilestone} className="space-y-4">
+            <div>
+              <label htmlFor="milestone-title" className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-1">
+                Milestone Title *
+              </label>
+              <input
+                id="milestone-title"
+                type="text"
+                required
+                placeholder="e.g. Phase 3: Scaling & Analytics"
+                value={milestoneTitle}
+                onChange={(e) => setMilestoneTitle(e.target.value)}
+                className="w-full bg-background border border-border rounded-xl px-4 py-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
 
-              <div>
-                <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">
-                  Objective
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Implement multi-region caching and load testing"
-                  value={milestoneObjective}
-                  onChange={(e) => setMilestoneObjective(e.target.value)}
-                  className="w-full bg-[#070709] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
-                />
-              </div>
+            <div>
+              <label htmlFor="milestone-objective" className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-1">
+                Objective
+              </label>
+              <input
+                id="milestone-objective"
+                type="text"
+                placeholder="e.g. Implement multi-region caching and load testing"
+                value={milestoneObjective}
+                onChange={(e) => setMilestoneObjective(e.target.value)}
+                className="w-full bg-background border border-border rounded-xl px-4 py-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
 
-              <div>
-                <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">
-                  Initial Task
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Setup Redis cluster"
-                  value={taskTitle}
-                  onChange={(e) => setTaskTitle(e.target.value)}
-                  className="w-full bg-[#070709] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
-                />
-              </div>
+            <div>
+              <label htmlFor="milestone-initial-task" className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block mb-1">
+                Initial Task
+              </label>
+              <input
+                id="milestone-initial-task"
+                type="text"
+                placeholder="e.g. Setup Redis cluster"
+                value={taskTitle}
+                onChange={(e) => setTaskTitle(e.target.value)}
+                className="w-full bg-background border border-border rounded-xl px-4 py-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
 
-              <div className="flex justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-zinc-400 hover:text-white"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={updateRoadmap.isPending}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all"
-                >
-                  {updateRoadmap.isPending ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    "Save Milestone"
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={updateRoadmap.isPending}
+                className="px-4 py-2 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition-all disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                {updateRoadmap.isPending ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  "Save Milestone"
+                )}
+              </button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        open={confirmDeleteRoadmapOpen}
+        onOpenChange={setConfirmDeleteRoadmapOpen}
+        title="Delete roadmap?"
+        description="Are you sure you want to delete this roadmap and its milestones? This action cannot be undone."
+        confirmLabel="Delete Roadmap"
+        isPending={deleteRoadmap.isPending}
+        onConfirm={confirmDeleteRoadmap}
+      />
     </div>
   );
 }

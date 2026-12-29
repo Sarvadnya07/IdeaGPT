@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Copy, Check, Download, ZoomIn, ZoomOut, RotateCcw, Code2, Eye, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { sanitizeSvg } from "@/lib/sanitize-svg";
 
 interface MermaidViewerProps {
   chart: string;
@@ -31,19 +32,20 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({
       try {
         setRenderError(null);
         const mermaid = (await import("mermaid")).default;
-        
+
         mermaid.initialize({
           startOnLoad: false,
           theme: "dark",
           themeVariables: {
+            // Mirrors design tokens in app/globals.css for Mermaid's JS theming API.
             darkMode: true,
-            background: "#090d16",
-            primaryColor: "#4f46e5",
-            primaryTextColor: "#f8fafc",
-            primaryBorderColor: "#6366f1",
-            lineColor: "#818cf8",
-            secondaryColor: "#1e1b4b",
-            tertiaryColor: "#0f172a",
+            background: "#101012",
+            primaryColor: "#00c29a",
+            primaryTextColor: "#fafafa",
+            primaryBorderColor: "#00c29a",
+            lineColor: "#a1a1aa",
+            secondaryColor: "#18181b",
+            tertiaryColor: "#101012",
           },
           securityLevel: "strict",
           flowchart: {
@@ -58,7 +60,7 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({
         const { svg } = await mermaid.render(id, cleanChart);
 
         if (isMounted) {
-          setSvgContent(svg);
+          setSvgContent(sanitizeSvg(svg));
         }
       } catch (err: any) {
         console.warn("Mermaid rendering warning (falling back to code viewer):", err);
@@ -102,32 +104,36 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({
   };
 
   return (
-    <Card className="border border-slate-800 bg-slate-950 text-slate-100 shadow-xl overflow-hidden">
-      <CardHeader className="flex flex-row items-center justify-between border-b border-slate-800/80 bg-slate-900/50 py-3 px-4 flex-wrap gap-2">
+    <Card className="border border-border bg-card text-foreground shadow-sm overflow-hidden">
+      <CardHeader className="flex flex-row items-center justify-between border-b border-border/80 bg-card/40 py-3 px-4 flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <div className="h-2.5 w-2.5 rounded-full bg-indigo-500 animate-pulse" />
-          <CardTitle className="text-sm font-semibold text-slate-200">{title}</CardTitle>
-          <span className="text-[10px] font-mono uppercase bg-slate-800 text-indigo-400 px-2 py-0.5 rounded border border-indigo-500/20">
+          <div className="h-2.5 w-2.5 rounded-full bg-primary animate-pulse" />
+          <CardTitle className="text-sm font-semibold text-foreground">{title}</CardTitle>
+          <span className="text-[10px] font-mono uppercase bg-secondary text-primary px-2 py-0.5 rounded border border-primary/20">
             Interactive Visual Diagram
           </span>
         </div>
 
         <div className="flex items-center gap-1.5">
           {/* Mode Switcher */}
-          <div className="flex items-center bg-slate-900 rounded-lg p-0.5 border border-slate-800 mr-1">
+          <div className="flex items-center bg-background rounded-lg p-0.5 border border-border mr-1">
             <button
+              type="button"
+              aria-pressed={viewMode === "diagram"}
               onClick={() => setViewMode("diagram")}
-              className={`px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1 transition-colors ${
-                viewMode === "diagram" ? "bg-indigo-600 text-white font-bold" : "text-slate-400 hover:text-slate-200"
+              className={`px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                viewMode === "diagram" ? "bg-primary text-primary-foreground font-bold" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Eye className="h-3 w-3" />
               <span>Diagram</span>
             </button>
             <button
+              type="button"
+              aria-pressed={viewMode === "code"}
               onClick={() => setViewMode("code")}
-              className={`px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1 transition-colors ${
-                viewMode === "code" ? "bg-indigo-600 text-white font-bold" : "text-slate-400 hover:text-slate-200"
+              className={`px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                viewMode === "code" ? "bg-primary text-primary-foreground font-bold" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Code2 className="h-3 w-3" />
@@ -137,34 +143,37 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({
 
           {/* Zoom Controls (Diagram Mode) */}
           {viewMode === "diagram" && (
-            <div className="flex items-center gap-1 border-l border-slate-800 pl-2">
+            <div className="flex items-center gap-1 border-l border-border pl-2">
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-7 p-0 text-slate-400 hover:text-slate-200"
+                className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
                 onClick={() => setZoom((z) => Math.max(0.5, z - 0.15))}
                 title="Zoom Out"
+                aria-label="Zoom out diagram"
               >
                 <ZoomOut className="h-3.5 w-3.5" />
               </Button>
-              <span className="text-[11px] font-mono text-slate-400 px-1 min-w-9 text-center">
+              <span className="text-[11px] font-mono text-muted-foreground px-1 min-w-9 text-center">
                 {Math.round(zoom * 100)}%
               </span>
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-7 p-0 text-slate-400 hover:text-slate-200"
+                className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
                 onClick={() => setZoom((z) => Math.min(2.0, z + 0.15))}
                 title="Zoom In"
+                aria-label="Zoom in diagram"
               >
                 <ZoomIn className="h-3.5 w-3.5" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 w-7 p-0 text-slate-400 hover:text-slate-200"
+                className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
                 onClick={() => setZoom(1)}
                 title="Reset Zoom"
+                aria-label="Reset diagram zoom"
               >
                 <RotateCcw className="h-3 w-3" />
               </Button>
@@ -174,25 +183,27 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 w-7 p-0 text-slate-400 hover:text-slate-200 ml-1"
+            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground ml-1"
             onClick={handleCopy}
             title="Copy Mermaid Code"
+            aria-label={copied ? "Mermaid code copied" : "Copy Mermaid code"}
           >
             {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 w-7 p-0 text-slate-400 hover:text-slate-200"
+            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
             onClick={handleDownloadSvg}
             title="Download Diagram (SVG/MMD)"
+            aria-label="Download diagram"
           >
             <Download className="h-3.5 w-3.5" />
           </Button>
         </div>
       </CardHeader>
 
-      <CardContent className="p-6 bg-slate-950 min-h-80 flex items-center justify-center overflow-auto relative">
+      <CardContent className="p-6 bg-background min-h-80 flex items-center justify-center overflow-auto relative">
         {viewMode === "code" || (renderError && !svgContent) ? (
           <div className="w-full space-y-3">
             {renderError && (
@@ -201,7 +212,7 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({
                 <span>Showing formatted Mermaid source code representation.</span>
               </div>
             )}
-            <pre className="p-5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-indigo-300 w-full overflow-x-auto leading-relaxed shadow-inner">
+            <pre className="p-5 rounded-xl bg-background border border-border text-xs font-mono text-primary w-full overflow-x-auto leading-relaxed shadow-inner">
               {chart}
             </pre>
           </div>
@@ -217,7 +228,7 @@ export const MermaidViewer: React.FC<MermaidViewerProps> = ({
             dangerouslySetInnerHTML={{ __html: svgContent }}
           />
         ) : (
-          <pre className="p-5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-indigo-300 w-full overflow-x-auto leading-relaxed shadow-inner">
+          <pre className="p-5 rounded-xl bg-background border border-border text-xs font-mono text-primary w-full overflow-x-auto leading-relaxed shadow-inner">
             {chart}
           </pre>
         )}

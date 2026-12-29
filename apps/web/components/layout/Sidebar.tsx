@@ -14,6 +14,7 @@ import {
   Cpu,
   UserCheck,
   GitCompare,
+  GitBranch,
   TrendingUp,
   Activity,
   FileText,
@@ -21,7 +22,6 @@ import {
   Boxes,
   Target,
   X,
-  
 } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { IdeaGPTLogo } from "../brand/IdeaGPTLogo";
@@ -31,8 +31,7 @@ interface SidebarGroup {
   items: {
     name: string;
     href: string;
-    icon: React.ComponentType<any>;
-    isComingSoon?: boolean;
+    icon: React.ComponentType<{ className?: string }>;
   }[];
 }
 
@@ -58,21 +57,110 @@ const navigationGroups: SidebarGroup[] = [
   },
   {
     heading: "Simulations & Operations",
-    // PRODUCT-01 P-06: these five surfaces are fully implemented and backed by
-    // live, rate-limited endpoints (/ai/labs/*, /ai/strategy/*). They were badged
-    // `isComingSoon` when they were future scope and never updated afterwards —
-    // the badge told users working features were unavailable while the links
-    // remained clickable. Do not re-add the flag without also removing the route.
     items: [
       { name: "Platform Ops", href: "/analytics", icon: Activity },
       { name: "Investor Analysis", href: "/investor", icon: TrendingUp },
       { name: "AI Mentor", href: "/mentor", icon: Cpu },
       { name: "Recruiter Sim", href: "/recruiter", icon: UserCheck },
-      { name: "GitHub Lab", href: "/github-lab", icon: Cpu },
+      { name: "GitHub Lab", href: "/github-lab", icon: GitBranch },
       { name: "Strategy Lab", href: "/strategy-lab", icon: Target },
     ],
   },
 ];
+
+interface SidebarContentProps {
+  activeHref: string;
+  pathname: string;
+  onCloseMobile: () => void;
+  onNewProject: () => void;
+}
+
+function SidebarInner({
+  activeHref,
+  pathname,
+  onCloseMobile,
+  onNewProject,
+}: SidebarContentProps) {
+  return (
+    <>
+      <div className="p-5 border-b border-border/80 sticky top-0 bg-card/95 backdrop-blur-md z-10">
+        <Link href="/dashboard" className="block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-lg">
+          <IdeaGPTLogo size="md" variant="full" />
+        </Link>
+      </div>
+
+      <nav className="flex-1 px-4 py-6 space-y-6" aria-label="Workspace Navigation">
+        {navigationGroups.map((group) => (
+          <div key={group.heading} className="space-y-1.5">
+            <span className="px-4 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+              {group.heading}
+            </span>
+            <div className="space-y-0.5">
+              {group.items.map((item) => {
+                const isActive =
+                  activeHref === item.href ||
+                  (item.href === "/dashboard" &&
+                    pathname === "/dashboard");
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={onCloseMobile}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-2 text-xs font-semibold rounded-xl transition-colors duration-200 group relative focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                      isActive
+                        ? "bg-secondary text-foreground border-l-2 border-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/60",
+                    )}
+                  >
+                    <Icon
+                      className={cn(
+                        "w-4 h-4 transition-transform duration-200 group-hover:scale-105",
+                        isActive
+                          ? "text-primary"
+                          : "text-muted-foreground group-hover:text-foreground",
+                      )}
+                    />
+                    <span className="truncate">{item.name}</span>
+                    {isActive && (
+                      <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(0,194,154,0.6)]" />
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      <div className="p-4 border-t border-border/60 space-y-3 bg-card sticky bottom-0 z-10">
+        <Link
+          href="/settings"
+          onClick={onCloseMobile}
+          aria-current={pathname === "/settings" ? "page" : undefined}
+          className={cn(
+            "flex items-center gap-3 px-4 py-2.5 text-xs font-semibold rounded-xl transition-colors duration-200 text-muted-foreground hover:text-foreground hover:bg-secondary/60",
+            pathname === "/settings" &&
+              "bg-secondary text-foreground border-l-2 border-primary",
+          )}
+        >
+          <Settings className="w-4 h-4 text-muted-foreground" />
+          Settings
+        </Link>
+        <button
+          type="button"
+          onClick={onNewProject}
+          className="flex items-center justify-center gap-2 w-full px-4 py-2.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 active:scale-[0.98] rounded-xl transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <Plus className="w-4 h-4 text-primary-foreground" />
+          New Project
+        </button>
+      </div>
+    </>
+  );
+}
 
 interface SidebarProps {
   mobileMenuOpen: boolean;
@@ -86,115 +174,57 @@ export function Sidebar({ mobileMenuOpen, setMobileMenuOpen }: SidebarProps) {
     ? "/ai-analysis"
     : pathname;
 
-  const handleNewAnalysis = () => {
-    router.push("/ai-analysis");
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen, setMobileMenuOpen]);
+
+  const handleCloseMobile = () => setMobileMenuOpen(false);
+  const handleNewProject = () => {
+    router.push("/projects/new");
     setMobileMenuOpen(false);
   };
 
-  const SidebarContent = () => (
-    <>
-      <div className="p-5 border-b border-zinc-900/80 sticky top-0 bg-[#0c0c0e]/95 backdrop-blur-md z-10">
-        <Link href="/dashboard" className="block focus:outline-none">
-          <IdeaGPTLogo size="md" variant="full" />
-        </Link>
-      </div>
-
-      <nav className="flex-1 px-4 py-6 space-y-6">
-        {navigationGroups.map((group) => (
-          <div key={group.heading} className="space-y-1.5">
-            <span className="px-4 text-[9px] font-bold text-zinc-600 uppercase tracking-widest">
-              {group.heading}
-            </span>
-            <div className="space-y-0.5">
-              {group.items.map((item) => {
-                const isActive = activeHref === item.href;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={(_e) => {
-                      // if (item.isComingSoon) e.preventDefault();
-                      setMobileMenuOpen(false);
-                    }}
-                    className={cn(
-                      "flex items-center gap-3 px-4 py-2 text-xs font-semibold rounded-xl transition-all duration-200 group relative",
-                      isActive
-                        ? "bg-[#141417] text-white border-l-2 border-indigo-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
-                        : "text-zinc-500 hover:text-zinc-300 hover:bg-[#0f0f12]",
-                      item.isComingSoon && "opacity-60",
-                    )}
-                  >
-                    <item.icon
-                      className={cn(
-                        "w-4 h-4 transition-transform duration-200 group-hover:scale-105",
-                        isActive
-                          ? "text-indigo-400"
-                          : "text-zinc-500 group-hover:text-zinc-400",
-                      )}
-                    />
-                    {item.name}
-                    {item.isComingSoon && (
-                      <span className="ml-auto text-[8px] uppercase tracking-widest bg-zinc-800 text-zinc-400 px-1.5 py-0.5 rounded font-bold">
-                        Soon
-                      </span>
-                    )}
-                    {isActive && !item.isComingSoon && (
-                      <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.6)]"></span>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </nav>
-
-      <div className="p-4 border-t border-zinc-900/60 space-y-3 bg-[#0c0c0e] sticky bottom-0 z-10">
-        <Link
-          href="/settings"
-          onClick={() => setMobileMenuOpen(false)}
-          className={cn(
-            "flex items-center gap-3 px-4 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200 text-zinc-500 hover:text-zinc-300 hover:bg-[#0f0f12]",
-            pathname === "/settings" &&
-              "bg-[#141417] text-white border-l-2 border-indigo-500",
-          )}
-        >
-          <Settings className="w-4 h-4 text-zinc-500" />
-          Settings
-        </Link>
-        <button
-          onClick={handleNewAnalysis}
-          className="flex items-center justify-center gap-2 w-full px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] rounded-xl transition-all shadow-[0_4px_12px_rgba(79,70,229,0.3)]"
-        >
-          <Plus className="w-4 h-4 text-white" />
-          New Project
-        </button>
-      </div>
-    </>
-  );
-
   return (
     <>
-      <aside className="hidden lg:flex flex-col w-[260px] bg-[#0c0c0e] border-r border-zinc-900 shrink-0 select-none overflow-y-auto">
-        <SidebarContent />
+      <aside className="hidden lg:flex flex-col w-[260px] bg-card border-r border-border shrink-0 select-none overflow-y-auto">
+        <SidebarInner
+          activeHref={activeHref}
+          pathname={pathname}
+          onCloseMobile={handleCloseMobile}
+          onNewProject={handleNewProject}
+        />
       </aside>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Workspace navigation">
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-          ></div>
-          <div className="relative flex flex-col w-[260px] max-w-xs h-full bg-[#0c0c0e] border-r border-zinc-900 py-4 shadow-2xl animate-in slide-in-from-left duration-200 overflow-y-auto">
+            onClick={handleCloseMobile}
+          />
+          <div className="relative flex flex-col w-[260px] max-w-xs h-full bg-card border-r border-border py-4 shadow-2xl animate-in slide-in-from-left duration-200 overflow-y-auto">
             <div className="absolute top-4 right-4 z-20">
               <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-[#141417]"
+                type="button"
+                onClick={handleCloseMobile}
+                aria-label="Close navigation menu"
+                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <SidebarContent />
+            <SidebarInner
+              activeHref={activeHref}
+              pathname={pathname}
+              onCloseMobile={handleCloseMobile}
+              onNewProject={handleNewProject}
+            />
           </div>
         </div>
       )}

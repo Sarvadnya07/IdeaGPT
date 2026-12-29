@@ -31,7 +31,7 @@ export const AssumptionPriorityTable: React.FC<
 > = ({ assumptions, onAddToRoadmap, className = "" }) => {
   if (!assumptions || assumptions.length === 0) {
     return (
-      <div className="text-xs text-slate-500 italic p-4 text-center border border-zinc-800 rounded-xl">
+      <div className="text-xs text-muted-foreground italic p-4 text-center border border-border rounded-xl">
         No unverified assumptions extracted for this idea.
       </div>
     );
@@ -41,11 +41,11 @@ export const AssumptionPriorityTable: React.FC<
     <div className={`space-y-4 ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="text-sm font-bold text-white flex items-center gap-2">
+          <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
             <Flame className="w-4 h-4 text-amber-400" />
             Prioritized Assumptions & Validation Experiments
           </h4>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Ranked by normalized formula: Priority = (Impact × Uncertainty) /
             Ease of Validation.
           </p>
@@ -57,9 +57,9 @@ export const AssumptionPriorityTable: React.FC<
         {assumptions.map((item, idx) => (
           <div
             key={item.id || idx}
-            className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-3 hover:border-white/10 transition"
+            className="p-4 rounded-xl bg-background border border-border/60 space-y-3 hover:border-border transition"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-2.5">
               <div className="flex items-center gap-2">
                 <span
                   className={`px-2 py-0.5 rounded text-[10px] font-mono font-black uppercase ${
@@ -73,38 +73,38 @@ export const AssumptionPriorityTable: React.FC<
                   {item.priority_tier} PRIORITY (
                   {item.priority_score.toFixed(1)} / 9.0)
                 </span>
-                <span className="text-xs font-mono text-zinc-400">
+                <span className="text-xs font-mono text-muted-foreground">
                   #{item.classification}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+              <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                 <span>
-                  Impact: <strong className="text-white">{item.impact}</strong>
+                  Impact: <strong className="text-foreground">{item.impact}</strong>
                 </span>
                 <span>•</span>
                 <span>
                   Uncertainty:{" "}
-                  <strong className="text-white">{item.uncertainty}</strong>
+                  <strong className="text-foreground">{item.uncertainty}</strong>
                 </span>
                 <span>•</span>
                 <span>
                   Ease:{" "}
-                  <strong className="text-white">{item.validation_ease}</strong>
+                  <strong className="text-foreground">{item.validation_ease}</strong>
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-zinc-200 leading-relaxed font-medium">
+            <p className="text-xs text-foreground/90 leading-relaxed font-medium">
               &quot;{item.claim}&quot;
             </p>
 
-            <div className="p-3 rounded-lg bg-indigo-950/20 border border-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="space-y-0.5">
-                <span className="font-bold text-indigo-400 uppercase text-[10px] tracking-wider block">
+                <span className="font-bold text-primary uppercase text-[10px] tracking-wider block">
                   Recommended Validation Experiment
                 </span>
-                <span className="text-zinc-300">
+                <span className="text-foreground/85">
                   {item.recommended_experiment}
                 </span>
               </div>
@@ -112,7 +112,7 @@ export const AssumptionPriorityTable: React.FC<
               {onAddToRoadmap && (
                 <button
                   onClick={() => onAddToRoadmap(item)}
-                  className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition shadow-[0_0_10px_rgba(79,70,229,0.3)]"
+                  className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <ArrowUpRight className="w-3.5 h-3.5" />
                   Add to Roadmap

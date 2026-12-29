@@ -32,7 +32,7 @@ export const MoatAssessor: React.FC<MoatAssessorProps> = ({
       evidence: "Historical evaluation trails and embedded strategy plans create high inertia against migration.",
       vulnerability: "Generic JSON/PDF export capabilities make bulk data migration technically straightforward.",
       time_to_build_months: 6,
-      validation_action: "Measure 30-day retention among workspaces with 5+ generated artifacts."
+      validation_action: "Measure 30-day retention among workspaces with 5+ generated artifacts.",
     },
     {
       dimension_name: "Data Flywheel & Feedback Loops",
@@ -41,7 +41,7 @@ export const MoatAssessor: React.FC<MoatAssessorProps> = ({
       evidence: "Aggregated domain evaluations continuously refine scoring heuristics and accuracy benchmarks.",
       vulnerability: "Cold-start disadvantage against legacy enterprise market research databases.",
       time_to_build_months: 12,
-      validation_action: "Benchmark scoring accuracy improvements as user evaluation volume doubles."
+      validation_action: "Benchmark scoring accuracy improvements as user evaluation volume doubles.",
     },
     {
       dimension_name: "Network Effects",
@@ -50,18 +50,18 @@ export const MoatAssessor: React.FC<MoatAssessorProps> = ({
       evidence: "Shared founder-investor report views create collaborative team value loops.",
       vulnerability: "Single-player utility must be fully compelling before team collaboration expands.",
       time_to_build_months: 9,
-      validation_action: "Track invite coefficient among co-founders and advisors."
-    }
-  ]
+      validation_action: "Track invite coefficient among co-founders and advisors.",
+    },
+  ],
 }) => {
   return (
-    <Card className="border border-slate-800 bg-slate-950 text-slate-100 shadow-xl">
-      <CardHeader className="border-b border-slate-800/80 bg-slate-900/50 py-4 px-6">
+    <Card className="border border-zinc-800 bg-zinc-900/60 text-zinc-100 shadow-sm">
+      <CardHeader className="border-b border-zinc-800/80 bg-zinc-900/40 py-4 px-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Shield className="h-5 w-5 text-emerald-400" />
-            <CardTitle className="text-base font-bold text-slate-100">
-              Defensibility & Moat Assessor
+            <CardTitle className="text-base font-bold text-zinc-100">
+              Defensibility &amp; Moat Assessor
             </CardTitle>
           </div>
           <div className="flex items-center gap-2">
@@ -77,19 +77,19 @@ export const MoatAssessor: React.FC<MoatAssessorProps> = ({
         {dimensions.map((dim, idx) => (
           <div
             key={idx}
-            className="p-4 rounded-lg bg-slate-900/60 border border-slate-800/80 space-y-2"
+            className="p-4 rounded-lg bg-zinc-900/60 border border-zinc-800/80 space-y-2"
           >
             <div className="flex items-center justify-between">
-              <div className="text-sm font-semibold text-slate-200">{dim.dimension_name}</div>
+              <div className="text-sm font-semibold text-zinc-200">{dim.dimension_name}</div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-slate-400">{dim.time_to_build_months} mo to build</span>
-                <span className="text-xs font-mono font-bold text-indigo-400">{dim.score}/100</span>
+                <span className="text-xs font-mono text-zinc-400">{dim.time_to_build_months} mo to build</span>
+                <span className="text-xs font-mono font-bold text-[#00E5FF]">{dim.score}/100</span>
               </div>
             </div>
 
-            <p className="text-xs text-slate-400">{dim.evidence}</p>
+            <p className="text-xs text-zinc-400">{dim.evidence}</p>
 
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-t border-slate-800/60 text-[11px]">
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-t border-zinc-800/60 text-[11px]">
               <div className="text-amber-400/90">Vulnerability: {dim.vulnerability}</div>
               <div className="text-emerald-400 font-medium">Test: {dim.validation_action}</div>
             </div>

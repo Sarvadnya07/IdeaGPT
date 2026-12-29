@@ -84,7 +84,7 @@ export const EvidenceBadge: React.FC<EvidenceBadgeProps> = ({
     default:
       return (
         <span
-          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-400 border border-slate-500/20 ${className}`}
+          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary text-muted-foreground border border-border ${className}`}
         >
           <HelpCircle className="w-3 h-3" />
           UNKNOWN / UNRESOLVED

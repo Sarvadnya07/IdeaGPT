@@ -43,9 +43,14 @@ class AnalyticsService:
         if project_id:
             proj_conditions.append(Project.id == project_id)
 
-        # 1. Fetch User Projects
-        proj_stmt = select(Project).where(and_(*proj_conditions))
-        proj_rows = (await db.execute(proj_stmt)).scalars().all()
+        # 1. Fetch projected project columns (avoid hydrating full ORM rows)
+        proj_stmt = select(
+            Project.id,
+            Project.status,
+            Project.category,
+            Project.created_at,
+        ).where(and_(*proj_conditions))
+        proj_rows = (await db.execute(proj_stmt)).all()
         user_project_ids = [p.id for p in proj_rows]
 
         filtered_projects = [
@@ -70,17 +75,19 @@ class AnalyticsService:
             by_category=by_category
         )
 
-        # 2. Fetch User Ideas
+        # 2. Fetch projected ideas (push date filter into SQL for range queries)
         if not user_project_ids:
-            ideas_rows: List[Idea] = []
+            ideas_rows: List[Any] = []
+            filtered_ideas: List[Any] = []
         else:
-            idea_stmt = select(Idea).where(Idea.project_id.in_(user_project_ids))
-            ideas_rows = list((await db.execute(idea_stmt)).scalars().all())
-
-        filtered_ideas = [
-            i for i in ideas_rows
-            if not start_date or (i.created_at and i.created_at.replace(tzinfo=timezone.utc) >= start_date)
-        ]
+            idea_stmt = select(Idea.id, Idea.is_draft, Idea.created_at).where(
+                Idea.project_id.in_(user_project_ids)
+            )
+            ideas_rows = list((await db.execute(idea_stmt)).all())
+            filtered_ideas = [
+                i for i in ideas_rows
+                if not start_date or (i.created_at and i.created_at.replace(tzinfo=timezone.utc) >= start_date)
+            ]
 
         total_ideas = len(filtered_ideas)
         draft_ideas = sum(1 for i in filtered_ideas if i.is_draft)
@@ -94,18 +101,20 @@ class AnalyticsService:
             average_per_project=avg_ideas_per_proj
         )
 
-        # 3. Fetch User Evaluations
+        # 3. Fetch evaluations with SQL date pushdown to avoid transferring out-of-range JSONB blobs
         user_idea_ids = [i.id for i in ideas_rows]
         if not user_idea_ids:
-            eval_rows: List[Evaluation] = []
+            filtered_evals: List[Any] = []
         else:
-            eval_stmt = select(Evaluation).where(Evaluation.idea_id.in_(user_idea_ids))
-            eval_rows = list((await db.execute(eval_stmt)).scalars().all())
-
-        filtered_evals = [
-            e for e in eval_rows
-            if not start_date or (e.created_at and e.created_at.replace(tzinfo=timezone.utc) >= start_date)
-        ]
+            eval_conditions: List[Any] = [Evaluation.idea_id.in_(user_idea_ids)]
+            if start_date:
+                eval_conditions.append(Evaluation.created_at >= start_date)
+            eval_stmt = select(
+                Evaluation.status,
+                Evaluation.created_at,
+                Evaluation.result_payload,
+            ).where(and_(*eval_conditions))
+            filtered_evals = list((await db.execute(eval_stmt)).all())
 
         total_evals = len(filtered_evals)
         completed_evals = [e for e in filtered_evals if e.status == "COMPLETED"]
