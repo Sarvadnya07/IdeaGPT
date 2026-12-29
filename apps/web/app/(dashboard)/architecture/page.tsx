@@ -125,18 +125,18 @@ export default function ArchitecturePage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 p-6 md:p-10 space-y-8">
+    <div className="min-h-screen bg-background text-foreground p-6 md:p-10 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-border pb-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 font-medium text-sm mb-1">
+          <div className="flex items-center gap-2 text-primary font-medium text-sm mb-1">
             <Boxes className="w-4 h-4" />
             <span>Blueprint Studio &amp; Systems Engineering</span>
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">
             Blueprint Studio
           </h1>
-          <p className="text-neutral-400 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             System topology, interactive Mermaid diagrams, REST API specs, database entity schemas, and multi-cloud FinOps.
           </p>
         </div>
@@ -144,9 +144,10 @@ export default function ArchitecturePage() {
         {/* Project Selector & AI Actions */}
         <div className="flex flex-wrap items-center gap-3">
           <select
+            aria-label="AI model"
             value={selectedModel}
             onChange={(e) => setSelectedModel(e.target.value)}
-            className="bg-neutral-900 border border-neutral-800 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+            className="bg-card border border-border rounded-lg px-2.5 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="llama-3.3-70b-versatile">
               Llama 3.3 70B (Groq Fast)
@@ -159,18 +160,19 @@ export default function ArchitecturePage() {
           </select>
 
           {projects.length > 0 && (
-            <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-lg p-2">
-              <Layers className="w-4 h-4 text-neutral-400 ml-1" />
+            <div className="flex items-center gap-2 bg-card border border-border rounded-lg p-2">
+              <Layers className="w-4 h-4 text-muted-foreground ml-1" />
               <select
+                aria-label="Select project"
                 value={activeProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="bg-transparent text-xs text-neutral-200 focus:outline-none cursor-pointer pr-2"
+                className="bg-transparent text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer pr-2"
               >
                 {projects.map((p) => (
                   <option
                     key={p.id}
                     value={p.id}
-                    className="bg-neutral-900 text-neutral-200"
+                    className="bg-card text-foreground"
                   >
                     {p.title}
                   </option>
@@ -183,7 +185,7 @@ export default function ArchitecturePage() {
           <Button
             onClick={handleRegenerate}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-all shadow-lg shadow-indigo-950/50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {isLoading ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -196,17 +198,18 @@ export default function ArchitecturePage() {
       </div>
 
       {/* Refinement Prompt Bar */}
-      <div className="bg-neutral-900/70 border border-neutral-800 rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
-        <div className="text-xs font-medium text-neutral-400 shrink-0 flex items-center gap-1.5 pl-2">
-          <Zap className="w-3.5 h-3.5 text-indigo-400" />
+      <div className="bg-card/70 border border-border rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
+        <div className="text-xs font-medium text-muted-foreground shrink-0 flex items-center gap-1.5 pl-2">
+          <Zap className="w-3.5 h-3.5 text-primary" />
           <span>Architecture Focus:</span>
         </div>
         <input
           type="text"
+          aria-label="Architecture focus"
           value={customTopologyFocus}
           onChange={(e) => setCustomTopologyFocus(e.target.value)}
           placeholder="e.g. Microservices vs Modular Monolith, AWS ECS Fargate, pgvector embeddings..."
-          className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-indigo-500"
+          className="w-full bg-background border border-border rounded-lg px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onKeyDown={(e) => {
             if (e.key === "Enter") handleRegenerate();
           }}
@@ -216,7 +219,7 @@ export default function ArchitecturePage() {
           disabled={isLoading}
           size="sm"
           variant="secondary"
-          className="shrink-0 text-xs h-8 bg-neutral-800 hover:bg-neutral-700 text-white"
+          className="shrink-0 text-xs h-8 bg-secondary hover:bg-secondary text-secondary-foreground"
         >
           Re-architect
         </Button>
@@ -224,23 +227,23 @@ export default function ArchitecturePage() {
 
       {/* Main Content */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-24 text-neutral-400 gap-3">
-          <RefreshCw className="w-6 h-6 animate-spin text-indigo-400" />
+        <div className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-3">
+          <RefreshCw className="w-6 h-6 animate-spin text-primary" />
           <span className="text-sm font-medium">Synthesizing System Architecture Blueprint with AI Gateway...</span>
-          <span className="text-xs text-neutral-500">Generating Mermaid data flow, database schemas, and REST endpoints</span>
+          <span className="text-xs text-muted-foreground">Generating Mermaid data flow, database schemas, and REST endpoints</span>
         </div>
       ) : !blueprint ? (
-        <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
-          <Network className="w-12 h-12 text-neutral-600 mx-auto" />
-          <h3 className="text-lg font-bold text-white">
+        <div className="bg-card/50 border border-border rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
+          <Network className="w-12 h-12 text-muted-foreground mx-auto" />
+          <h3 className="text-lg font-bold text-foreground">
             No Architecture Blueprint Available
           </h3>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-muted-foreground">
             Click &quot;Regenerate Blueprint with AI&quot; to synthesize system architecture models.
           </p>
           <Button
             onClick={handleRegenerate}
-            className="bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white"
+            className="bg-primary hover:bg-primary/90 text-xs font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <Sparkles className="w-3.5 h-3.5 mr-2" />
             Synthesize Blueprint Now
@@ -249,7 +252,11 @@ export default function ArchitecturePage() {
       ) : (
         <div className="space-y-8 animate-in fade-in duration-300">
           {/* Navigation Tabs */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-neutral-800 pb-2">
+          <div
+            role="group"
+            aria-label="Blueprint sections"
+            className="flex flex-wrap items-center gap-2 border-b border-border pb-2"
+          >
             {[
               { id: "topology", label: "System Topology & Diagram", icon: Server },
               { id: "apis", label: "API Endpoints", icon: Code2 },
@@ -262,11 +269,13 @@ export default function ArchitecturePage() {
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                     isActive
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-neutral-400 hover:text-white hover:bg-neutral-900"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground hover:bg-card"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -284,12 +293,12 @@ export default function ArchitecturePage() {
                 {Object.entries(blueprint.topology || {}).map(([layerKey, val]) => (
                   <div
                     key={layerKey}
-                    className="bg-neutral-900/80 border border-neutral-800 rounded-xl p-4 space-y-1.5"
+                    className="bg-card/80 border border-border rounded-xl p-4 space-y-1.5"
                   >
-                    <span className="text-[10px] font-mono uppercase text-indigo-400 font-bold tracking-wider">
+                    <span className="text-[10px] font-mono uppercase text-primary font-bold tracking-wider">
                       {layerKey.replace(/_/g, " ")}
                     </span>
-                    <div className="font-semibold text-xs text-white">
+                    <div className="font-semibold text-xs text-foreground">
                       {val}
                     </div>
                   </div>
@@ -306,29 +315,29 @@ export default function ArchitecturePage() {
 
           {/* TAB 2: API Specifications */}
           {activeTab === "apis" && (
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4 overflow-x-auto">
-              <h3 className="text-base font-bold text-white border-b border-neutral-800 pb-3">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4 overflow-x-auto">
+              <h3 className="text-base font-bold text-foreground border-b border-border pb-3">
                 RESTful API Endpoint Registry
               </h3>
 
-              <table className="w-full text-left text-xs text-neutral-300">
+              <table className="w-full text-left text-xs text-foreground/90">
                 <thead>
-                  <tr className="border-b border-neutral-800 text-[11px] font-mono uppercase text-neutral-400">
+                  <tr className="border-b border-border text-[11px] font-mono uppercase text-muted-foreground">
                     <th className="py-3 px-4">Method</th>
                     <th className="py-3 px-4">Endpoint Route</th>
                     <th className="py-3 px-4">Functionality</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-800/60 font-mono">
+                <tbody className="divide-y divide-border/60 font-mono">
                   {(blueprint.api_endpoints || []).map((ep, idx) => (
-                    <tr key={idx} className="hover:bg-neutral-800/30">
+                    <tr key={idx} className="hover:bg-secondary/30">
                       <td className="py-3 px-4">
                         <span
                           className={`px-2 py-0.5 rounded font-bold text-[10px] ${
                             ep.method === "GET"
                               ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                               : ep.method === "POST"
-                                ? "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20"
+                                ? "bg-primary/10 text-primary border border-primary/20"
                                 : ep.method === "PATCH"
                                   ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
                                   : "bg-red-500/10 text-red-400 border border-red-500/20"
@@ -337,10 +346,10 @@ export default function ArchitecturePage() {
                           {ep.method}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-white font-semibold">
+                      <td className="py-3 px-4 text-foreground font-semibold">
                         {ep.path}
                       </td>
-                      <td className="py-3 px-4 text-neutral-400 font-sans">
+                      <td className="py-3 px-4 text-muted-foreground font-sans">
                         {ep.description}
                       </td>
                     </tr>
@@ -356,24 +365,24 @@ export default function ArchitecturePage() {
               {(blueprint.database_entities || []).map((tbl, i) => (
                 <div
                   key={i}
-                  className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3"
+                  className="bg-card border border-border rounded-xl p-5 space-y-3"
                 >
-                  <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
+                  <div className="flex items-center gap-2 border-b border-border pb-2">
                     <Database className="w-4 h-4 text-amber-400" />
-                    <h4 className="font-mono font-bold text-sm text-white">
+                    <h4 className="font-mono font-bold text-sm text-foreground">
                       {tbl.table}
                     </h4>
                   </div>
-                  <p className="text-xs text-neutral-400 leading-relaxed">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     {tbl.description}
                   </p>
                   <div className="space-y-1 pt-1">
-                    <span className="text-[10px] uppercase font-mono text-neutral-500">
+                    <span className="text-[10px] uppercase font-mono text-muted-foreground">
                       Columns:
                     </span>
-                    <ul className="space-y-0.5 text-xs font-mono text-neutral-300">
+                    <ul className="space-y-0.5 text-xs font-mono text-foreground/90">
                       {(tbl.columns || []).map((col, cIdx) => (
-                        <li key={cIdx} className="text-neutral-400 text-[11px]">
+                        <li key={cIdx} className="text-muted-foreground text-[11px]">
                           • {col}
                         </li>
                       ))}
@@ -386,8 +395,8 @@ export default function ArchitecturePage() {
 
           {/* TAB 4: Security & Isolation */}
           {activeTab === "security" && (
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4">
-              <h3 className="text-base font-bold text-white border-b border-neutral-800 pb-3 flex items-center gap-2">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+              <h3 className="text-base font-bold text-foreground border-b border-border pb-3 flex items-center gap-2">
                 <Lock className="w-4 h-4 text-cyan-400" />
                 <span>Security Controls &amp; Multi-Tenant Boundary</span>
               </h3>
@@ -396,10 +405,10 @@ export default function ArchitecturePage() {
                 {(blueprint.security_specifications || []).map((sec, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-3 bg-neutral-950 border border-neutral-800/80 p-3.5 rounded-xl"
+                    className="flex items-start gap-3 bg-background border border-border/80 p-3.5 rounded-xl"
                   >
                     <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <span className="text-xs text-neutral-300 leading-relaxed">
+                    <span className="text-xs text-foreground/90 leading-relaxed">
                       {sec}
                     </span>
                   </div>

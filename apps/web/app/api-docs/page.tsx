@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { LandingHeader } from "../../components/landing/LandingHeader";
-import { IdeaGPTLogo } from "../../components/brand/IdeaGPTLogo";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { PublicPageLayout } from "@/components/layout/PublicPageLayout";
 
 export const metadata = {
   title: "API Documentation — IdeaGPT",
@@ -8,321 +8,210 @@ export const metadata = {
     "Overview of the IdeaGPT API design, authentication model, provider routing and grounded research behavior. For the live backend schema, use the hosted OpenAPI docs when running the backend.",
 };
 
+const apiConcepts = [
+  {
+    title: "Projects",
+    desc: "Workspaces that group ideas, evaluations and planning artifacts.",
+  },
+  {
+    title: "Ideas",
+    desc: "Startup concept submissions inside a project.",
+  },
+  {
+    title: "Evaluations",
+    desc: "AI-generated analysis, scoring and structured summaries.",
+  },
+  {
+    title: "AI tasks",
+    desc: "Async job entries for longer-running analyses.",
+  },
+  {
+    title: "AI providers and credentials",
+    desc: "Provider status and encrypted BYOK entries.",
+  },
+  {
+    title: "Reports and exports",
+    desc: "Markdown and JSON artifacts generated from completed evaluations.",
+  },
+];
+
 export default function ApiDocsPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#070709] text-zinc-100 font-sans selection:bg-[#00C29A]/30">
-      <LandingHeader />
-
-      <main className="flex-1 w-full max-w-4xl mx-auto px-6 sm:px-12 py-12 sm:py-16">
-        <div className="mb-10 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-[#111115] border border-zinc-800 text-[#00E5FF]">
+    <PublicPageLayout>
+      <div className="space-y-8">
+        <div className="mb-4 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-[#111115] border border-amber-400/25 text-amber-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
             API &amp; Integration
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            API Documentation
+            API <span className="text-[#00C29A]">Documentation</span>
           </h1>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
-            This page describes how the IdeaGPT web client talks to the backend.
-            It covers authentication, provider routing, research behavior and the
-            shape of important API concepts. For the detailed request and response
-            schema, use the auto-generated OpenAPI docs when the backend is running.
+            How the IdeaGPT web client communicates with the FastAPI backend:
+            authentication, provider routing, research behavior, and core API
+            concepts. For exact request/response schemas, open the auto-generated
+            OpenAPI docs on a running backend.
           </p>
         </div>
 
-        <section className="rounded-xl bg-[#0B0B0D] border border-zinc-800/80 p-6 sm:p-8 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
+        <section className="rounded-2xl bg-[#0D0D10] border border-zinc-800/80 p-6 sm:p-8 space-y-4">
+          <h2 className="text-lg font-bold text-white">
             Base URL and environment
           </h2>
-          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+          <p className="text-sm text-zinc-300 leading-relaxed">
             The web client resolves the backend base URL from{" "}
-            <code className="text-[#00E5FF]">NEXT_PUBLIC_API_URL</code>. Without
-            that variable, the client does not silently guess a production backend.
+            <code className="text-[#00C29A] font-mono">NEXT_PUBLIC_API_URL</code>.
+            Without that variable, the client does not silently guess a
+            production backend.
           </p>
-          <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 font-mono text-xs text-zinc-300 overflow-x-auto">
+          <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 font-mono text-xs text-zinc-200 overflow-x-auto">
             NEXT_PUBLIC_API_URL=https://your-backend.example/api/v1
           </div>
-          <p className="text-xs text-zinc-400 mt-4 leading-relaxed">
+          <p className="text-xs text-zinc-400 leading-relaxed">
             When running a backend instance, interactive OpenAPI / Swagger
             documentation is served at{" "}
-            <code className="text-[#00E5FF]">/docs</code> on that backend host
-            (for example, your configured{" "}
-            <code className="text-zinc-300">NEXT_PUBLIC_API_URL</code> origin).
+            <code className="text-amber-300 font-mono">/docs</code> on that
+            backend host.
           </p>
         </section>
 
-        <section className="rounded-xl bg-[#0B0B0D] border border-zinc-800/80 p-6 sm:p-8 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
-            Authentication
-          </h2>
-          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+        <section className="rounded-2xl bg-[#0D0D10] border border-zinc-800/80 p-6 sm:p-8 space-y-4">
+          <h2 className="text-lg font-bold text-white">Authentication</h2>
+          <p className="text-sm text-zinc-300 leading-relaxed">
             Authenticated API routes use Clerk-signed JWTs. The web client
-            attaches the token automatically through an Axios interceptor. Public
-            or unevaluated pages do not require backend authentication beyond the
-            web app's access rules.
+            attaches the token automatically through an Axios interceptor.
           </p>
-          <ul className="space-y-2 text-sm text-zinc-300">
-            <li className="flex gap-2">
-              <span className="text-zinc-500 shrink-0">•</span>
-              <span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="font-mono font-bold text-[#00C29A]">JWT</div>
+              <p className="text-zinc-400">
                 Tokens come from Clerk and are refreshed by the client.
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <span className="text-zinc-500 shrink-0">•</span>
-              <span>
-                401 responses mean the session has expired.
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <span className="text-zinc-500 shrink-0">•</span>
-              <span>
-                403 responses mean the caller does not have access to the
-                requested resource.
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        <section className="rounded-xl bg-[#0B0B0D] border border-zinc-800/80 p-6 sm:p-8 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
-            Provider routing and BYOK
-          </h2>
-          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-            AI tasks go through a provider-agnostic backend. You can use the
-            platform-provided route or add your own encrypted API keys in
-            Settings. Bring-your-own-key entries are stored encrypted server-side
-            and masked in the UI.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-300 mt-2">
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                Inference providers
-              </div>
-              <div>Groq, OpenAI, Google Gemini, Ollama, and configurable
-              custom providers.</div>
+              </p>
             </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                Research provider
-              </div>
-              <div>Tavily is used for web-grounded research where configured.</div>
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="font-mono font-bold text-amber-400">401</div>
+              <p className="text-zinc-400">
+                Indicates an expired or missing session token.
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="font-mono font-bold text-rose-400">403</div>
+              <p className="text-zinc-400">
+                Caller lacks access to the requested tenant resource.
+              </p>
             </div>
           </div>
         </section>
 
-        <section className="rounded-xl bg-[#0B0B0D] border border-zinc-800/80 p-6 sm:p-8 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
+        <section className="rounded-2xl bg-[#0D0D10] border border-zinc-800/80 p-6 sm:p-8 space-y-4">
+          <h2 className="text-lg font-bold text-white">
+            Provider routing and BYOK
+          </h2>
+          <p className="text-sm text-zinc-300 leading-relaxed">
+            AI tasks go through a provider-agnostic backend. Bring-your-own-key
+            entries are stored encrypted server-side and masked in the UI.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-300">
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-wider">
+                Inference providers
+              </div>
+              <p className="text-xs text-zinc-300 leading-relaxed">
+                Groq, OpenAI, Google Gemini, Ollama, and configurable custom
+                providers.
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="text-[10px] font-mono font-bold text-[#00C29A] uppercase tracking-wider">
+                Research provider
+              </div>
+              <p className="text-xs text-zinc-300 leading-relaxed">
+                Tavily is used for web-grounded research where configured.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-2xl bg-[#0D0D10] border border-zinc-800/80 p-6 sm:p-8 space-y-4">
+          <h2 className="text-lg font-bold text-white">
             Research and evidence taxonomy
           </h2>
-          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-            Grounded research responses include an evidence taxonomy. IdeaGPT does
-            not present all claims as equally certain. Claims are tagged as Fact,
-            Estimate, Inference or Recommendation where the backend provides that
-            classification.
+          <p className="text-sm text-zinc-300 leading-relaxed">
+            Grounded research responses tag claims as Fact, Estimate, Inference,
+            or Recommendation so callers can distinguish verified claims from
+            model assumptions.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="flex items-center gap-2 text-[#00E5FF] font-bold mb-1">
-                Fact
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00C29A]" />
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="font-mono font-bold text-[#00E5FF]">FACT</div>
               <p className="text-zinc-400">Verified or well-grounded claim.</p>
             </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="flex items-center gap-2 text-amber-300 font-bold mb-1">
-                Estimate
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              </div>
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="font-mono font-bold text-amber-300">ESTIMATE</div>
               <p className="text-zinc-400">Calculated or projected value.</p>
             </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="flex items-center gap-2 text-blue-300 font-bold mb-1">
-                Inference
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-              </div>
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="font-mono font-bold text-blue-300">INFERENCE</div>
               <p className="text-zinc-400">Model-derived conclusion.</p>
             </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="flex items-center gap-2 text-purple-300 font-bold mb-1">
-                Recommendation
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+            <div className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1">
+              <div className="font-mono font-bold text-purple-300">
+                RECOMMENDATION
               </div>
               <p className="text-zinc-400">Suggested next action.</p>
             </div>
           </div>
         </section>
 
-        <section className="rounded-xl bg-[#0B0B0D] border border-zinc-800/80 p-6 sm:p-8 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
+        <section className="rounded-2xl bg-[#0D0D10] border border-zinc-800/80 p-6 sm:p-8 space-y-4">
+          <h2 className="text-lg font-bold text-white">
             Key API concepts used by the web app
           </h2>
-          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-            The web app uses a small set of API surface areas. These describe the
-            product shape, not a hand-rolled public REST contract.
-          </p>
-          <div className="space-y-3 text-sm">
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                Projects
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            {apiConcepts.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl bg-[#070709] border border-zinc-800/80 p-4 space-y-1"
+              >
+                <div className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">
+                  {item.title}
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
-              <p className="text-zinc-300">
-                Workspaces that group ideas, evaluations and planning artifacts.
-              </p>
-            </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                Ideas
-              </div>
-              <p className="text-zinc-300">
-                Startup concept submissions inside a project.
-              </p>
-            </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                Evaluations
-              </div>
-              <p className="text-zinc-300">
-                AI-generated analysis, scoring and structured summaries.
-              </p>
-            </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                AI tasks
-              </div>
-              <p className="text-zinc-300">
-                Async job entries for longer-running analyses.
-              </p>
-            </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                AI providers and credentials
-              </div>
-              <p className="text-zinc-300">
-                Provider status and encrypted BYOK entries.
-              </p>
-            </div>
-            <div className="rounded-lg bg-[#070709] border border-zinc-800/80 p-4">
-              <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-                Reports and exports
-              </div>
-              <p className="text-zinc-300">
-                Markdown and JSON artifacts generated from completed evaluations.
-              </p>
-            </div>
+            ))}
           </div>
         </section>
 
-        <section className="rounded-xl bg-[#0B0B0D] border border-zinc-800/80 p-6 sm:p-8 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
-            Where to go next
-          </h2>
-          <div className="space-y-3 text-sm text-zinc-300">
+        <section className="rounded-2xl bg-gradient-to-r from-[#0C0C10] via-[#0E1520] to-[#0A1A1E] border border-zinc-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-lg font-bold text-white">Where to go next</h2>
+            <p className="text-xs text-zinc-400 mt-1">
+              Explore product workflows or clone the self-hosting guide.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href="/docs"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#111115] border border-zinc-800 px-4 py-3 hover:border-zinc-700 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#00C29A] hover:bg-[#00A58A] px-4 py-2.5 text-xs font-bold text-zinc-950 transition-colors"
             >
-              <span className="font-semibold text-white">Product Documentation</span>
+              Product Documentation
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
             <a
               href="https://github.com/Sarvadnya07/IdeaGPT"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#111115] border border-zinc-800 px-4 py-3 hover:border-zinc-700 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#141418] border border-zinc-800 hover:bg-zinc-800 px-4 py-2.5 text-xs font-semibold text-zinc-200 transition-colors"
             >
-              <span className="font-semibold text-white">Source Repository and Setup Guide</span>
+              Source Repository
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
         </section>
-      </main>
-
-      <footer className="w-full bg-[#060608] border-t border-zinc-800/80 px-6 sm:px-12 py-10 text-xs text-zinc-400">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8">
-          <div className="md:col-span-2 space-y-3 text-left">
-            <IdeaGPTLogo size="sm" variant="compact" showSubtitle={false} />
-            <p className="text-zinc-400 text-xs leading-relaxed max-w-sm">
-              &copy; {new Date().getFullYear()} IdeaGPT. AI-powered product
-              validation and technical planning.
-            </p>
-            <div className="flex items-center gap-4 pt-2 text-zinc-400">
-              <a
-                href="https://github.com/Sarvadnya07/IdeaGPT"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#00E5FF] transition-colors"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://github.com/Sarvadnya07/IdeaGPT/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#00E5FF] transition-colors"
-              >
-                Issues &amp; Support
-              </a>
-            </div>
-          </div>
-
-          <div className="space-y-2.5 text-left">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Product
-            </h4>
-            <div className="flex flex-col space-y-1.5 text-zinc-400">
-              <Link href="/dashboard" className="hover:text-white transition-colors">
-                Workspace
-              </Link>
-              <Link href="/about" className="hover:text-white transition-colors">
-                About
-              </Link>
-              <Link href="/pricing" className="hover:text-white transition-colors">
-                Pricing
-              </Link>
-              <Link href="/changelog" className="hover:text-white transition-colors">
-                Changelog
-              </Link>
-            </div>
-          </div>
-
-          <div className="space-y-2.5 text-left">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Resources
-            </h4>
-            <div className="flex flex-col space-y-1.5 text-zinc-400">
-              <Link href="/docs" className="hover:text-white transition-colors">
-                Documentation
-              </Link>
-              <Link href="/api-docs" className="hover:text-white transition-colors">
-                API Docs
-              </Link>
-              <a
-                href="https://github.com/Sarvadnya07/IdeaGPT/blob/main/README.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                Setup &amp; Self-Hosting
-              </a>
-            </div>
-          </div>
-
-          <div className="space-y-2.5 text-left">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Trust &amp; Legal
-            </h4>
-            <div className="flex flex-col space-y-1.5 text-zinc-400">
-              <Link href="/terms" className="hover:text-white transition-colors">
-                Terms of Service
-              </Link>
-              <Link href="/privacy" className="hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="/security" className="hover:text-white transition-colors">
-                Security
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+      </div>
+    </PublicPageLayout>
   );
 }

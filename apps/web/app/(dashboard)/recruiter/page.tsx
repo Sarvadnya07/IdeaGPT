@@ -118,7 +118,7 @@ export default function RecruiterLabPage() {
   return (
     <div className="space-y-8 py-4 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-zinc-900 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-border pb-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-widest gap-1.5">
@@ -131,10 +131,10 @@ export default function RecruiterLabPage() {
               </span>
             )}
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {activeProject?.title || "Hiring & Talent Architecture"}
           </h1>
-          <p className="text-xs text-zinc-500 max-w-2xl leading-relaxed">
+          <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
             Synthesize organizational hiring roadmaps, production job
             specifications, compensation & equity benchmarks, and candidate
             interview scorecards.
@@ -142,11 +142,12 @@ export default function RecruiterLabPage() {
         </div>
 
         {/* Controls */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 md:shrink-0">
           <select
+            aria-label="Select project"
             value={activeProjectId}
             onChange={(e) => setSelectedProjectId(e.target.value)}
-            className="bg-[#0b0b0d] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+            className="bg-card border border-border rounded-xl px-4 py-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
@@ -155,9 +156,10 @@ export default function RecruiterLabPage() {
             ))}
           </select>
           <button
+            type="button"
             onClick={handleGenerate}
             disabled={isGenerating || !activeProject}
-            className="flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)] cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {isGenerating ? (
               <>
@@ -174,9 +176,9 @@ export default function RecruiterLabPage() {
       </div>
 
       {labArtifact.isLoading && !result ? (
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
-          <h3 className="text-sm font-medium text-zinc-300">
+        <div role="status" className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          <h3 className="text-sm font-medium text-foreground/90">
             Restoring saved Recruiter blueprint...
           </h3>
         </div>
@@ -187,16 +189,16 @@ export default function RecruiterLabPage() {
             <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 block mb-2">
               Founding Talent Acquisition Strategy
             </span>
-            <p className="text-xs text-zinc-300 leading-relaxed">
+            <p className="text-xs text-foreground/90 leading-relaxed">
               {result.talent_acquisition_strategy}
             </p>
           </div>
 
           {/* Hiring Roadmap Phases */}
-          <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 space-y-4">
+          <div className="p-6 rounded-2xl bg-background/60 border border-border space-y-4">
             <div className="flex items-center gap-2">
               <Briefcase className="w-4 h-4 text-emerald-400" />
-              <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-foreground/90 uppercase tracking-wider">
                 Hiring Roadmap & Headcount
               </h3>
             </div>
@@ -204,10 +206,10 @@ export default function RecruiterLabPage() {
               {result.hiring_roadmap.map((phase, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-black/40 border border-zinc-900 space-y-2"
+                  className="p-4 rounded-xl bg-background border border-border space-y-2"
                 >
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-bold text-white">{phase.phase}</span>
+                    <span className="font-bold text-foreground">{phase.phase}</span>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">
                       +{phase.headcount} Hires
                     </span>
@@ -216,13 +218,13 @@ export default function RecruiterLabPage() {
                     {phase.roles.map((r, rIdx) => (
                       <span
                         key={rIdx}
-                        className="px-2 py-0.5 bg-zinc-900 text-zinc-300 text-[10px] rounded-md font-mono"
+                        className="px-2 py-0.5 bg-card text-foreground/90 text-[10px] rounded-md font-mono"
                       >
                         {r}
                       </span>
                     ))}
                   </div>
-                  <span className="text-[11px] text-zinc-500 block pt-1">
+                  <span className="text-[11px] text-muted-foreground block pt-1">
                     Trigger: {phase.key_milestone_trigger}
                   </span>
                 </div>
@@ -231,23 +233,25 @@ export default function RecruiterLabPage() {
           </div>
 
           {/* Job Descriptions Browser */}
-          <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 space-y-5">
+          <div className="p-6 rounded-2xl bg-background/60 border border-border space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2">
-                <UserCheck className="w-4 h-4 text-indigo-400" />
-                <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+                <UserCheck className="w-4 h-4 text-primary" />
+                <h3 className="text-xs font-bold text-foreground/90 uppercase tracking-wider">
                   Role Specifications & JDs
                 </h3>
               </div>
-              <div className="flex gap-2">
+              <div role="group" aria-label="Job descriptions" className="flex flex-wrap gap-2">
                 {result.job_descriptions.map((jd, idx) => (
                   <button
                     key={idx}
+                    type="button"
+                    aria-pressed={selectedJobIdx === idx}
                     onClick={() => setSelectedJobIdx(idx)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-xl transition-all ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                       selectedJobIdx === idx
-                        ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
-                        : "bg-zinc-900 text-zinc-400 hover:text-white"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-card text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {jd.role_title}
@@ -257,18 +261,18 @@ export default function RecruiterLabPage() {
             </div>
 
             {currentJob && (
-              <div className="p-5 rounded-xl bg-black/40 border border-zinc-900 space-y-4 text-xs">
+              <div className="p-5 rounded-xl bg-background border border-border space-y-4 text-xs">
                 <div className="flex flex-wrap justify-between items-start gap-4">
                   <div>
-                    <h4 className="text-sm font-bold text-white">
+                    <h4 className="text-sm font-bold text-foreground">
                       {currentJob.role_title}
                     </h4>
-                    <span className="text-[11px] text-indigo-400 font-mono">
+                    <span className="text-[11px] text-primary font-mono">
                       {currentJob.level} Level
                     </span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-right">
-                    <span className="text-white font-bold block">
+                  <div className="p-2.5 rounded-xl bg-card/80 border border-border text-right">
+                    <span className="text-foreground font-bold block">
                       {currentJob.compensation_range.salary_usd}
                     </span>
                     <span className="text-[10px] text-emerald-400 font-mono">
@@ -278,34 +282,34 @@ export default function RecruiterLabPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block mb-1">
                     Mission
                   </span>
-                  <p className="text-zinc-300 text-[11px] leading-relaxed">
+                  <p className="text-foreground/90 text-[11px] leading-relaxed">
                     {currentJob.mission}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-zinc-900">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-border">
                   <div>
-                    <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1.5">
+                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
                       Core Responsibilities
                     </span>
-                    <ul className="text-[11px] text-zinc-400 list-disc list-inside space-y-1">
+                    <ul className="text-[11px] text-muted-foreground list-disc list-inside space-y-1">
                       {currentJob.responsibilities.map((res, i) => (
                         <li key={i}>{res}</li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-1.5">
+                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block mb-1.5">
                       Required Skills
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {currentJob.required_skills.map((skill, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-1 bg-zinc-900 border border-zinc-800 text-zinc-300 text-[10px] rounded-lg"
+                          className="px-2.5 py-1 bg-card border border-border text-foreground/90 text-[10px] rounded-lg"
                         >
                           {skill}
                         </span>
@@ -318,30 +322,30 @@ export default function RecruiterLabPage() {
           </div>
 
           {/* Interview Scorecards */}
-          <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 space-y-4">
+          <div className="p-6 rounded-2xl bg-background/60 border border-border space-y-4">
             <div className="flex items-center gap-2">
               <Award className="w-4 h-4 text-purple-400" />
-              <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-foreground/90 uppercase tracking-wider">
                 Interview Rubrics & Evaluation
               </h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-4 rounded-xl bg-black/40 border border-zinc-900 space-y-2">
-                <span className="font-bold text-indigo-400 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="p-4 rounded-xl bg-background border border-border space-y-2">
+                <span className="font-bold text-primary text-[11px] uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Cultural Values
                 </span>
-                <ul className="text-[11px] text-zinc-400 list-disc list-inside space-y-1">
+                <ul className="text-[11px] text-muted-foreground list-disc list-inside space-y-1">
                   {result.interview_scorecard.cultural_values.map((v, i) => (
                     <li key={i}>{v}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="p-4 rounded-xl bg-black/40 border border-zinc-900 space-y-2">
+              <div className="p-4 rounded-xl bg-background border border-border space-y-2">
                 <span className="font-bold text-emerald-400 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
                   <UserCheck className="w-3.5 h-3.5" /> Technical Probes
                 </span>
-                <ul className="text-[11px] text-zinc-400 list-disc list-inside space-y-1">
+                <ul className="text-[11px] text-muted-foreground list-disc list-inside space-y-1">
                   {result.interview_scorecard.technical_evaluation_probes.map(
                     (p, i) => (
                       <li key={i}>{p}</li>
@@ -350,11 +354,11 @@ export default function RecruiterLabPage() {
                 </ul>
               </div>
 
-              <div className="p-4 rounded-xl bg-black/40 border border-zinc-900 space-y-2">
+              <div className="p-4 rounded-xl bg-background border border-border space-y-2">
                 <span className="font-bold text-red-400 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5" /> Red Flags
                 </span>
-                <ul className="text-[11px] text-zinc-400 list-disc list-inside space-y-1">
+                <ul className="text-[11px] text-muted-foreground list-disc list-inside space-y-1">
                   {result.interview_scorecard.red_flags_to_reject.map(
                     (f, i) => (
                       <li key={i}>{f}</li>
@@ -366,12 +370,12 @@ export default function RecruiterLabPage() {
           </div>
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <Users className="w-12 h-12 text-zinc-700 mb-2" />
-          <h3 className="text-lg font-bold text-white">
+        <div className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <Users className="w-12 h-12 text-muted-foreground/60 mb-2" />
+          <h3 className="text-lg font-bold text-foreground">
             No Talent Blueprint Generated
           </h3>
-          <p className="text-xs text-zinc-500 max-w-md leading-relaxed">
+          <p className="text-xs text-muted-foreground max-w-md leading-relaxed">
             Click &quot;Plan Hiring Blueprint&quot; to synthesize headcounts,
             compensation bands, job descriptions, and interview rubrics.
           </p>

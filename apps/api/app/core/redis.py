@@ -89,17 +89,16 @@ def get_redis_pool() -> Optional[aioredis.ConnectionPool]:
 async def get_async_redis() -> Optional[aioredis.Redis]:
     """
     Returns an async Redis client from the shared connection pool.
-    Returns None if REDIS_URL is not configured or connection fails.
+    Relies on the pool's health_check_interval (30s) instead of issuing
+    an extra PING round-trip on every caller request.
+    Returns None if REDIS_URL is not configured or initialization fails.
     """
     pool = get_redis_pool()
     if not pool:
         return None
 
     try:
-        client = aioredis.Redis(connection_pool=pool)
-        # Fast health check ping
-        await client.ping()
-        return client
+        return aioredis.Redis(connection_pool=pool)
     except Exception as e:
         logger.debug(f"Redis connectivity unavailable: {e}. Falling back to bounded local state.")
         return None

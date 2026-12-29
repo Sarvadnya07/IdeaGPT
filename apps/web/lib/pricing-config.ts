@@ -49,7 +49,7 @@ export const pricingTierConfiguration = {
     name: "Starter",
     price: baseRecurringMonthly.Starter,
     color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-    tagline: "One idea per month, bring your own AI keys.",
+    tagline: "Up to 3 evaluations per month, bring your own AI keys.",
     features: [
       "Basic idea evaluation, 3 evaluations / month (free tier)",
       "Bring your own AI provider keys (BYOK) — no platform credits",
@@ -65,12 +65,12 @@ export const pricingTierConfiguration = {
     name: "Pro",
     price: baseRecurringMonthly.Pro,
     color: "bg-[#0284C7] text-white border-[#0284C7]",
-    tagline: "Unmetered search, 3 parallel workers, 15 projects.",
+    tagline: "Unmetered evaluations, 2 parallel workers, 15 projects.",
     features: [
       "Unlimited idea evaluations, no monthly caps",
       "Bring your own AI keys — still no platform credits (BYOK)",
       "Advanced analytics add-on included",
-      "15 active projects, 3 simultaneous workers",
+      "15 active projects, 2 simultaneous workers",
       "Enhanced 5-tool research, Tavily search, all reasoning tools",
       "Extended side-by-side comparison with export support",
       "Priority bug reports, GitHub Issues & Slack",

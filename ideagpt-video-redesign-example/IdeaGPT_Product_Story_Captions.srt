@@ -1,0 +1,31 @@
+1
+00:00:00,200 --> 00:00:03,300
+Every great product starts with an idea. Turning it into a plan takes clarity.
+
+2
+00:00:03,700 --> 00:00:08,800
+Meet IdeaGPT — a focused workspace for organizing and evaluating startup concepts.
+
+3
+00:00:09,200 --> 00:00:14,300
+Start by defining your problem, solution, target audience, and business model.
+
+4
+00:00:14,700 --> 00:00:20,800
+Evaluate before you build with 7-dimension scoring. (Shown: real fallback-engine output.)
+
+5
+00:00:21,200 --> 00:00:26,800
+See the bigger picture with SWOT analysis, risk severity badges, and clear recommendations.
+
+6
+00:00:27,200 --> 00:00:32,300
+Turn insights into a technical blueprint with system topology and Mermaid source.
+
+7
+00:00:32,700 --> 00:00:36,300
+Move from idea to execution with a phased, trackable product roadmap.
+
+8
+00:00:36,700 --> 00:00:39,800
+Your next great idea starts here. Explore IdeaGPT at idea-gpt-web.vercel.app.

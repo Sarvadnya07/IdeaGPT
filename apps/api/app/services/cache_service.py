@@ -1,7 +1,10 @@
+from collections import OrderedDict
 import hashlib
 import json
 import logging
-from typing import Optional, Dict, Any
+import random
+import time
+from typing import Optional
 import redis
 
 from app.core.config import settings
@@ -11,31 +14,44 @@ logger = logging.getLogger(__name__)
 
 
 class EvaluationCacheManager:
-    def __init__(self):
+    """
+    Evaluation cache with lazy Redis connection pooling and a bounded LRU+TTL
+    in-memory fallback (prevents import-time blocking and unbounded memory growth).
+    """
+
+    MAX_LOCAL_ENTRIES: int = 1024
+
+    def __init__(self, max_local_entries: int = MAX_LOCAL_ENTRIES):
         self.redis_url = normalize_redis_url(settings.REDIS_URL)
-        self.redis_client = None
-        self.local_cache: Dict[str, str] = {}  # In-memory fallback
+        self._redis_pool: Optional[redis.ConnectionPool] = None
+        self.redis_client: Optional[redis.Redis] = None
+        self._redis_init_attempted: bool = False
+        self.max_local_entries: int = max_local_entries
+        self.local_cache: "OrderedDict[str, tuple[float, str]]" = OrderedDict()
 
-        if self.redis_url:
-            self._connect()
-
-    def _connect(self) -> None:
+    def _get_redis_client(self) -> Optional[redis.Redis]:
+        if self.redis_client is not None:
+            return self.redis_client
         if not self.redis_url:
-            return
+            return None
+        if self._redis_init_attempted:
+            return self.redis_client
+        self._redis_init_attempted = True
         try:
-            client = redis.from_url(
+            self._redis_pool = redis.ConnectionPool.from_url(
                 self.redis_url,
-                socket_timeout=5.0,
-                socket_connect_timeout=5.0,
+                max_connections=10,
+                socket_timeout=2.0,
+                socket_connect_timeout=2.0,
                 retry_on_timeout=True,
                 health_check_interval=30,
             )
-            client.ping()
-            self.redis_client = client
-            logger.info("Evaluation cache connected to Redis.")
+            self.redis_client = redis.Redis(connection_pool=self._redis_pool)
+            logger.info("Evaluation cache initialized lazy pooled Redis client.")
         except Exception as e:
-            logger.warning(f"Redis cache connection failed: {e}. Falling back to in-memory cache.")
+            logger.warning(f"Redis cache pool init failed: {e}. Falling back to bounded in-memory cache.")
             self.redis_client = None
+        return self.redis_client
 
     def _generate_key(self, idea_text: str, prompt_version: str, model: str, provider: str) -> str:
         """
@@ -48,45 +64,72 @@ class EvaluationCacheManager:
 
     def get(self, idea_text: str, prompt_version: str, model: str, provider: str) -> Optional[dict]:
         """
-        Retrieves cached evaluation if it exists.
+        Retrieves cached evaluation if it exists and is not expired.
         """
         key = self._generate_key(idea_text, prompt_version, model, provider)
-        
-        if self.redis_client:
+
+        client = self._get_redis_client()
+        if client:
             try:
-                cached_val = self.redis_client.get(key)
+                cached_val = client.get(key)
                 if cached_val:
                     logger.info("Evaluation cache hit (Redis).")
-                    raw = cached_val.decode("utf-8") if isinstance(cached_val, (bytes, bytearray)) else cached_val
+                    raw = cached_val.decode("utf-8") if isinstance(cached_val, (bytes, bytearray)) else str(cached_val)
                     return json.loads(raw)
             except Exception as e:
                 logger.warning(f"Redis get failed: {e}")
-                
-        # Local fallback
-        if key in self.local_cache:
-            logger.info("Evaluation cache hit (In-Memory).")
-            return json.loads(self.local_cache[key])
-            
+
+        # Bounded LRU+TTL local fallback
+        entry = self.local_cache.get(key)
+        if entry is not None:
+            expires_at, serialized = entry
+            if time.time() <= expires_at:
+                self.local_cache.move_to_end(key)
+                logger.info("Evaluation cache hit (In-Memory).")
+                return json.loads(serialized)
+            self.local_cache.pop(key, None)
+
         return None
 
-    def set(self, idea_text: str, prompt_version: str, model: str, provider: str, result_payload: dict, expire_seconds: int = 86400):
+    def set(
+        self,
+        idea_text: str,
+        prompt_version: str,
+        model: str,
+        provider: str,
+        result_payload: dict,
+        expire_seconds: int = 86400,
+        jitter_ratio: float = 0.0,
+    ):
         """
-        Stores evaluation result in cache.
+        Stores evaluation result in cache. Pass jitter_ratio (e.g. 0.1) to spread TTLs.
         """
         key = self._generate_key(idea_text, prompt_version, model, provider)
         serialized = json.dumps(result_payload)
-        
-        if self.redis_client:
+        ttl = (
+            max(1, int(expire_seconds * random.uniform(1.0 - jitter_ratio, 1.0 + jitter_ratio)))
+            if jitter_ratio > 0 and expire_seconds >= 10
+            else expire_seconds
+        )
+
+        client = self._get_redis_client()
+        if client:
             try:
-                self.redis_client.set(key, serialized, ex=expire_seconds)
+                client.set(key, serialized, ex=ttl)
                 logger.info("Evaluation cached successfully (Redis).")
                 return
             except Exception as e:
                 logger.warning(f"Redis set failed: {e}")
 
-        # Local fallback
-        self.local_cache[key] = serialized
+        # Bounded LRU+TTL local fallback
+        if key in self.local_cache:
+            self.local_cache.move_to_end(key)
+        elif len(self.local_cache) >= self.max_local_entries:
+            self.local_cache.popitem(last=False)
+
+        self.local_cache[key] = (time.time() + ttl, serialized)
         logger.info("Evaluation cached successfully (In-Memory).")
 
-# Global cache instance
+
+# Global cache instance (no import-time network I/O)
 evaluation_cache = EvaluationCacheManager()

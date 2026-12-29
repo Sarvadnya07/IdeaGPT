@@ -43,7 +43,7 @@ export const ResearchStatusBanner: React.FC<ResearchStatusBannerProps> = ({
         <Loader2 className="w-4 h-4 animate-spin text-blue-400 flex-shrink-0" />
         <div className="flex-1">
           <span className="font-semibold">Conducting Deep Web Research: </span>
-          <span className="text-slate-300">
+          <span className="text-foreground/85">
             {normStatus === "RESEARCHING" &&
               "Querying verified domain indexes via Tavily AI..."}
             {normStatus === "COLLECTING" &&
@@ -66,7 +66,7 @@ export const ResearchStatusBanner: React.FC<ResearchStatusBannerProps> = ({
           <span className="font-semibold">
             Research Provider Offline (Non-Grounded Mode):{" "}
           </span>
-          <span className="text-slate-300">
+          <span className="text-foreground/85">
             External search API is currently unavailable. Analysis relies on
             deterministic rule models and internal LLM memory. Factual claims
             are labeled as ESTIMATE or UNKNOWN.
@@ -84,7 +84,7 @@ export const ResearchStatusBanner: React.FC<ResearchStatusBannerProps> = ({
         <AlertTriangle className="w-4 h-4 text-rose-400 flex-shrink-0" />
         <div className="flex-1">
           <span className="font-semibold">Research Error: </span>
-          <span className="text-slate-300">
+          <span className="text-foreground/85">
             Web search pipeline encountered a transient failure. Please retry or
             provide a BYOK Tavily API key.
           </span>
@@ -101,7 +101,7 @@ export const ResearchStatusBanner: React.FC<ResearchStatusBannerProps> = ({
         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
         <span>Evidence-Grounded Analysis Active</span>
       </div>
-      <div className="flex items-center gap-1.5 text-slate-400">
+      <div className="flex items-center gap-1.5 text-muted-foreground">
         <Search className="w-3 h-3" />
         <span>{sourceCount} Verified Sources Cited</span>
       </div>

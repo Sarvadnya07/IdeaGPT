@@ -39,12 +39,12 @@ const STATUS_CONFIG: Record<
     label: "Failed",
   },
   RUNNING: {
-    color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+    color: "text-primary bg-primary/10 border-primary/20",
     icon: Zap,
     label: "Running",
   },
   PENDING: {
-    color: "text-zinc-400 bg-zinc-500/10 border-zinc-500/20",
+    color: "text-muted-foreground bg-secondary border-border",
     icon: Clock,
     label: "Pending",
   },
@@ -54,7 +54,7 @@ const STATUS_CONFIG: Record<
     label: "Queued",
   },
   CANCELLED: {
-    color: "text-zinc-600 bg-zinc-800 border-zinc-700",
+    color: "text-muted-foreground/70 bg-secondary border-border",
     icon: AlertTriangle,
     label: "Cancelled",
   },
@@ -85,6 +85,7 @@ export default function EvaluationHistoryPage() {
   const {
     data: history,
     isLoading: isHistoryLoading,
+    isError,
     refetch,
   } = useEvaluationHistory(ideaId);
   const isLoading =
@@ -171,21 +172,21 @@ export default function EvaluationHistoryPage() {
         <div>
           <Link
             href={`/projects/${slug}/analysis`}
-            className="text-zinc-500 hover:text-white flex items-center gap-1 text-sm font-medium mb-3 transition-colors"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm font-medium mb-3 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <ChevronLeft className="w-4 h-4" /> Back to Analysis
           </Link>
           <div className="flex items-center gap-3 mb-1">
-            <div className="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+            <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
               <History className="w-5 h-5" />
             </div>
-            <h1 className="text-3xl font-black text-white tracking-tight">
+            <h1 className="text-3xl font-black text-foreground tracking-tight">
               Evaluation History
             </h1>
           </div>
-          <p className="text-zinc-500 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             All evaluation runs for{" "}
-            <span className="text-zinc-300 font-semibold">
+            <span className="text-foreground/90 font-semibold">
               {currentProject?.title || "this project"}
             </span>
             .
@@ -193,27 +194,35 @@ export default function EvaluationHistoryPage() {
         </div>
 
         {/* Action buttons & Tab Switcher */}
-        <div className="flex items-center gap-3">
-          <div className="bg-zinc-900 border border-zinc-800 p-1 rounded-xl flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            role="group"
+            aria-label="Evaluation history views"
+            className="bg-card border border-border p-1 rounded-xl flex items-center gap-1"
+          >
             <button
+              type="button"
               data-testid="tab-timeline"
+              aria-pressed={activeTab === "timeline"}
               onClick={() => handleTabChange("timeline")}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                 activeTab === "timeline"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <History className="w-3.5 h-3.5" />
               Timeline History
             </button>
             <button
+              type="button"
               data-testid="tab-compare"
+              aria-pressed={activeTab === "compare"}
               onClick={() => handleTabChange("compare")}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                 activeTab === "compare"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <GitCompare className="w-3.5 h-3.5" />
@@ -222,8 +231,9 @@ export default function EvaluationHistoryPage() {
           </div>
 
           <button
+            type="button"
             onClick={() => refetch()}
-            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-zinc-300 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 rounded-xl transition-all"
+            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-foreground/90 bg-card border border-border hover:bg-secondary rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Refresh
           </button>
@@ -257,27 +267,41 @@ export default function EvaluationHistoryPage() {
       {activeTab === "timeline" && (
         <>
           {isLoading ? (
-            <div className="flex justify-center py-20">
-              <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
+            <div role="status" className="flex justify-center py-20">
+              <Loader2 className="w-8 h-8 text-primary animate-spin" />
+              <span className="sr-only">Loading evaluation history...</span>
+            </div>
+          ) : isError ? (
+            <div role="alert" className="bg-destructive/10 border border-destructive/30 rounded-xl p-8 text-center space-y-3">
+              <p className="text-sm text-destructive">
+                Unable to load evaluation history.
+              </p>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Retry
+              </button>
             </div>
           ) : !history || history.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-24 bg-[#0b0b0d] border border-zinc-800/50 rounded-2xl">
-              <History className="w-12 h-12 text-zinc-700 mb-4" />
-              <h3 className="text-lg font-bold text-white mb-2">
+            <div className="flex flex-col items-center justify-center py-24 bg-card border border-border/50 rounded-2xl">
+              <History className="w-12 h-12 text-muted-foreground/60 mb-4" />
+              <h3 className="text-lg font-bold text-foreground mb-2">
                 No Evaluation History
               </h3>
-              <p className="text-zinc-500 text-sm text-center max-w-xs">
+              <p className="text-muted-foreground text-sm text-center max-w-xs">
                 Submit your idea for analysis to generate the first evaluation.
               </p>
               <Link
                 href={`/projects/${slug}/analysis`}
-                className="mt-6 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold rounded-xl transition-all"
+                className="mt-6 px-5 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Start Analysis
               </Link>
             </div>
           ) : (
-            <div className="relative pl-6 border-l border-zinc-800 space-y-6 ml-3">
+            <div className="relative pl-6 border-l border-border space-y-6 ml-3">
               {history.map((evaluation, idx) => {
                 const cfg =
                   STATUS_CONFIG[evaluation.status] || STATUS_CONFIG.PENDING;
@@ -292,7 +316,7 @@ export default function EvaluationHistoryPage() {
                 return (
                   <div key={evaluation.id} className="relative">
                     {/* Timeline dot */}
-                    <span className="absolute -left-[31px] top-4 flex items-center justify-center w-[14px] h-[14px] rounded-full bg-zinc-950 border border-zinc-800">
+                    <span className="absolute -left-[31px] top-4 flex items-center justify-center w-[14px] h-[14px] rounded-full bg-background border border-border">
                       <span
                         className={`w-2 h-2 rounded-full ${
                           evaluation.status === "COMPLETED"
@@ -300,23 +324,23 @@ export default function EvaluationHistoryPage() {
                             : evaluation.status === "FAILED"
                             ? "bg-red-500"
                             : evaluation.status === "RUNNING"
-                            ? "bg-indigo-500 animate-pulse"
-                            : "bg-zinc-700"
+                            ? "bg-primary animate-pulse"
+                            : "bg-secondary"
                         }`}
                       />
                     </span>
 
                     {/* Card */}
                     <div
-                      className={`bg-[#0b0b0d] border rounded-2xl p-5 shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all hover:border-zinc-700 ${
-                        isLatest ? "border-indigo-500/30" : "border-zinc-900/60"
+                      className={`bg-card border rounded-2xl p-5 shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all hover:border-border ${
+                        isLatest ? "border-primary/30" : "border-border/60"
                       }`}
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="space-y-2">
                           <div className="flex items-center gap-2 flex-wrap">
                             {isLatest && (
-                              <span className="text-[9px] font-bold bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded uppercase tracking-widest">
+                              <span className="text-[9px] font-bold bg-primary/10 border border-primary/20 text-primary px-2 py-0.5 rounded uppercase tracking-widest">
                                 Latest
                               </span>
                             )}
@@ -327,18 +351,18 @@ export default function EvaluationHistoryPage() {
                               {cfg.label}
                             </span>
                             {evaluation.evaluation_type && (
-                              <span className="text-[9px] font-bold text-zinc-500 bg-zinc-900 border border-zinc-800 px-2 py-0.5 rounded uppercase tracking-widest">
+                              <span className="text-[9px] font-bold text-muted-foreground bg-card border border-border px-2 py-0.5 rounded uppercase tracking-widest">
                                 {evaluation.evaluation_type}
                               </span>
                             )}
                           </div>
 
-                          <div className="flex flex-wrap gap-6 text-xs font-medium text-zinc-500">
+                          <div className="flex flex-wrap gap-6 text-xs font-medium text-muted-foreground">
                             <div>
-                              <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest block mb-0.5">
+                              <span className="text-[10px] font-bold text-muted-foreground/70 uppercase tracking-widest block mb-0.5">
                                 Date
                               </span>
-                              <span className="text-zinc-300">
+                              <span className="text-foreground/90">
                                 {date.toLocaleDateString()}{" "}
                                 {date.toLocaleTimeString([], {
                                   hour: "2-digit",
@@ -348,20 +372,20 @@ export default function EvaluationHistoryPage() {
                             </div>
                             {evaluation.provider && (
                               <div>
-                                <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest block mb-0.5">
+                                <span className="text-[10px] font-bold text-muted-foreground/70 uppercase tracking-widest block mb-0.5">
                                   Provider
                                 </span>
-                                <span className="text-zinc-300">
+                                <span className="text-foreground/90">
                                   {evaluation.provider}
                                 </span>
                               </div>
                             )}
                             {evaluation.duration_ms && (
                               <div>
-                                <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest block mb-0.5">
+                                <span className="text-[10px] font-bold text-muted-foreground/70 uppercase tracking-widest block mb-0.5">
                                   Duration
                                 </span>
-                                <span className="text-zinc-300">
+                                <span className="text-foreground/90">
                                   {evaluation.duration_ms}ms
                                 </span>
                               </div>
@@ -371,8 +395,8 @@ export default function EvaluationHistoryPage() {
 
                         <div className="flex items-center gap-3 shrink-0 flex-wrap">
                           {evalScore !== undefined && evalScore !== null && (
-                            <div className="w-14 h-14 rounded-full border-4 border-indigo-500/60 flex items-center justify-center bg-indigo-500/5">
-                              <span className="text-base font-black text-indigo-400">
+                            <div className="w-14 h-14 rounded-full border-4 border-primary/60 flex items-center justify-center bg-primary/5">
+                              <span className="text-base font-black text-primary">
                                 {evalScore}
                               </span>
                             </div>
@@ -380,15 +404,16 @@ export default function EvaluationHistoryPage() {
                           {evaluation.status === "COMPLETED" && (
                             <>
                               <button
+                                type="button"
                                 onClick={() => handleQuickCompare(evaluation.id)}
-                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-zinc-300 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 rounded-xl transition-all"
+                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-foreground/90 bg-card border border-border hover:bg-secondary rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                               >
-                                <GitCompare className="w-3.5 h-3.5 text-indigo-400" />
+                                <GitCompare className="w-3.5 h-3.5 text-primary" />
                                 Compare
                               </button>
                               <Link
                                 href={`/projects/${slug}/analysis?evaluationId=${evaluation.id}`}
-                                className="flex items-center gap-1.5 text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors"
+                                className="flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary/80 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                               >
                                 <BarChart3 className="w-4 h-4" />
                                 View

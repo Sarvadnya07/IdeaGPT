@@ -15,21 +15,17 @@ export function EmptyState({
   description = "Get started by creating a new entry.",
   actionLabel,
   onAction,
-  icon = <FolderX className="w-12 h-12 text-zinc-700" />,
+  icon = <FolderX className="w-12 h-12 text-muted-foreground/60" aria-hidden="true" />,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-20 border border-zinc-800/50 rounded-2xl bg-[#0b0b0d]">
+    <div className="flex flex-col items-center justify-center py-20 px-6 border border-border/80 rounded-2xl bg-card text-center">
       <div className="mb-4">{icon}</div>
-      <h3 className="text-lg font-bold text-white mb-2">{title}</h3>
-      <p className="text-zinc-500 text-sm mb-6 text-center max-w-sm">
+      <h3 className="text-lg font-bold text-foreground mb-2">{title}</h3>
+      <p className="text-muted-foreground text-sm mb-6 max-w-sm leading-relaxed">
         {description}
       </p>
       {actionLabel && onAction && (
-        <Button
-          onClick={onAction}
-          variant="default"
-          className="bg-indigo-600 hover:bg-indigo-500 text-white"
-        >
+        <Button type="button" onClick={onAction} variant="default">
           {actionLabel}
         </Button>
       )}

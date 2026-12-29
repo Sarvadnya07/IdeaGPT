@@ -197,23 +197,23 @@ export default function StrategyLabPage() {
 
   if (projectsQuery.isLoading) {
     return (
-      <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
+      <div role="status" className="flex justify-center py-20">
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   if (projects.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4 max-w-4xl mx-auto">
-        <Folder className="w-12 h-12 text-zinc-700 mb-2" />
-        <h3 className="text-xl font-bold text-white">No Projects Found</h3>
-        <p className="text-xs text-zinc-500 max-w-md leading-relaxed">
+      <div className="flex flex-col items-center justify-center py-24 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4 max-w-4xl mx-auto">
+        <Folder className="w-12 h-12 text-muted-foreground/60 mb-2" />
+        <h3 className="text-xl font-bold text-foreground">No Projects Found</h3>
+        <p className="text-xs text-muted-foreground max-w-md leading-relaxed">
           Create a project to unlock the Strategy Lab Decision Engine.
         </p>
         <Link
           href="/projects/new"
-          className="flex items-center gap-2 px-6 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all shadow-[0_0_20px_rgba(79,70,229,0.3)] mt-2"
+          className="flex items-center gap-2 px-6 py-2.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition-all mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Plus className="w-4 h-4" /> Create First Project
         </Link>
@@ -226,31 +226,32 @@ export default function StrategyLabPage() {
   return (
     <div className="space-y-8 max-w-6xl mx-auto p-4 md:p-8">
       {/* Header & Controls */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-900/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/80 pb-6">
         <div>
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
-              <Compass className="w-7 h-7 text-indigo-400" />
+            <h1 className="text-2xl font-black text-foreground tracking-tight flex items-center gap-3">
+              <Compass className="w-7 h-7 text-primary" />
               Strategy Lab & Decision Intelligence
             </h1>
             {labArtifact.artifact?.created_at && !strategyMutation.isPending && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-950/60 text-indigo-300 border border-indigo-800/60 gap-1.5">
-                <CheckCircle2 className="w-3 h-3 text-indigo-400" />
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 gap-1.5">
+                <CheckCircle2 className="w-3 h-3 text-primary" />
                 Saved Result Restored ({new Date(labArtifact.artifact.created_at).toLocaleDateString()})
               </span>
             )}
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Deep reasoning, assumption testing, controlled what-if scenarios,
             and risk-adjusted decision modeling.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <select
+            aria-label="Select project"
             value={activeProjectId || ""}
             onChange={(e) => setSelectedProjectId(e.target.value)}
-            className="bg-[#0b0b0d] border border-zinc-800 text-xs font-medium text-white rounded-xl px-3 py-2 outline-none focus:border-indigo-500 transition-colors"
+            className="bg-card border border-border text-xs font-medium text-foreground rounded-xl px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
           >
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
@@ -260,9 +261,10 @@ export default function StrategyLabPage() {
           </select>
 
           <button
+            type="button"
             onClick={() => strategyMutation.mutate()}
             disabled={strategyMutation.isPending || !latestIdea}
-            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all shadow-[0_0_15px_rgba(79,70,229,0.3)]"
+            className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {strategyMutation.isPending ? (
               <>
@@ -279,13 +281,19 @@ export default function StrategyLabPage() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-3 overflow-x-auto">
+      <div
+        role="group"
+        aria-label="Strategy lab views"
+        className="flex items-center gap-2 border-b border-border/80 pb-3 overflow-x-auto"
+      >
         <button
+          type="button"
+          aria-pressed={activeTab === "decision"}
           onClick={() => setActiveTab("decision")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
             activeTab === "decision"
-              ? "bg-indigo-600 text-white shadow-[0_0_15px_rgba(79,70,229,0.3)]"
-              : "bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+              ? "bg-primary text-primary-foreground"
+              : "bg-card/60 text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           }`}
         >
           <Target className="w-3.5 h-3.5" />
@@ -293,11 +301,13 @@ export default function StrategyLabPage() {
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === "assumptions"}
           onClick={() => setActiveTab("assumptions")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
             activeTab === "assumptions"
-              ? "bg-amber-600 text-white shadow-[0_0_15px_rgba(217,119,6,0.3)]"
-              : "bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+              ? "bg-primary text-primary-foreground"
+              : "bg-card/60 text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           }`}
         >
           <Flame className="w-3.5 h-3.5" />
@@ -305,11 +315,13 @@ export default function StrategyLabPage() {
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === "scenarios"}
           onClick={() => setActiveTab("scenarios")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
             activeTab === "scenarios"
-              ? "bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.3)]"
-              : "bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+              ? "bg-primary text-primary-foreground"
+              : "bg-card/60 text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           }`}
         >
           <Sliders className="w-3.5 h-3.5" />
@@ -317,11 +329,13 @@ export default function StrategyLabPage() {
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === "tradeoffs"}
           onClick={() => setActiveTab("tradeoffs")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
             activeTab === "tradeoffs"
-              ? "bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)]"
-              : "bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+              ? "bg-primary text-primary-foreground"
+              : "bg-card/60 text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           }`}
         >
           <Scale className="w-3.5 h-3.5" />
@@ -329,11 +343,13 @@ export default function StrategyLabPage() {
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === "actions"}
           onClick={() => setActiveTab("actions")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
             activeTab === "actions"
-              ? "bg-cyan-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.3)]"
-              : "bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+              ? "bg-primary text-primary-foreground"
+              : "bg-card/60 text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           }`}
         >
           <Zap className="w-3.5 h-3.5" />
@@ -343,30 +359,30 @@ export default function StrategyLabPage() {
 
       {/* Main Content Area */}
       {strategyMutation.isPending ? (
-        <div className="flex flex-col items-center justify-center py-20 space-y-4">
-          <Loader2 className="w-10 h-10 text-indigo-500 animate-spin" />
-          <p className="text-xs text-zinc-400">
+        <div role="status" className="flex flex-col items-center justify-center py-20 space-y-4">
+          <Loader2 className="w-10 h-10 text-primary animate-spin" />
+          <p className="text-xs text-muted-foreground">
             Synthesizing deep reasoning, assumption prioritization, and scenario
             curves...
           </p>
         </div>
       ) : labArtifact.isLoading && !data ? (
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <Loader2 className="w-10 h-10 text-indigo-500 animate-spin" />
-          <p className="text-xs text-zinc-400">
+        <div role="status" className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <Loader2 className="w-10 h-10 text-primary animate-spin" />
+          <p className="text-xs text-muted-foreground">
             Restoring saved strategy analysis...
           </p>
         </div>
       ) : !data ? (
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <Compass className="w-12 h-12 text-zinc-700 mb-2" />
-          <h3 className="text-lg font-bold text-white">
+        <div className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <Compass className="w-12 h-12 text-muted-foreground/60 mb-2" />
+          <h3 className="text-lg font-bold text-foreground">
             No Strategy Analysis Generated Yet
           </h3>
-          <p className="text-xs text-zinc-500 max-w-md leading-relaxed">
+          <p className="text-xs text-muted-foreground max-w-md leading-relaxed">
             Click &apos;Execute Decision Engine&apos; to run deep strategic
             reasoning and scenario simulations for{" "}
-            <span className="text-white font-medium">
+            <span className="text-foreground font-medium">
               {activeProject?.title}
             </span>
             .
@@ -378,13 +394,13 @@ export default function StrategyLabPage() {
           {activeTab === "decision" && (
             <div className="space-y-6">
               {/* Decision Hero Card */}
-              <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 space-y-6 shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-4">
+              <div className="bg-card border border-border rounded-2xl p-6 space-y-6 shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-4">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
                       Decision Intelligence Engine
                     </span>
-                    <h3 className="text-xl font-bold text-white flex items-center gap-3">
+                    <h3 className="text-xl font-bold text-foreground flex items-center gap-3">
                       {data.idea_title}
                     </h3>
                   </div>
@@ -395,45 +411,45 @@ export default function StrategyLabPage() {
                   </div>
                 </div>
 
-                <p className="text-sm text-zinc-200 leading-relaxed bg-slate-900/60 border border-white/5 p-4 rounded-xl">
+                <p className="text-sm text-foreground leading-relaxed bg-background border border-border/60 p-4 rounded-xl">
                   <strong>Decision Gate Rationale:</strong>{" "}
                   {data.gate_rationale}
                 </p>
 
                 {/* Score Breakdown Triple */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+                  <div className="p-4 rounded-xl bg-background border border-border/60 space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase text-zinc-500">
+                      <span className="text-[10px] font-bold uppercase text-muted-foreground">
                         Raw Attractiveness
                       </span>
                       <ProvenanceBadge type="DETERMINISTIC_CALCULATION" />
                     </div>
-                    <div className="text-2xl font-black text-white font-mono">
+                    <div className="text-2xl font-black text-foreground font-mono">
                       {data.raw_attractiveness_score}{" "}
-                      <span className="text-xs text-zinc-500 font-normal">
+                      <span className="text-xs text-muted-foreground font-normal">
                         / 100
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Sum of weighted decision criteria.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-1">
+                  <div className="p-4 rounded-xl bg-background border border-border/60 space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase text-zinc-500">
+                      <span className="text-[10px] font-bold uppercase text-muted-foreground">
                         Risk Exposure (R)
                       </span>
                       <ProvenanceBadge type="DETERMINISTIC_CALCULATION" />
                     </div>
                     <div className="text-2xl font-black text-rose-400 font-mono">
                       {data.normalized_risk_exposure}{" "}
-                      <span className="text-xs text-zinc-500 font-normal">
+                      <span className="text-xs text-muted-foreground font-normal">
                         / 100
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Composite execution and regulatory risk factor.
                     </p>
                   </div>
@@ -447,7 +463,7 @@ export default function StrategyLabPage() {
                     </div>
                     <div className="text-2xl font-black text-emerald-400 font-mono">
                       {data.risk_adjusted_decision_score}{" "}
-                      <span className="text-xs text-zinc-500 font-normal">
+                      <span className="text-xs text-muted-foreground font-normal">
                         / 100
                       </span>
                     </div>
@@ -459,31 +475,31 @@ export default function StrategyLabPage() {
 
                 {/* Weighted Criteria Matrix */}
                 <div className="space-y-3 pt-2">
-                  <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+                  <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                     Weighted Decision Criteria Breakdown
                   </h4>
                   <div className="space-y-2">
                     {data.decision_criteria.map((crit) => (
                       <div
                         key={crit.id}
-                        className="p-3.5 rounded-xl bg-slate-900/40 border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
+                        className="p-3.5 rounded-xl bg-background/60 border border-border/60 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
                       >
                         <div className="space-y-0.5 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-white">
+                            <span className="font-bold text-foreground">
                               {crit.name}
                             </span>
-                            <span className="font-mono text-[10px] text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded">
+                            <span className="font-mono text-[10px] text-primary bg-primary/10 px-1.5 py-0.5 rounded">
                               Weight: {(crit.weight * 100).toFixed(0)}%
                             </span>
                           </div>
-                          <p className="text-zinc-400 text-[11px]">
+                          <p className="text-muted-foreground text-[11px]">
                             {crit.rationale}
                           </p>
                         </div>
 
                         <div className="flex items-center gap-4 font-mono font-bold">
-                          <span className="text-zinc-400">
+                          <span className="text-muted-foreground">
                             Raw: {crit.raw_score}
                           </span>
                           <span className="text-emerald-400">
@@ -505,7 +521,7 @@ export default function StrategyLabPage() {
                     {data.contradictions.map((c) => (
                       <div
                         key={c.id}
-                        className="text-xs text-zinc-300 space-y-1"
+                        className="text-xs text-foreground/90 space-y-1"
                       >
                         <p>
                           <strong>Issue:</strong> {c.claim_a} vs {c.claim_b}
@@ -538,11 +554,11 @@ export default function StrategyLabPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                       <BarChart3 className="w-4 h-4 text-emerald-400" />
                       Single-Variable Sensitivity Curves
                     </h4>
-                    <p className="text-xs text-zinc-400 mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       Measures which parameters materially alter venture
                       viability when held in isolation.
                     </p>
@@ -554,10 +570,10 @@ export default function StrategyLabPage() {
                   {data.sensitivity_analysis.map((s, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-2 text-xs"
+                      className="p-4 rounded-xl bg-background border border-border/60 space-y-2 text-xs"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-white text-sm">
+                        <span className="font-bold text-foreground text-sm">
                           {s.variable_name}
                         </span>
                         <span
@@ -571,10 +587,10 @@ export default function StrategyLabPage() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3 text-[11px] text-zinc-400 font-mono">
+                      <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono">
                         <span>
                           Baseline:{" "}
-                          <strong className="text-white">
+                          <strong className="text-foreground">
                             {s.baseline_value}
                           </strong>
                         </span>
@@ -587,7 +603,7 @@ export default function StrategyLabPage() {
                         </span>
                       </div>
 
-                      <p className="text-zinc-300 text-[11px] leading-relaxed">
+                      <p className="text-foreground/90 text-[11px] leading-relaxed">
                         {s.explanation}
                       </p>
                     </div>
@@ -607,11 +623,11 @@ export default function StrategyLabPage() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                     <Zap className="w-4 h-4 text-cyan-400" />
                     Strategic Next Actions & Roadmap Integration
                   </h4>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Convert critical strategic validation experiments directly
                     into active product roadmap tasks.
                   </p>
@@ -623,19 +639,20 @@ export default function StrategyLabPage() {
                 {data.next_actions.map((act) => (
                   <div
                     key={act.id}
-                    className="p-5 rounded-2xl bg-[#0b0b0d] border border-white/10 space-y-3"
+                    className="p-5 rounded-2xl bg-card border border-border space-y-3"
                   >
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-white/5 pb-3">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-border/60 pb-3">
                       <div>
                         <span className="text-[10px] font-mono font-bold uppercase text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
                           {act.action_type}
                         </span>
-                        <h5 className="text-sm font-bold text-white mt-1.5">
+                        <h5 className="text-sm font-bold text-foreground mt-1.5">
                           {act.action_title}
                         </h5>
                       </div>
 
                       <button
+                        type="button"
                         onClick={() =>
                           linkToRoadmapMutation.mutate({
                             action_title: act.action_title,
@@ -646,23 +663,23 @@ export default function StrategyLabPage() {
                           })
                         }
                         disabled={linkToRoadmapMutation.isPending}
-                        className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition shadow-[0_0_12px_rgba(79,70,229,0.3)]"
+                        className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground rounded-lg text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         Add to Roadmap
                       </button>
                     </div>
 
-                    <p className="text-xs text-zinc-300 leading-relaxed">
+                    <p className="text-xs text-foreground/90 leading-relaxed">
                       {act.rationale}
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] pt-1">
-                      <div className="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
-                        <span className="text-zinc-500 font-bold uppercase text-[10px] block">
+                      <div className="p-2.5 rounded-lg bg-background border border-border/60">
+                        <span className="text-muted-foreground font-bold uppercase text-[10px] block">
                           Target Metric
                         </span>
-                        <span className="text-zinc-200">
+                        <span className="text-foreground">
                           {act.target_metric}
                         </span>
                       </div>

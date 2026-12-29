@@ -1,17 +1,22 @@
 /**
- * Design Tokens - Colors
- * Unified color palette for IdeaGPT SaaS workspace
+ * IdeaGPT shared color tokens.
+ *
+ * These are the source of truth for the public site and dashboard surfaces.
+ * They are deliberately closer to a premium, technical dark product than a
+ * neon showcase. Brand accents stay intact.
  */
+
 export const colors = {
-  // Base Canvas Colors
+  // Core surfaces
   background: {
-    global: "#070709", // Deep Space Canvas background
-    container: "#0c0c0e", // Sidebar, topbar, cards background
-    card: "#0b0b0d", // Glassmorphism widgets background
-    input: "#070709", // Form inputs background
+    default: "#070709",
+    elevated: "#0C0C0E",
+    overlay: "#111115",
+    input: "#0B0B0D",
+    code: "#070709",
   },
 
-  // Muted Grays
+  // Gray ramp, used sparingly for neutrals
   gray: {
     50: "#fafafa",
     100: "#f4f4f5",
@@ -26,32 +31,40 @@ export const colors = {
     950: "#09090b",
   },
 
-  // Primary Indigo & Purple brand glow colors
+  // Brand accents - preserved
   brand: {
-    indigo: {
-      400: "#818cf8",
-      500: "#6366f1",
-      600: "#4f46e5",
-      700: "#4338ca",
-    },
-    purple: {
-      400: "#c084fc",
-      500: "#a855f7",
-      600: "#9333ea",
-    },
-    fuchsia: {
-      400: "#f472b6",
-      500: "#ec4899",
-    },
+    cyan: "#00E5FF",
+    teal: "#00C29A",
+    blue: "#3B82F6",
+    deepBlue: "#0284C7",
+    electricIndigo: "#6366F1",
   },
 
-  // Status Alerts colors
-  status: {
-    success: "#10b981", // Active state, checked options
-    warning: "#f59e0b", // Middle risk, intermediate alerts
-    error: "#ef4444", // Destructive blocks, timeouts, critical failures
-    info: "#3b82f6", // General info labels
+  // Semantic accents
+  semantic: {
+    success: "#10B981",
+    warning: "#F59E0B",
+    destructive: "#EF4444",
+    info: "#3B82F6",
+    neutral: "#6B7280",
+  },
+
+  // Borders, used by token consumers
+  border: {
+    default: "rgba(245,245,245,0.08)",
+    emphasis: "rgba(245,245,245,0.14)",
+    soft: "rgba(245,245,245,0.05)",
+    focus: "#00E5FF",
+  },
+
+  // Surface grades used by cards, panels and overlays
+  surface: {
+    flat: "#070709",
+    raised: "#0C0C0E",
+    overlay: "#111115",
+    card: "#0B0B0D",
+    highlight: "#0E1116",
   },
 } as const;
 
-export type ColorsType = typeof colors;
+export type Colors = typeof colors;

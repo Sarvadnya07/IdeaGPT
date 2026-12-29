@@ -1,0 +1,1221 @@
+{
+  "timestamp": "2026-12-26T12:42:00.606Z",
+  "base": "http://127.0.0.1:3000/",
+  "viewports": {
+    "1440x900": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "dpr": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 6897,
+      "horizontalOverflow": false,
+      "offenders": [],
+      "nestedAnchors": 0,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "sectionIds": [
+        "product",
+        "capabilities",
+        "how-it-works",
+        "pricing",
+        "faq"
+      ],
+      "sectionTops": [
+        {
+          "id": "product",
+          "top": 99,
+          "h": 633
+        },
+        {
+          "id": null,
+          "top": 732,
+          "h": 209
+        },
+        {
+          "id": "capabilities",
+          "top": 942,
+          "h": 1159
+        },
+        {
+          "id": "how-it-works",
+          "top": 2100,
+          "h": 1090
+        },
+        {
+          "id": null,
+          "top": 2658,
+          "h": 468
+        },
+        {
+          "id": null,
+          "top": 3190,
+          "h": 459
+        },
+        {
+          "id": null,
+          "top": 3649,
+          "h": 473
+        },
+        {
+          "id": null,
+          "top": 4122,
+          "h": 502
+        },
+        {
+          "id": "pricing",
+          "top": 4862,
+          "h": 724
+        },
+        {
+          "id": "faq",
+          "top": 5586,
+          "h": 687
+        },
+        {
+          "id": null,
+          "top": 6273,
+          "h": 428
+        },
+        {
+          "id": null,
+          "top": 6701,
+          "h": 196
+        },
+        {
+          "id": null,
+          "top": 6897,
+          "h": 0
+        }
+      ],
+      "smallTapTargets": [
+        {
+          "tag": "a",
+          "text": "Read docs →",
+          "w": 76,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Product",
+          "w": 59,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "How It Works",
+          "w": 88,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "Capabilities",
+          "w": 81,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "Strategy",
+          "w": 63,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "Pricing",
+          "w": 52,
+          "h": 20
+        },
+        {
+          "tag": "button",
+          "text": "Resources",
+          "w": 91,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "GitHubStar",
+          "w": 148,
+          "h": 30
+        },
+        {
+          "tag": "a",
+          "text": "Sign In",
+          "w": 50,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Open Workspace",
+          "w": 136,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "See How It Works",
+          "w": 136,
+          "h": 31
+        },
+        {
+          "tag": "a",
+          "text": "Idea Evaluation",
+          "w": 122,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Strategy Lab",
+          "w": 106,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "PRD Generator",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Pitch Deck",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Tech Stack",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Compare Ideas",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Reports",
+          "w": 79,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Competitor Analysis",
+          "w": 144,
+          "h": 29
+        },
+        {
+          "tag": "button",
+          "text": "AI Copilot for SMBs",
+          "w": 123,
+          "h": 25
+        }
+      ]
+    },
+    "1280x800": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "dpr": 1,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "scrollHeight": 6897,
+      "horizontalOverflow": false,
+      "offenders": [
+        {
+          "tag": "div",
+          "cls": "absolute -top-24 -left-24 w-72 h-72 bg-[#00C29A]/10 rounded-full blur-3xl pointe",
+          "text": "",
+          "left": -64,
+          "right": 224,
+          "w": 288
+        },
+        {
+          "tag": "div",
+          "cls": "absolute -bottom-24 -right-24 w-72 h-72 bg-[#3B82F6]/10 rounded-full blur-3xl po",
+          "text": "",
+          "left": 1056,
+          "right": 1344,
+          "w": 288
+        }
+      ],
+      "nestedAnchors": 0,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "sectionIds": [
+        "product",
+        "capabilities",
+        "how-it-works",
+        "pricing",
+        "faq"
+      ],
+      "sectionTops": [
+        {
+          "id": "product",
+          "top": 99,
+          "h": 633
+        },
+        {
+          "id": null,
+          "top": 732,
+          "h": 209
+        },
+        {
+          "id": "capabilities",
+          "top": 942,
+          "h": 1159
+        },
+        {
+          "id": "how-it-works",
+          "top": 2100,
+          "h": 1090
+        },
+        {
+          "id": null,
+          "top": 2658,
+          "h": 468
+        },
+        {
+          "id": null,
+          "top": 3190,
+          "h": 459
+        },
+        {
+          "id": null,
+          "top": 3649,
+          "h": 473
+        },
+        {
+          "id": null,
+          "top": 4122,
+          "h": 502
+        },
+        {
+          "id": "pricing",
+          "top": 4862,
+          "h": 724
+        },
+        {
+          "id": "faq",
+          "top": 5586,
+          "h": 687
+        },
+        {
+          "id": null,
+          "top": 6273,
+          "h": 428
+        },
+        {
+          "id": null,
+          "top": 6701,
+          "h": 196
+        },
+        {
+          "id": null,
+          "top": 6897,
+          "h": 0
+        }
+      ],
+      "smallTapTargets": [
+        {
+          "tag": "a",
+          "text": "Read docs →",
+          "w": 76,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Product",
+          "w": 59,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "How It Works",
+          "w": 88,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "Capabilities",
+          "w": 81,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "Strategy",
+          "w": 63,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "Pricing",
+          "w": 52,
+          "h": 20
+        },
+        {
+          "tag": "button",
+          "text": "Resources",
+          "w": 91,
+          "h": 20
+        },
+        {
+          "tag": "a",
+          "text": "GitHubStar",
+          "w": 148,
+          "h": 30
+        },
+        {
+          "tag": "a",
+          "text": "Sign In",
+          "w": 50,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Open Workspace",
+          "w": 136,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "See How It Works",
+          "w": 136,
+          "h": 31
+        },
+        {
+          "tag": "a",
+          "text": "Idea Evaluation",
+          "w": 122,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Strategy Lab",
+          "w": 106,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "PRD Generator",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Pitch Deck",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Tech Stack",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Compare Ideas",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Reports",
+          "w": 79,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Competitor Analysis",
+          "w": 144,
+          "h": 29
+        },
+        {
+          "tag": "button",
+          "text": "AI Copilot for SMBs",
+          "w": 123,
+          "h": 25
+        }
+      ]
+    },
+    "768x1024": {
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "dpr": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 9699,
+      "horizontalOverflow": false,
+      "offenders": [
+        {
+          "tag": "div",
+          "cls": "absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-[#00C29A]/5 blur-[16",
+          "text": "",
+          "left": 192,
+          "right": 792,
+          "w": 600
+        },
+        {
+          "tag": "div",
+          "cls": "absolute -top-24 -left-24 w-72 h-72 bg-[#00C29A]/10 rounded-full blur-3xl pointe",
+          "text": "",
+          "left": -64,
+          "right": 224,
+          "w": 288
+        },
+        {
+          "tag": "div",
+          "cls": "absolute -bottom-24 -right-24 w-72 h-72 bg-[#3B82F6]/10 rounded-full blur-3xl po",
+          "text": "",
+          "left": 544,
+          "right": 832,
+          "w": 288
+        }
+      ],
+      "nestedAnchors": 0,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "sectionIds": [
+        "product",
+        "capabilities",
+        "how-it-works",
+        "pricing",
+        "faq"
+      ],
+      "sectionTops": [
+        {
+          "id": "product",
+          "top": 123,
+          "h": 984
+        },
+        {
+          "id": null,
+          "top": 1107,
+          "h": 369
+        },
+        {
+          "id": "capabilities",
+          "top": 1476,
+          "h": 1890
+        },
+        {
+          "id": "how-it-works",
+          "top": 3365,
+          "h": 1409
+        },
+        {
+          "id": null,
+          "top": 4116,
+          "h": 594
+        },
+        {
+          "id": null,
+          "top": 4774,
+          "h": 617
+        },
+        {
+          "id": null,
+          "top": 5390,
+          "h": 668
+        },
+        {
+          "id": null,
+          "top": 6058,
+          "h": 585
+        },
+        {
+          "id": "pricing",
+          "top": 6909,
+          "h": 1394
+        },
+        {
+          "id": "faq",
+          "top": 8302,
+          "h": 687
+        },
+        {
+          "id": null,
+          "top": 8989,
+          "h": 514
+        },
+        {
+          "id": null,
+          "top": 9503,
+          "h": 196
+        },
+        {
+          "id": null,
+          "top": 9699,
+          "h": 0
+        }
+      ],
+      "smallTapTargets": [
+        {
+          "tag": "a",
+          "text": "Read docs →",
+          "w": 76,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "GitHubStar",
+          "w": 148,
+          "h": 30
+        },
+        {
+          "tag": "a",
+          "text": "Sign In",
+          "w": 50,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Open Workspace",
+          "w": 136,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "See How It Works",
+          "w": 136,
+          "h": 31
+        },
+        {
+          "tag": "a",
+          "text": "Idea Evaluation",
+          "w": 122,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Strategy Lab",
+          "w": 106,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "PRD Generator",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Pitch Deck",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Tech Stack",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Compare Ideas",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Reports",
+          "w": 79,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Competitor Analysis",
+          "w": 144,
+          "h": 29
+        },
+        {
+          "tag": "button",
+          "text": "AI Copilot for SMBs",
+          "w": 123,
+          "h": 25
+        },
+        {
+          "tag": "button",
+          "text": "Personal Safety Platform",
+          "w": 151,
+          "h": 25
+        },
+        {
+          "tag": "button",
+          "text": "DevTool for APIs",
+          "w": 107,
+          "h": 25
+        },
+        {
+          "tag": "a",
+          "text": "View Full Analysis",
+          "w": 175,
+          "h": 26
+        },
+        {
+          "tag": "a",
+          "text": "GitHub",
+          "w": 41,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Issues & Support",
+          "w": 96,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Workspace",
+          "w": 109,
+          "h": 16
+        }
+      ]
+    },
+    "390x844": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "dpr": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 13240,
+      "horizontalOverflow": false,
+      "offenders": [
+        {
+          "tag": "div",
+          "cls": "absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-[#00C29A]/5 blur-[16",
+          "text": "",
+          "left": 98,
+          "right": 698,
+          "w": 600
+        },
+        {
+          "tag": "div",
+          "cls": "absolute top-1/3 right-10 w-[600px] h-[600px] rounded-full bg-[#0284C7]/5 blur-[",
+          "text": "",
+          "left": -250,
+          "right": 350,
+          "w": 600
+        },
+        {
+          "tag": "div",
+          "cls": "absolute bottom-1/4 left-10 w-[500px] h-[500px] rounded-full bg-[#3B82F6]/5 blur",
+          "text": "",
+          "left": 40,
+          "right": 540,
+          "w": 500
+        },
+        {
+          "tag": "div",
+          "cls": "absolute -top-24 -left-24 w-72 h-72 bg-[#00C29A]/10 rounded-full blur-3xl pointe",
+          "text": "",
+          "left": -80,
+          "right": 208,
+          "w": 288
+        },
+        {
+          "tag": "div",
+          "cls": "absolute -bottom-24 -right-24 w-72 h-72 bg-[#3B82F6]/10 rounded-full blur-3xl po",
+          "text": "",
+          "left": 182,
+          "right": 470,
+          "w": 288
+        },
+        {
+          "tag": "div",
+          "cls": "absolute right-0 top-0 w-96 h-96 bg-[#00C29A]/10 rounded-full blur-3xl pointer-e",
+          "text": "",
+          "left": -19,
+          "right": 365,
+          "w": 384
+        }
+      ],
+      "nestedAnchors": 0,
+      "h1": "Transform Ideas Into Structured Decisions.",
+      "sectionIds": [
+        "product",
+        "capabilities",
+        "how-it-works",
+        "pricing",
+        "faq"
+      ],
+      "sectionTops": [
+        {
+          "id": "product",
+          "top": 165,
+          "h": 1208
+        },
+        {
+          "id": null,
+          "top": 1373,
+          "h": 574
+        },
+        {
+          "id": "capabilities",
+          "top": 1947,
+          "h": 2170
+        },
+        {
+          "id": "how-it-works",
+          "top": 4118,
+          "h": 2200
+        },
+        {
+          "id": null,
+          "top": 5396,
+          "h": 858
+        },
+        {
+          "id": null,
+          "top": 6318,
+          "h": 969
+        },
+        {
+          "id": null,
+          "top": 7287,
+          "h": 1021
+        },
+        {
+          "id": null,
+          "top": 8308,
+          "h": 984
+        },
+        {
+          "id": "pricing",
+          "top": 9668,
+          "h": 1505
+        },
+        {
+          "id": "faq",
+          "top": 11172,
+          "h": 778
+        },
+        {
+          "id": null,
+          "top": 11950,
+          "h": 718
+        },
+        {
+          "id": null,
+          "top": 12668,
+          "h": 572
+        },
+        {
+          "id": null,
+          "top": 13240,
+          "h": 0
+        }
+      ],
+      "smallTapTargets": [
+        {
+          "tag": "a",
+          "text": "Read docs →",
+          "w": 70,
+          "h": 17
+        },
+        {
+          "tag": "a",
+          "text": "Sign In",
+          "w": 50,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Open Workspace",
+          "w": 136,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "See How It Works",
+          "w": 136,
+          "h": 31
+        },
+        {
+          "tag": "a",
+          "text": "Idea Evaluation",
+          "w": 122,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Strategy Lab",
+          "w": 106,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "PRD Generator",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Pitch Deck",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Tech Stack",
+          "w": 95,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Compare Ideas",
+          "w": 111,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Reports",
+          "w": 79,
+          "h": 29
+        },
+        {
+          "tag": "a",
+          "text": "Competitor Analysis",
+          "w": 144,
+          "h": 29
+        },
+        {
+          "tag": "button",
+          "text": "AI Copilot for SMBs",
+          "w": 123,
+          "h": 25
+        },
+        {
+          "tag": "button",
+          "text": "Personal Safety Platform",
+          "w": 151,
+          "h": 25
+        },
+        {
+          "tag": "button",
+          "text": "DevTool for APIs",
+          "w": 107,
+          "h": 25
+        },
+        {
+          "tag": "a",
+          "text": "View Full Analysis",
+          "w": 286,
+          "h": 26
+        },
+        {
+          "tag": "a",
+          "text": "pricing page",
+          "w": 72,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "GitHub",
+          "w": 41,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Issues & Support",
+          "w": 96,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "Workspace",
+          "w": 342,
+          "h": 16
+        }
+      ]
+    }
+  },
+  "interactions": {
+    "tabs": [
+      {
+        "label": "Evaluation",
+        "selected": "true",
+        "panelText": "Evaluation Engine Multi-dimensional viability scoring Every submission is benchmarked acro"
+      },
+      {
+        "label": "SWOT & Risks",
+        "selected": "true",
+        "panelText": "Risk Matrix Structured SWOT and mitigation Surface critical assumptions and operational ri"
+      },
+      {
+        "label": "Architecture",
+        "selected": "true",
+        "panelText": "System Blueprint Technical architecture visualization Translate business requirements into"
+      },
+      {
+        "label": "Roadmap",
+        "selected": "true",
+        "panelText": "Execution Plan Phased business roadmap Move from validation to launch with clear, time-box"
+      }
+    ],
+    "faq": {
+      "count": 6,
+      "expandedAfterSecondClick": "true",
+      "firstExpanded": "false",
+      "visibleAnswer": true
+    },
+    "links": {
+      "nav": [
+        {
+          "text": "IDEAGPT",
+          "href": "/"
+        },
+        {
+          "text": "Product",
+          "href": "/#product"
+        },
+        {
+          "text": "How It Works",
+          "href": "/#how-it-works"
+        },
+        {
+          "text": "Capabilities",
+          "href": "/#capabilities"
+        },
+        {
+          "text": "Strategy",
+          "href": "/strategy-lab"
+        },
+        {
+          "text": "Pricing",
+          "href": "/pricing"
+        },
+        {
+          "text": "GitHubStar",
+          "href": "https://github.com/Sarvadnya07/IdeaGPT"
+        },
+        {
+          "text": "Sign In",
+          "href": "/sign-in"
+        },
+        {
+          "text": "Start Free",
+          "href": "/sign-up"
+        }
+      ],
+      "hero": [
+        {
+          "text": "Start Free",
+          "href": "/sign-up"
+        },
+        {
+          "text": "See How It Works",
+          "href": "#how-it-works"
+        },
+        {
+          "text": "Open Workspace",
+          "href": "/dashboard"
+        },
+        {
+          "text": "See How It Works",
+          "href": "#how-it-works"
+        }
+      ],
+      "pricing": [
+        {
+          "text": "pricing page",
+          "href": "/pricing"
+        },
+        {
+          "text": "Start Free",
+          "href": "/sign-up"
+        },
+        {
+          "text": "See Plan Details",
+          "href": "/pricing"
+        },
+        {
+          "text": "See Plan Details",
+          "href": "/pricing"
+        }
+      ],
+      "footer": [
+        {
+          "text": "GitHub",
+          "href": "https://github.com/Sarvadnya07/IdeaGPT"
+        },
+        {
+          "text": "Issues & Support",
+          "href": "https://github.com/Sarvadnya07/IdeaGPT/issues"
+        },
+        {
+          "text": "Workspace",
+          "href": "/dashboard"
+        },
+        {
+          "text": "About",
+          "href": "/about"
+        },
+        {
+          "text": "Pricing",
+          "href": "/pricing"
+        },
+        {
+          "text": "Changelog",
+          "href": "/changelog"
+        },
+        {
+          "text": "Documentation",
+          "href": "/docs"
+        },
+        {
+          "text": "API Docs",
+          "href": "/api-docs"
+        },
+        {
+          "text": "Setup & Self-Hosting",
+          "href": "https://github.com/Sarvadnya07/IdeaGPT/blob/main/README.md"
+        },
+        {
+          "text": "Terms of Service",
+          "href": "/terms"
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": "Security",
+          "href": "/security"
+        }
+      ]
+    },
+    "pricing": [
+      "Starter One idea per month, bring your own AI keys. $0 / month Basic idea evaluation, 3 evaluations / month (free tier) Bring your own AI provider keys (BYOK) — no platform credits 3 active projects, 1 simultaneous worke",
+      "RECOMMENDED Pro Unmetered search, 3 parallel workers, 15 projects. $49 / month Unlimited idea evaluations, no monthly caps Bring your own AI keys — still no platform credits (BYOK) Advanced analytics add-on included 15 a",
+      "Business Enterprise governance, unlimited projects, 8 parallel workers. $299 / month Unlimited idea evaluations, no monthly caps Bring your own AI keys + optional platform credits (BYOK) Advanced analytics, compliance & "
+    ],
+    "seeHowScrolls": true,
+    "focusChain": [
+      "A:Read docs →|outline=auto/1px|shadow=none",
+      "A:IDEAGPT|outline=none/1px|shadow=yes",
+      "A:Product|outline=none/1px|shadow=yes",
+      "A:How It Works|outline=none/1px|shadow=yes",
+      "A:Capabilities|outline=none/1px|shadow=yes",
+      "A:Strategy|outline=none/1px|shadow=yes",
+      "A:Pricing|outline=none/1px|shadow=yes",
+      "BUTTON:Resources|outline=none/1px|shadow=yes",
+      "A:GitHubStar|outline=none/1px|shadow=yes",
+      "A:Sign In|outline=none/1px|shadow=yes"
+    ],
+    "mobileMenu": {
+      "toggleVisible": true,
+      "toggleBox": {
+        "x": 338,
+        "y": 113.625,
+        "width": 36,
+        "height": 36
+      },
+      "toggleExpanded": "true",
+      "drawerBefore": false,
+      "drawerAfter": true,
+      "drawerLinks": [
+        {
+          "text": "IDEAGPT",
+          "href": "/"
+        },
+        {
+          "text": "Sign In",
+          "href": "/sign-in"
+        },
+        {
+          "text": "Start Free",
+          "href": "/sign-up"
+        },
+        {
+          "text": "Product",
+          "href": "/#product"
+        },
+        {
+          "text": "How It Works",
+          "href": "/#how-it-works"
+        },
+        {
+          "text": "Capabilities",
+          "href": "/#capabilities"
+        },
+        {
+          "text": "Strategy",
+          "href": "/strategy-lab"
+        },
+        {
+          "text": "Pricing",
+          "href": "/pricing"
+        },
+        {
+          "text": "Sign In",
+          "href": "/sign-in"
+        },
+        {
+          "text": "Start Free",
+          "href": "/sign-up"
+        }
+      ]
+    },
+    "reducedMotion": {
+      "transitionDuration": "1e-05s",
+      "scrollBehavior": "auto",
+      "heroHeadlineVisible": true
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fstrategy-lab&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fpricing&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fdashboard&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fpricing&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fdashboard&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-up?_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-up?_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fai-analysis&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Froadmap&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Farchitecture&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fanalytics&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fprd-generator&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fpitch-deck&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Ftech-stack&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fcompare&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fai-analysis&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Froadmap&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Farchitecture&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Freports&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fanalytics&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fprd-generator&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fpitch-deck&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Ftech-stack&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fcompare&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Freports&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fchangelog&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1440x900] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fapi-docs&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1280x800] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fstrategy-lab&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1280x800] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fpricing&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1280x800] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fdashboard&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1280x800] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fstrategy-lab&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1280x800] http://127.0.0.1:3000/sign-in?_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[1280x800] http://127.0.0.1:3000/sign-up?_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[1280x800] http://127.0.0.1:3000/sign-in?_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[768x1024] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fdashboard&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[768x1024] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fdashboard&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[768x1024] http://127.0.0.1:3000/sign-in?_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[768x1024] http://127.0.0.1:3000/sign-in?_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-up?_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-up?_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Farchitecture&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fai-analysis&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fstrategy-lab&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Froadmap&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Farchitecture&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Froadmap&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fai-analysis&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fstrategy-lab&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fchangelog&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fapi-docs&_rsc=5CB68i4pnAekjehf net::ERR_ABORTED",
+    "[390x844] http://127.0.0.1:3000/sign-in?redirect_url=http%3A%2F%2F127.0.0.1%3A3000%2Fchangelog&_rsc=tXyZJ52UQVBCVsD3 net::ERR_ABORTED"
+  ]
+}

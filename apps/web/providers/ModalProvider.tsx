@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  ReactNode,
+} from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 interface ModalContextType {
   isOpen: boolean;
@@ -15,34 +22,39 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [modalContent, setModalContent] = useState<ReactNode | null>(null);
 
-  const openModal = (content: ReactNode) => {
+  const openModal = useCallback((content: ReactNode) => {
     setModalContent(content);
     setIsOpen(true);
-  };
+  }, []);
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setIsOpen(false);
-    setTimeout(() => setModalContent(null), 300);
-  };
+    setModalContent(null);
+  }, []);
+
+  const handleOpenChange = useCallback(
+    (open: boolean) => {
+      if (!open) {
+        closeModal();
+      }
+    },
+    [closeModal],
+  );
 
   return (
     <ModalContext.Provider
       value={{ isOpen, modalContent, openModal, closeModal }}
     >
       {children}
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative bg-[#0b0b0d] border border-zinc-800 rounded-2xl shadow-2xl p-6 w-full max-w-lg animate-in zoom-in-95 duration-200">
-            <button
-              onClick={closeModal}
-              className="absolute top-4 right-4 text-zinc-400 hover:text-white"
-            >
-              ✕
-            </button>
-            {modalContent}
-          </div>
-        </div>
-      )}
+      <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+        <DialogContent
+          aria-describedby={undefined}
+          className="bg-[#0b0b0d] border-zinc-800 rounded-2xl shadow-2xl p-6 w-full max-w-lg"
+        >
+          <DialogTitle className="sr-only">Dialog</DialogTitle>
+          {modalContent}
+        </DialogContent>
+      </Dialog>
     </ModalContext.Provider>
   );
 }

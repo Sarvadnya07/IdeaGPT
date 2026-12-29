@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schemas.flightpath.dev/diagram/v1.json",
+  "meta": {
+    "title": "IdeaGPT User Journey",
+    "description": "How a user moves from landing through onboarded usage.",
+    "updated_at": "2026-02-20",
+    "author": "IdeaGPT product team",
+    "tags": ["onboarding", "user-story"],
+    "version": "1.3"
+  },
+  "nodes": [
+    {
+      "id": "entry",
+      "label": "Entry point",
+      "type": "start",
+      "desc": "User arrives via ad, social, or referral.",
+      "children": ["hero", "pricing-preview"]
+    },
+    {
+      "id": "hero",
+      "label": "Hero intent",
+      "type": "decision",
+      "desc": "User reads headline and CTA.",
+      "choices": [
+        { "to": "pricing-preview", "when": "interested" },
+        { "to": "features", "when": "skeptical" }
+      ]
+    },
+    {
+      "id": "pricing-preview",
+      "label": "Pricing preview",
+      "type": "card",
+      "desc": "User sees Starter/Pro/Business and free tier.",
+      "children": ["sign-up", "about", "docs"]
+    },
+    {
+      "id": "sign-up",
+      "label": "Sign-up",
+      "type": "action",
+      "desc": "User creates an account.",
+      "children": ["onboarding"]
+    },
+    {
+      "id": "onboarding",
+      "label": "Onboarding",
+      "type": "wizard",
+      "desc": "User sets their first project idea.",
+      "children": ["first-evaluation"]
+    },
+    {
+      "id": "first-evaluation",
+      "label": "First evaluation",
+      "type": "action",
+      "desc": "User runs their first idea evaluation.",
+      "children": ["workspace"]
+    },
+    {
+      "id": "workspace",
+      "label": "Workspace",
+      "type": "card",
+      "desc": "Regular usage and project management.",
+      "children": ["retention"]
+    },
+    {
+      "id": "retention",
+      "label": "Retention",
+      "type": "outcome",
+      "desc": "Repeat usage and pipeline progression.",
+      "children": ["advocacy", "churn-risk"]
+    },
+    {
+      "id": "advocacy",
+      "label": "Advocacy",
+      "type": "outcome",
+      "desc": "User shares and recommends the product.",
+      "children": []
+    },
+    {
+      "id": "churn-risk",
+      "label": "Churn risk",
+      "type": "intervention",
+      "desc": "User shows low engagement; trigger re-engagement.",
+      "children": []
+    }
+  ],
+  "edges": [
+    { "from": "entry", "to": "hero" },
+    { "from": "hero", "to": "pricing-preview", "when": "interested" },
+    { "from": "hero", "to": "features", "when": "skeptical" },
+    { "from": "pricing-preview", "to": "sign-up", "when": "signs_up" },
+    { "from": "pricing-preview", "to": "about", "when": "reads_about" },
+    { "from": "pricing-preview", "to": "docs", "when": "reads_docs" },
+    { "from": "sign-up", "to": "onboarding" },
+    { "from": "onboarding", "to": "first-evaluation" },
+    { "from": "first-evaluation", "to": "workspace" },
+    { "from": "workspace", "to": "retention" },
+    { "from": "retention", "to": "advocacy", "when": "active" },
+    { "from": "retention", "to": "churn-risk", "when": "declining" }
+  ]
+}

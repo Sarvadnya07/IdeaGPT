@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Shield, Lock, KeyRound, Server, AlertTriangle } from "lucide-react";
+import { Shield, Lock, KeyRound, Server, AlertTriangle, ExternalLink } from "lucide-react";
+import { PublicPageLayout } from "@/components/layout/PublicPageLayout";
 
 export const metadata = {
   title: "Security — IdeaGPT",
@@ -32,71 +33,89 @@ const controls = [
 
 export default function SecurityPage() {
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Security Overview</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {controls.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.title}
-              className="rounded-xl bg-[#0D0D10] border border-zinc-800/80 p-5 space-y-2.5"
-            >
-              <div className="w-9 h-9 rounded-lg bg-[#00C29A]/10 border border-[#00C29A]/25 flex items-center justify-center text-[#00E5FF]">
-                <Icon className="w-4 h-4" />
-              </div>
-              <h2 className="text-sm font-bold text-white">{item.title}</h2>
-              <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
-            </div>
-          );
-        })}
-      </div>
-
-      <section className="rounded-xl bg-amber-500/5 border border-amber-500/20 p-5 flex items-start gap-3">
-        <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-        <div className="space-y-1.5 text-xs">
-          <h3 className="font-bold text-amber-300">Scope &amp; Transparency</h3>
-          <p className="text-zinc-300 leading-relaxed">
-            IdeaGPT is an actively developed engineering platform. It does not
-            currently claim SOC 2, ISO 27001, HIPAA, or PCI-DSS certification.
-            Do not submit regulated personal health data, payment card numbers,
-            or classified trade secrets into AI prompts.
+    <PublicPageLayout>
+      <div className="space-y-8">
+        <div className="space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-[#111115] border border-amber-400/25 text-amber-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            Trust &amp; Security
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Security <span className="text-[#00C29A]">Overview</span>
+          </h1>
+          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+            Architecture-level security controls, tenant isolation, encrypted
+            BYOK key handling, and responsible disclosure for IdeaGPT.
           </p>
         </div>
-      </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-bold text-white">Responsible Disclosure</h2>
-        <p>
-          If you discover a security vulnerability, please review{" "}
-          <a
-            href="https://github.com/Sarvadnya07/IdeaGPT/blob/main/SECURITY.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#00E5FF] hover:underline"
-          >
-            SECURITY.md
-          </a>{" "}
-          in the repository or open a private security advisory on GitHub.
-        </p>
-        <p className="text-xs text-zinc-400">
-          See also:{" "}
-          <Link href="/privacy" className="text-[#00E5FF] hover:underline">
-            Privacy Policy
-          </Link>{" "}
-          ·{" "}
-          <Link href="/terms" className="text-[#00E5FF] hover:underline">
-            Terms of Service
-          </Link>
-        </p>
-      </section>
-    </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {controls.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-[#0D0D10] border border-zinc-800/80 p-6 space-y-3"
+              >
+                <div className="w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400">
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h2 className="text-sm font-bold text-white">{item.title}</h2>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <section className="rounded-2xl bg-amber-500/5 border border-amber-500/25 p-6 flex items-start gap-3">
+          <AlertTriangle
+            className="w-5 h-5 text-amber-400 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div className="space-y-1.5 text-xs">
+            <h2 className="font-bold text-amber-300 text-sm">
+              Scope &amp; Transparency
+            </h2>
+            <p className="text-zinc-300 leading-relaxed">
+              IdeaGPT is an actively developed engineering platform. It does not
+              currently claim SOC 2, ISO 27001, HIPAA, or PCI-DSS certification.
+              Do not submit regulated personal health data, payment card
+              numbers, or classified trade secrets into AI prompts.
+            </p>
+          </div>
+        </section>
+
+        <section className="rounded-2xl bg-[#0D0D10] border border-zinc-800/80 p-6 sm:p-8 space-y-3">
+          <h2 className="text-lg font-bold text-white">
+            Responsible Disclosure
+          </h2>
+          <p className="text-sm text-zinc-300 leading-relaxed">
+            If you discover a security vulnerability, please review{" "}
+            <a
+              href="https://github.com/Sarvadnya07/IdeaGPT/blob/main/SECURITY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-amber-400 hover:underline font-medium"
+            >
+              SECURITY.md
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>{" "}
+            in the repository or open a private security advisory on GitHub.
+          </p>
+          <p className="text-xs text-zinc-400 pt-1">
+            See also:{" "}
+            <Link href="/privacy" className="text-[#00C29A] hover:underline">
+              Privacy Policy
+            </Link>{" "}
+            ·{" "}
+            <Link href="/terms" className="text-[#00C29A] hover:underline">
+              Terms of Service
+            </Link>
+          </p>
+        </section>
+      </div>
+    </PublicPageLayout>
   );
 }
-
-// Design note: this page was shipped from a checkpoint speculative branch that used
-// an InfoPageLayout wrapper. The wrapper is not part of the current tracked UI
-// surface, so this route now renders a minimal security page. Landing-style pages
-// that still reference InfoPageLayout (about/privacy/security/terms) are blocked by
-// a broken import and are excluded from this recovery pass.
-

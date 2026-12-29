@@ -103,23 +103,23 @@ export default function MentorLabPage() {
   return (
     <div className="space-y-8 py-4 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-zinc-900 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-border pb-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-widest gap-1.5">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-widest gap-1.5">
               <GraduationCap className="w-3 h-3" /> Founder Mentorship Lab
             </span>
             {labArtifact.artifact?.created_at && !isGenerating && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-950/60 text-indigo-300 border border-indigo-800/60 gap-1.5">
-                <CheckCircle2 className="w-3 h-3 text-indigo-400" />
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20 gap-1.5">
+                <CheckCircle2 className="w-3 h-3 text-primary" />
                 Saved Result Restored ({new Date(labArtifact.artifact.created_at).toLocaleDateString()})
               </span>
             )}
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {activeProject?.title || "Executive Founder Advisory"}
           </h1>
-          <p className="text-xs text-zinc-500 max-w-2xl leading-relaxed">
+          <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
             High-leverage executive coaching, founder blindspot diagnostics,
             applied decision mental models, and structured 30-60-90 day
             execution milestones.
@@ -127,11 +127,12 @@ export default function MentorLabPage() {
         </div>
 
         {/* Controls */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 md:shrink-0">
           <select
+            aria-label="Select project"
             value={activeProjectId}
             onChange={(e) => setSelectedProjectId(e.target.value)}
-            className="bg-[#0b0b0d] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
+            className="bg-card border border-border rounded-xl px-4 py-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
@@ -140,9 +141,10 @@ export default function MentorLabPage() {
             ))}
           </select>
           <button
+            type="button"
             onClick={handleGenerate}
             disabled={isGenerating || !activeProject}
-            className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all shadow-[0_0_15px_rgba(79,70,229,0.3)] cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {isGenerating ? (
               <>
@@ -159,42 +161,42 @@ export default function MentorLabPage() {
       </div>
 
       {labArtifact.isLoading && !result ? (
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
-          <h3 className="text-sm font-medium text-zinc-300">
+        <div role="status" className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          <h3 className="text-sm font-medium text-foreground/90">
             Restoring saved Mentor session...
           </h3>
         </div>
       ) : result ? (
         <div className="space-y-6">
           {/* Mentor Persona & Executive Advice */}
-          <div className="p-6 rounded-2xl bg-linear-to-r from-indigo-950/30 to-purple-950/30 border border-indigo-900/40 space-y-4">
+          <div className="p-6 rounded-2xl bg-linear-to-r from-primary/10 to-purple-950/30 border border-primary/20 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+              <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
                 <UserCheck className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">
+                <h3 className="text-sm font-bold text-foreground">
                   {result.mentor_persona.name}
                 </h3>
-                <span className="text-xs text-indigo-300 block">
+                <span className="text-xs text-primary block">
                   {result.mentor_persona.role}
                 </span>
               </div>
             </div>
-            <p className="text-xs text-zinc-300 leading-relaxed font-medium">
+            <p className="text-xs text-foreground/90 leading-relaxed font-medium">
               &ldquo;{result.executive_coaching_summary}&rdquo;
             </p>
-            <span className="text-[11px] text-zinc-500 font-mono block pt-2 border-t border-indigo-950/60">
+            <span className="text-[11px] text-muted-foreground font-mono block pt-2 border-t border-border">
               Core Mantra: {result.mentor_persona.philosophy}
             </span>
           </div>
 
           {/* Top Founder Blindspots */}
-          <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 space-y-4">
+          <div className="p-6 rounded-2xl bg-background/60 border border-border space-y-4">
             <div className="flex items-center gap-2">
               <AlertOctagon className="w-4 h-4 text-red-400" />
-              <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-foreground/90 uppercase tracking-wider">
                 Top Founder Blindspots & Traps
               </h3>
             </div>
@@ -202,19 +204,19 @@ export default function MentorLabPage() {
               {result.top_founder_blindspots.map((b, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-black/40 border border-zinc-900 space-y-2"
+                  className="p-4 rounded-xl bg-background border border-border space-y-2"
                 >
                   <span className="text-xs font-bold text-red-400 block">
                     {b.blindspot}
                   </span>
-                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
                     {b.why_it_kills_startups}
                   </p>
-                  <div className="pt-2 border-t border-zinc-900">
+                  <div className="pt-2 border-t border-border">
                     <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
                       Immediate Action:
                     </span>
-                    <span className="text-[11px] text-zinc-300">
+                    <span className="text-[11px] text-foreground/90">
                       {b.immediate_action}
                     </span>
                   </div>
@@ -226,10 +228,10 @@ export default function MentorLabPage() {
           {/* Applied Mental Models & 30-60-90 Day Plan */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Mental Models */}
-            <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 space-y-4">
+            <div className="p-6 rounded-2xl bg-background/60 border border-border space-y-4">
               <div className="flex items-center gap-2">
                 <Compass className="w-4 h-4 text-amber-400" />
-                <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-foreground/90 uppercase tracking-wider">
                   Applied Mental Models
                 </h3>
               </div>
@@ -237,12 +239,12 @@ export default function MentorLabPage() {
                 {result.applied_mental_models.map((m, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-black/40 border border-zinc-900 space-y-1"
+                    className="p-4 rounded-xl bg-background border border-border space-y-1"
                   >
                     <span className="text-xs font-bold text-amber-400 block">
                       {m.model_name}
                     </span>
-                    <p className="text-[11px] text-zinc-300 leading-relaxed">
+                    <p className="text-[11px] text-foreground/90 leading-relaxed">
                       {m.how_to_apply}
                     </p>
                   </div>
@@ -251,39 +253,39 @@ export default function MentorLabPage() {
             </div>
 
             {/* 30-60-90 Execution Plan */}
-            <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 space-y-4">
+            <div className="p-6 rounded-2xl bg-background/60 border border-border space-y-4">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-emerald-400" />
-                <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-foreground/90 uppercase tracking-wider">
                   30-60-90 Day Action Plan
                 </h3>
               </div>
               <div className="space-y-3 text-xs">
-                <div className="p-3 rounded-xl bg-black/40 border border-zinc-900 space-y-1.5">
+                <div className="p-3 rounded-xl bg-background border border-border space-y-1.5">
                   <span className="font-bold text-emerald-400 text-[11px] uppercase tracking-wider">
                     First 30 Days (Customer Discovery & MVP)
                   </span>
-                  <ul className="text-[11px] text-zinc-400 list-disc list-inside space-y-1">
+                  <ul className="text-[11px] text-muted-foreground list-disc list-inside space-y-1">
                     {result.execution_plan_30_60_90.days_30.map((task, i) => (
                       <li key={i}>{task}</li>
                     ))}
                   </ul>
                 </div>
-                <div className="p-3 rounded-xl bg-black/40 border border-zinc-900 space-y-1.5">
-                  <span className="font-bold text-indigo-400 text-[11px] uppercase tracking-wider">
+                <div className="p-3 rounded-xl bg-background border border-border space-y-1.5">
+                  <span className="font-bold text-primary text-[11px] uppercase tracking-wider">
                     Days 31-60 (Retention & Product Loop)
                   </span>
-                  <ul className="text-[11px] text-zinc-400 list-disc list-inside space-y-1">
+                  <ul className="text-[11px] text-muted-foreground list-disc list-inside space-y-1">
                     {result.execution_plan_30_60_90.days_60.map((task, i) => (
                       <li key={i}>{task}</li>
                     ))}
                   </ul>
                 </div>
-                <div className="p-3 rounded-xl bg-black/40 border border-zinc-900 space-y-1.5">
+                <div className="p-3 rounded-xl bg-background border border-border space-y-1.5">
                   <span className="font-bold text-purple-400 text-[11px] uppercase tracking-wider">
                     Days 61-90 (Monetization & Sales Velocity)
                   </span>
-                  <ul className="text-[11px] text-zinc-400 list-disc list-inside space-y-1">
+                  <ul className="text-[11px] text-muted-foreground list-disc list-inside space-y-1">
                     {result.execution_plan_30_60_90.days_90.map((task, i) => (
                       <li key={i}>{task}</li>
                     ))}
@@ -294,10 +296,10 @@ export default function MentorLabPage() {
           </div>
 
           {/* Hard Questions for the Founder */}
-          <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 space-y-4">
+          <div className="p-6 rounded-2xl bg-background/60 border border-border space-y-4">
             <div className="flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-purple-400" />
-              <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-foreground/90 uppercase tracking-wider">
                 Critical Strategic Questions for Founders
               </h3>
             </div>
@@ -305,7 +307,7 @@ export default function MentorLabPage() {
               {result.critical_questions_for_the_founder.map((q, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-black/40 border border-zinc-900 text-xs text-zinc-300 flex items-start gap-2.5"
+                  className="p-3.5 rounded-xl bg-background border border-border text-xs text-foreground/90 flex items-start gap-2.5"
                 >
                   <span className="text-purple-400 font-bold font-mono">
                     Q{idx + 1}.
@@ -317,12 +319,12 @@ export default function MentorLabPage() {
           </div>
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center py-20 border border-zinc-900/60 rounded-2xl bg-[#0b0b0d] text-center p-8 space-y-4">
-          <GraduationCap className="w-12 h-12 text-zinc-700 mb-2" />
-          <h3 className="text-lg font-bold text-white">
+        <div className="flex flex-col items-center justify-center py-20 border border-border/60 rounded-2xl bg-card text-center p-8 space-y-4">
+          <GraduationCap className="w-12 h-12 text-muted-foreground/60 mb-2" />
+          <h3 className="text-lg font-bold text-foreground">
             No Mentoring Session Recorded
           </h3>
-          <p className="text-xs text-zinc-500 max-w-md leading-relaxed">
+          <p className="text-xs text-muted-foreground max-w-md leading-relaxed">
             Click &quot;Start Advisory Session&quot; to diagnose early-stage
             blindspots and formulate an actionable 90-day plan.
           </p>

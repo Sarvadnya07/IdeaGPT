@@ -35,7 +35,7 @@ export const CitationsDrawer: React.FC<CitationsDrawerProps> = ({
 
   if (!citations || citations.length === 0) {
     return (
-      <div className="text-xs text-slate-500 italic">
+      <div className="text-xs text-muted-foreground italic">
         No external web citations recorded for this section.
       </div>
     );
@@ -43,27 +43,29 @@ export const CitationsDrawer: React.FC<CitationsDrawerProps> = ({
 
   return (
     <div
-      className={`border border-white/10 rounded-xl bg-slate-900/50 p-4 ${className}`}
+      className={`border border-border rounded-xl bg-card/60 p-4 ${className}`}
     >
       <button
+        type="button"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between text-left text-sm font-semibold text-slate-200 hover:text-white transition"
+        className="w-full flex items-center justify-between text-left text-sm font-semibold text-foreground hover:text-primary transition rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-emerald-400" />
           <span>Verified Sources & Citations ({citations.length})</span>
         </div>
         <ChevronRight
-          className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? "rotate-90" : ""}`}
+          className={`w-4 h-4 text-muted-foreground transition-transform ${isOpen ? "rotate-90" : ""}`}
         />
       </button>
 
       {isOpen && (
-        <div className="mt-4 space-y-3 pt-3 border-t border-white/5">
+        <div className="mt-4 space-y-3 pt-3 border-t border-border/60">
           {citations.map((cite, index) => (
             <div
               key={cite.id || index}
-              className="p-3 rounded-lg bg-slate-800/60 border border-white/5 hover:border-white/10 transition"
+              className="p-3 rounded-lg bg-background/60 border border-border/60 hover:border-border transition"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -74,10 +76,10 @@ export const CitationsDrawer: React.FC<CitationsDrawerProps> = ({
                     href={cite.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-medium text-slate-200 hover:text-emerald-400 transition flex items-center gap-1.5 line-clamp-1"
+                    className="text-sm font-medium text-foreground hover:text-primary transition flex items-center gap-1.5 line-clamp-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     {cite.title}
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                    <ExternalLink className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
                   </a>
                 </div>
                 {cite.is_authoritative && (
@@ -88,12 +90,12 @@ export const CitationsDrawer: React.FC<CitationsDrawerProps> = ({
               </div>
 
               {cite.snippet && (
-                <p className="mt-1.5 text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                   "{cite.snippet}"
                 </p>
               )}
 
-              <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-500">
+              <div className="mt-2 flex items-center gap-3 text-[11px] text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Globe className="w-3 h-3" /> {cite.domain || "Web Source"}
                 </span>

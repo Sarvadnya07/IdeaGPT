@@ -24,7 +24,7 @@ export function IdeaGPTMark({
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 rounded-xl bg-[#101012] border border-zinc-800/80 shadow-[0_4px_20px_rgba(0,194,154,0.15)] ${sizeMap[size]} ${className}`}
+      className={`relative inline-flex items-center justify-center shrink-0 rounded-xl bg-background border border-border/80 shadow-[0_4px_20px_rgba(0,194,154,0.15)] ${sizeMap[size]} ${className}`}
     >
       <svg
         viewBox="0 0 100 100"
@@ -111,9 +111,9 @@ export function IdeaGPTLogo({
       <IdeaGPTMark size={size} />
 
       <div className="flex flex-col">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center">
           <span
-            className={`font-black text-white font-sans ${textSizes[size]}`}
+            className={`font-black text-foreground font-sans ${textSizes[size]}`}
           >
             IDEA
           </span>
@@ -126,9 +126,9 @@ export function IdeaGPTLogo({
 
         {showSubtitle && variant !== "compact" && (
           <div className="flex items-center gap-1.5 mt-0.5">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00C29A] animate-pulse"></span>
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
             <span
-              className={`font-bold text-zinc-400 uppercase tracking-widest ${subtitleSizes[size]}`}
+              className={`font-bold text-muted-foreground uppercase tracking-widest ${subtitleSizes[size]}`}
             >
               STRUCTURED DECISION AI
             </span>

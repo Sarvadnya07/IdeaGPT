@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useApiClient } from "@/lib/api/client";
+import { toast } from "sonner";
 
 export interface Project {
   id: string;
@@ -65,6 +66,7 @@ export const useProjects = (
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast.success("Project created successfully.");
     },
   });
 
@@ -89,8 +91,9 @@ export const useProjects = (
       const res = await api.patch<Project>(`/projects/${id}/pin`);
       return res.data;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast.success(data?.is_pinned ? "Project pinned." : "Project unpinned.");
     },
   });
 
@@ -99,8 +102,9 @@ export const useProjects = (
       const res = await api.patch<Project>(`/projects/${id}/archive`);
       return res.data;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast.success(data?.is_archived ? "Project archived." : "Project unarchived.");
     },
   });
 
@@ -110,6 +114,7 @@ export const useProjects = (
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast.success("Project deleted.");
     },
   });
 
@@ -120,6 +125,7 @@ export const useProjects = (
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast.success("Project duplicated.");
     },
   });
 

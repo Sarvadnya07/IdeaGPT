@@ -1,6 +1,9 @@
 import React from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function LandingTechStack() {
+  const reduced = useReducedMotion();
+
   const technologies = [
     {
       name: "Next.js",
@@ -16,20 +19,20 @@ export function LandingTechStack() {
     },
     {
       name: "FastAPI",
-      badge: "⚡",
-      badgeClass: "bg-[#009688]/20 text-[#009688] border-[#009688]/40",
+      badge: "FA",
+      badgeClass: "bg-[#009688]/20 text-[#2DD4BF] border-[#009688]/40",
       description: "Async Python Engine",
     },
     {
       name: "PostgreSQL",
-      badge: "🐘",
-      badgeClass: "bg-[#336791]/20 text-[#336791] border-[#336791]/40",
+      badge: "PG",
+      badgeClass: "bg-[#336791]/20 text-[#60A5FA] border-[#336791]/40",
       description: "Relational Knowledge Store",
     },
     {
       name: "Redis",
-      badge: "🔴",
-      badgeClass: "bg-[#DC382D]/20 text-[#DC382D] border-[#DC382D]/40",
+      badge: "RD",
+      badgeClass: "bg-[#DC382D]/20 text-[#F87171] border-[#DC382D]/40",
       description: "Low-Latency Cache",
     },
     {
@@ -40,9 +43,13 @@ export function LandingTechStack() {
     },
   ];
 
+  const outer = reduced
+    ? "rounded-2xl bg-[#0D0D10]/80 border border-zinc-800/80 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+    : "rounded-2xl bg-[#0D0D10]/80 border border-zinc-800/80 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 animate-in fade-in duration-300";
+
   return (
-    <div className="w-full max-w-7xl mx-auto py-10 px-4 sm:px-8">
-      <div className="rounded-2xl bg-[#0D0D10]/80 border border-zinc-800/80 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div className="page-shell py-10 lg:py-12">
+      <div className={outer}>
         {/* Left text */}
         <div className="text-left">
           <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight">
@@ -61,7 +68,7 @@ export function LandingTechStack() {
           {technologies.map((tech) => (
             <div
               key={tech.name}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#141418] border border-zinc-800/80 hover:border-zinc-700 transition-all group"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#141418] border border-zinc-800/80 hover:border-zinc-700 transition-colors group"
             >
               <div
                 className={`w-6 h-6 rounded-md flex items-center justify-center font-mono font-bold text-xs border ${tech.badgeClass}`}

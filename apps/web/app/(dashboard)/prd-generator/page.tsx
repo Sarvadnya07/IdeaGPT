@@ -192,18 +192,18 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 p-6 md:p-10 space-y-8">
+    <div className="min-h-screen bg-background text-foreground p-6 md:p-10 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-border pb-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 font-medium text-sm mb-1">
+          <div className="flex items-center gap-2 text-primary font-medium text-sm mb-1">
             <FileText className="w-4 h-4" />
             <span>Product Specifications & Planning</span>
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">
             PRD Generator
           </h1>
-          <p className="text-neutral-400 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Automated Product Requirements Documents with user personas,
             functional specs, and success KPIs.
           </p>
@@ -212,11 +212,12 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
         {/* Project Selector & Actions */}
         <div className="flex flex-wrap items-center gap-3">
           <select
+            aria-label="AI model"
             value={selectedModel}
             onChange={(e) => {
               setSelectedModel(e.target.value);
             }}
-            className="bg-neutral-900 border border-neutral-800 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+            className="bg-card border border-border rounded-lg px-2.5 py-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="llama-3.3-70b-versatile">
               Llama 3.3 70B (Groq Fast)
@@ -229,18 +230,19 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
           </select>
 
           {projects.length > 0 && (
-            <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-lg p-2">
-              <Layers className="w-4 h-4 text-neutral-400 ml-1" />
+            <div className="flex items-center gap-2 bg-card border border-border rounded-lg p-2">
+              <Layers className="w-4 h-4 text-muted-foreground ml-1" />
               <select
+                aria-label="Select project"
                 value={activeProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="bg-transparent text-xs text-neutral-200 focus:outline-none cursor-pointer pr-2"
+                className="bg-transparent text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer pr-2"
               >
                 {projects.map((p) => (
                   <option
                     key={p.id}
                     value={p.id}
-                    className="bg-neutral-900 text-neutral-200"
+                    className="bg-card text-foreground"
                   >
                     {p.title}
                   </option>
@@ -253,7 +255,7 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
           <Button
             onClick={handleRegenerate}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-all shadow-lg shadow-indigo-950/50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all"
           >
             {isLoading ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -267,7 +269,7 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
             <Button
               variant="outline"
               onClick={handleDownloadMarkdown}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border-border bg-card hover:bg-secondary text-foreground rounded-lg text-xs font-bold transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download MD</span>
@@ -277,17 +279,18 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
       </div>
 
       {/* Optional Refinement Bar */}
-      <div className="bg-neutral-900/70 border border-neutral-800 rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
-        <div className="text-xs font-medium text-neutral-400 shrink-0 flex items-center gap-1.5 pl-2">
-          <Zap className="w-3.5 h-3.5 text-indigo-400" />
+      <div className="bg-card/70 border border-border rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3">
+        <div className="text-xs font-medium text-muted-foreground shrink-0 flex items-center gap-1.5 pl-2">
+          <Zap className="w-3.5 h-3.5 text-primary" />
           <span>Refinement Instruction:</span>
         </div>
         <input
           type="text"
+          aria-label="Refinement instruction"
           value={customInstructions}
           onChange={(e) => setCustomInstructions(e.target.value)}
           placeholder="e.g. Focus heavily on security, enterprise SSO, and mobile responsiveness..."
-          className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-indigo-500"
+          className="w-full bg-background border border-border rounded-lg px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onKeyDown={(e) => {
             if (e.key === "Enter") handleRegenerate();
           }}
@@ -297,7 +300,7 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
           disabled={isLoading}
           size="sm"
           variant="secondary"
-          className="shrink-0 text-xs h-8 bg-neutral-800 hover:bg-neutral-700 text-white"
+          className="shrink-0 text-xs h-8 bg-secondary hover:bg-secondary text-secondary-foreground"
         >
           Apply &amp; Re-run
         </Button>
@@ -305,21 +308,21 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
 
       {/* Main Content */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-24 text-neutral-400 gap-3">
-          <RefreshCw className="w-6 h-6 animate-spin text-indigo-400" />
+        <div role="status" className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-3">
+          <RefreshCw className="w-6 h-6 animate-spin text-primary" />
           <span className="text-sm font-medium">Synthesizing Product Requirements Document with AI Gateway...</span>
-          <span className="text-xs text-neutral-500">Generating user personas, functional specifications, and KPI targets</span>
+          <span className="text-xs text-muted-foreground">Generating user personas, functional specifications, and KPI targets</span>
         </div>
       ) : !prdData ? (
-        <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
-          <FileText className="w-12 h-12 text-neutral-600 mx-auto" />
-          <h3 className="text-lg font-bold text-white">No PRD Available</h3>
-          <p className="text-xs text-neutral-400">
+        <div className="bg-card/50 border border-border rounded-xl p-12 text-center max-w-lg mx-auto my-12 space-y-4">
+          <FileText className="w-12 h-12 text-muted-foreground mx-auto" />
+          <h3 className="text-lg font-bold text-foreground">No PRD Available</h3>
+          <p className="text-xs text-muted-foreground">
             Click &quot;Regenerate with AI&quot; to synthesize product specifications.
           </p>
           <Button
             onClick={handleRegenerate}
-            className="bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white"
+            className="text-xs font-bold"
           >
             <Sparkles className="w-3.5 h-3.5 mr-2" />
             Generate PRD Now
@@ -328,31 +331,33 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
       ) : (
         <div className="space-y-8 animate-in fade-in duration-300">
           {/* PRD Meta Card */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 relative overflow-hidden">
+          <div className="bg-card border border-border rounded-2xl p-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-6 flex items-center gap-2">
               <span className="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full text-xs font-bold">
                 {prdData.status || "APPROVED"}
               </span>
-              <span className="px-2.5 py-1 bg-neutral-800 border border-neutral-700 text-neutral-300 rounded-full text-xs font-mono">
+              <span className="px-2.5 py-1 bg-secondary border border-border text-foreground/90 rounded-full text-xs font-mono">
                 {prdData.version || "v1.0.0"}
               </span>
               <button
+                type="button"
                 onClick={handleCopy}
-                className="p-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 rounded-lg text-xs transition-colors ml-2"
+                className="p-1.5 bg-secondary hover:bg-secondary text-foreground/90 rounded-lg text-xs transition-colors ml-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 title="Copy JSON"
+                aria-label="Copy PRD JSON"
               >
                 {isCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 
             <div className="space-y-3 max-w-2xl">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
                 {prdData.category}
               </span>
-              <h2 className="text-2xl font-black text-white">
+              <h2 className="text-2xl font-black text-foreground">
                 {prdData.title}
               </h2>
-              <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+              <p className="text-xs text-foreground/90 leading-relaxed font-sans">
                 {prdData.executive_summary}
               </p>
             </div>
@@ -361,36 +366,36 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
           {/* Section 1: Problem Definition & Personas */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Problem Definition */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+              <div className="flex items-center gap-2 text-primary font-bold text-sm">
                 <Target className="w-4 h-4" />
                 <span>Problem Definition</span>
               </div>
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <span className="text-neutral-500 font-semibold uppercase text-[10px]">
+                  <span className="text-muted-foreground font-semibold uppercase text-[10px]">
                     Core Problem
                   </span>
-                  <p className="text-neutral-200 mt-1">
+                  <p className="text-foreground mt-1">
                     {prdData.problem_definition?.core_problem}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-neutral-500 font-semibold uppercase text-[10px]">
+                  <span className="text-muted-foreground font-semibold uppercase text-[10px]">
                     Why Now?
                   </span>
-                  <p className="text-neutral-200 mt-1">
+                  <p className="text-foreground mt-1">
                     {prdData.problem_definition?.why_now}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-neutral-500 font-semibold uppercase text-[10px]">
+                  <span className="text-muted-foreground font-semibold uppercase text-[10px]">
                     Current Alternatives
                   </span>
-                  <ul className="list-disc list-inside text-neutral-400 space-y-1 mt-1">
+                  <ul className="list-disc list-inside text-muted-foreground space-y-1 mt-1">
                     {(prdData.problem_definition?.current_alternatives || []).map(
                       (alt, idx) => (
                         <li key={idx}>{alt}</li>
@@ -402,8 +407,8 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
             </div>
 
             {/* Target Personas */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+              <div className="flex items-center gap-2 text-primary font-bold text-sm">
                 <Users className="w-4 h-4" />
                 <span>Target User Personas</span>
               </div>
@@ -412,12 +417,12 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
                 {(prdData.user_personas || []).map((p, idx) => (
                   <div
                     key={idx}
-                    className="p-3 bg-neutral-950 border border-neutral-800 rounded-xl space-y-1"
+                    className="p-3 bg-background border border-border rounded-xl space-y-1"
                   >
-                    <span className="font-semibold text-xs text-white">
+                    <span className="font-semibold text-xs text-foreground">
                       {p.persona}
                     </span>
-                    <p className="text-xs text-neutral-400 leading-relaxed">
+                    <p className="text-xs text-muted-foreground leading-relaxed">
                       {p.need}
                     </p>
                   </div>
@@ -427,28 +432,28 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
           </div>
 
           {/* Section 2: Functional Requirements */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4 overflow-x-auto">
-            <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4 overflow-x-auto">
+            <div className="flex items-center gap-2 text-primary font-bold text-sm">
               <ListOrdered className="w-4 h-4" />
               <span>Functional Requirements Specification</span>
             </div>
 
-            <table className="w-full text-left text-xs text-neutral-300">
+            <table className="w-full text-left text-xs text-foreground/90">
               <thead>
-                <tr className="border-b border-neutral-800 text-[11px] font-mono uppercase text-neutral-400">
+                <tr className="border-b border-border text-[11px] font-mono uppercase text-muted-foreground">
                   <th className="py-3 px-4">ID</th>
                   <th className="py-3 px-4">Feature Name</th>
                   <th className="py-3 px-4">Priority</th>
                   <th className="py-3 px-4">Detailed Description</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-800/60 font-sans">
+              <tbody className="divide-y divide-border/60 font-sans">
                 {(prdData.functional_requirements || []).map((f, idx) => (
-                  <tr key={idx} className="hover:bg-neutral-800/30">
-                    <td className="py-3 px-4 font-mono text-neutral-400">
+                  <tr key={idx} className="hover:bg-secondary/30">
+                    <td className="py-3 px-4 font-mono text-muted-foreground">
                       {f.id}
                     </td>
-                    <td className="py-3 px-4 text-white font-semibold">
+                    <td className="py-3 px-4 text-foreground font-semibold">
                       {f.feature}
                     </td>
                     <td className="py-3 px-4">
@@ -464,7 +469,7 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
                         {f.priority}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-neutral-300 max-w-md">
+                    <td className="py-3 px-4 text-foreground/90 max-w-md">
                       {f.description}
                     </td>
                   </tr>
@@ -476,8 +481,8 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
           {/* Section 3: Non-Functional & Success Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Non-Functional Specs */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+              <div className="flex items-center gap-2 text-primary font-bold text-sm">
                 <Shield className="w-4 h-4" />
                 <span>Non-Functional Quality Attributes</span>
               </div>
@@ -486,19 +491,19 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
                 {(prdData.non_functional_requirements || []).map((n, idx) => (
                   <div
                     key={idx}
-                    className="p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex items-center justify-between text-xs"
+                    className="p-3 bg-background border border-border rounded-xl flex items-center justify-between text-xs"
                   >
-                    <span className="font-semibold text-neutral-300">
+                    <span className="font-semibold text-foreground/90">
                       {n.category}
                     </span>
-                    <span className="font-mono text-indigo-400">{n.target}</span>
+                    <span className="font-mono text-primary">{n.target}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Success KPIs */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
               <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Success Metrics &amp; KPIs</span>
@@ -508,9 +513,9 @@ ${(prdData.success_metrics || []).map((m) => `- **${m.metric}**: ${m.target}`).j
                 {(prdData.success_metrics || []).map((m, idx) => (
                   <div
                     key={idx}
-                    className="p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex items-center justify-between text-xs"
+                    className="p-3 bg-background border border-border rounded-xl flex items-center justify-between text-xs"
                   >
-                    <span className="font-medium text-neutral-300">
+                    <span className="font-medium text-foreground/90">
                       {m.metric}
                     </span>
                     <span className="font-mono font-bold text-emerald-400">

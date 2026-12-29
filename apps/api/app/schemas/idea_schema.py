@@ -1,18 +1,34 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Optional
 from datetime import datetime
+
+TARGET_USERS_MAX_LENGTH = 500
+
+
+def _validate_target_users_length(value: Optional[str]) -> Optional[str]:
+    if value is not None and len(value) > TARGET_USERS_MAX_LENGTH:
+        raise ValueError(
+            f"target_users must be at most {TARGET_USERS_MAX_LENGTH} characters (got {len(value)})."
+        )
+    return value
+
 
 class IdeaBase(BaseModel):
     title: str = Field(..., min_length=1, max_length=100)
     problem_statement: str = Field(..., min_length=10, max_length=5000)
     solution_description: str = Field(..., min_length=10, max_length=5000)
-    target_users: Optional[str] = Field(None, max_length=500)
+    target_users: Optional[str] = Field(None, max_length=TARGET_USERS_MAX_LENGTH)
     industry: Optional[str] = Field(None, max_length=100)
     business_model: Optional[str] = Field(None, max_length=200)
     stage: Optional[str] = Field(None, max_length=100)
     tags: Optional[str] = Field(None, max_length=200)
     notes: Optional[str] = Field(None, max_length=5000)
     is_draft: Optional[bool] = True
+
+    @field_validator("target_users", mode="before")
+    @classmethod
+    def check_target_users_length(cls, value: Optional[str]) -> Optional[str]:
+        return _validate_target_users_length(value)
 
 class IdeaCreate(IdeaBase):
     pass
@@ -21,13 +37,18 @@ class IdeaUpdate(BaseModel):
     title: Optional[str] = Field(None, min_length=1, max_length=100)
     problem_statement: Optional[str] = Field(None, min_length=10, max_length=5000)
     solution_description: Optional[str] = Field(None, min_length=10, max_length=5000)
-    target_users: Optional[str] = Field(None, max_length=500)
+    target_users: Optional[str] = Field(None, max_length=TARGET_USERS_MAX_LENGTH)
     industry: Optional[str] = Field(None, max_length=100)
     business_model: Optional[str] = Field(None, max_length=200)
     stage: Optional[str] = Field(None, max_length=100)
     tags: Optional[str] = Field(None, max_length=200)
     notes: Optional[str] = Field(None, max_length=5000)
     is_draft: Optional[bool] = None
+
+    @field_validator("target_users", mode="before")
+    @classmethod
+    def check_target_users_length(cls, value: Optional[str]) -> Optional[str]:
+        return _validate_target_users_length(value)
 
 class IdeaResponse(BaseModel):
     id: str
