@@ -234,6 +234,7 @@ IdeaGPT/
 | Design System | [docs/ui-system/](./docs/ui-system/) |
 | ADRs | [docs/ADR/](./docs/ADR/) |
 | Changelog | [CHANGELOG.md](./CHANGELOG.md) |
+| Historical Reports | [docs/reports/INDEX.md](./docs/reports/INDEX.md) |
 | Future Scope | [FUTURE_SCOPE.md](./FUTURE_SCOPE.md) |
 
 ---
