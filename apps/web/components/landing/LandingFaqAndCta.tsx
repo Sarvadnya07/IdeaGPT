@@ -74,7 +74,7 @@ export function LandingFaqAndCta() {
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => setOpenIdx(isOpen ? null : idx)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left text-[15px] font-semibold text-[#f8fafc] transition-colors hover:text-[#00e5ff] sm:px-6"
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-semibold text-[#f8fafc] transition-colors hover:text-[#00e5ff] sm:px-6"
                       >
                         <span>{item.q}</span>
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-400/15 bg-[#0d121c] text-[#00c29a]">
@@ -107,7 +107,7 @@ export function LandingFaqAndCta() {
 
       <section aria-labelledby="final-cta-heading" className="lp-section lp-hairline">
         <div className="lp-container">
-          <div className="relative overflow-hidden rounded-3xl border border-[#00c29a]/20 bg-[#0d121c] px-6 py-14 text-center sm:px-12 sm:py-20">
+          <div className="relative overflow-hidden rounded-[14px] border border-[#00c29a]/20 bg-[#0d121c] px-6 py-12 text-center sm:px-12 sm:py-16">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(0,194,154,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(59,130,246,0.16),transparent_55%)]"
